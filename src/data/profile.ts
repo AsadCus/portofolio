@@ -7,7 +7,7 @@ export const profile = {
   email: 'asadbaqirbaozhi@gmail.com',
   github: 'https://github.com/AsadCus',
   linkedin: 'https://www.linkedin.com/in/asad-baqir-587467258',
-  headline: { en: 'I turn paperwork into working software.', id: 'Saya ubah yang tidak jelas, jadi semakin tidak jelas' },
+  headline: { en: 'I turn unclear things into even less clear things', id: 'Saya ubah yang tidak jelas, jadi semakin tidak jelas' },
   intro: {
     en: 'I’m Asad Baqir Baozhi, a full-stack software engineer in Depok, Indonesia. For 3+ years I’ve built, deployed and looked after the systems that schools and agencies run their day on.',
     id: 'Saya Asad Baqir Baozhi, full-stack software engineer di Depok. Selama 3+ tahun saya membangun, men-deploy, dan merawat sistem yang dipakai sekolah dan agensi setiap hari.',
