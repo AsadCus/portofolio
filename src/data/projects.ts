@@ -76,6 +76,24 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: 'biodata-reader',
+    name: 'Biodata Reader',
+    year: '2025',
+    summary: {
+      en: 'Reads the biodata forms agencies receive as Word, Excel, PDF or a scan, and saves the answers as a record. When a tick box is unclear, it says so instead of guessing.',
+      id: 'Membaca formulir biodata yang diterima agensi dalam bentuk Word, Excel, PDF, atau hasil scan, lalu menyimpan jawabannya sebagai data. Kalau kotak centangnya tidak jelas, aplikasinya bilang apa adanya, tidak menebak.',
+    },
+    part: {
+      en: 'Written as a ten-day test in 2025, then rebuilt with Claude Code in 2026. The live demo is open to anyone.',
+      id: 'Awalnya tes sepuluh hari di 2025, lalu dibangun ulang dengan Claude Code di 2026. Demonya bisa dicoba siapa saja.',
+    },
+    stack: 'Laravel, JavaScript, Tesseract, MySQL',
+    repo: 'https://github.com/AsadCus/demo-scan-word-pdf',
+    image: { src: '/biodata-reader/img/record.jpg', width: 2560, height: 1600, alt: { en: 'Record of a made-up worker with an illustrated photo and the answers read from the form', id: 'Data pekerja karangan dengan foto ilustrasi dan jawaban yang dibaca dari formulirnya' } },
+    sheet: 'yellow',
+    langKey: 'biodata-lang',
+  },
+  {
     slug: 'lelang-online',
     name: 'LelangGelap',
     year: '2023',
