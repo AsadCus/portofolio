@@ -18,6 +18,24 @@ export interface Project {
 /** To add a project: add its page to src/artifacts, its images to public/<slug>, and an entry here. */
 export const projects: Project[] = [
   {
+    slug: 'dokumentasi-gigi',
+    name: 'Dokumentasi Gigi',
+    year: '2026',
+    summary: {
+      en: 'A phone-first app where a dental research team files plaque photos and scores. Researchers draw on photos without changing the originals, and each sees only the respondents they recorded.',
+      id: 'Aplikasi yang dirancang untuk HP, tempat tim peneliti kesehatan gigi menyimpan foto plak dan skornya. Peneliti bisa menandai foto tanpa mengubah aslinya, dan hanya melihat responden yang ia catat sendiri.',
+    },
+    part: {
+      en: 'Built with Claude Code for a small research team, from written spec to deployment on shared hosting.',
+      id: 'Dibuat dengan Claude Code untuk tim peneliti kecil, dari spesifikasi tertulis sampai deploy di shared hosting.',
+    },
+    stack: 'Laravel, React, TypeScript, MySQL',
+    repo: 'https://github.com/AsadCus/sistem-dokumentasi-gigi',
+    image: { src: '/dokumentasi-gigi/img/gallery.jpg', width: 1440, height: 900, alt: { en: 'Gallery of check-ups with sample tooth drawings, dates and plaque scores', id: 'Galeri pemeriksaan dengan gambar gigi contoh, tanggal, dan skor plak' } },
+    sheet: 'blue',
+    langKey: 'gigi-lang',
+  },
+  {
     slug: 'nugas-tap-tap',
     name: 'Nugas Tap-Tap',
     year: '2021',
