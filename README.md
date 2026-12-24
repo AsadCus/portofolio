@@ -28,6 +28,14 @@ npm run dev
 
 It then appears on the Projects page and gets its own address at `/<slug>/`.
 
+## Update a study module
+
+The modules in the Library are exports of Claude artifacts. `src/data/library.ts` records the artifact and version behind each one.
+
+1. If the artifact has a newer version, replace `src/artifacts/<slug>.html` with its current `index.html`, unedited.
+2. Set the new `version` in `src/data/library.ts`.
+3. Run `npm run build`. It fails if the module changed in a way the site can't adapt.
+
 ## Update the CV
 
 Edit `src/data/`, build, open `/cv/` and `/id/cv/`, and print each to PDF over the files in `public/`.
