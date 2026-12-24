@@ -24,9 +24,9 @@ npm run dev
 ## Add a project
 
 1. Put its page in `src/artifacts/<slug>.html` and its images in `public/<slug>/`.
-2. Add an entry to `src/data/projects.ts`.
+2. Add an entry to `src/data/projects.ts`. Set `featured: true` to show it on the landing page too.
 
-It then appears on the home page and gets its own address at `/<slug>/`.
+It then appears on the Projects page and gets its own address at `/<slug>/`.
 
 ## Update the CV
 

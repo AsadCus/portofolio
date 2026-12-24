@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from './ProjectList.astro';
+import { ui, type Lang } from '../data/i18n';
+import { projects } from '../data/projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const intro = {
+  en: 'Client work, school projects and competition entries. Each has its own page with something to try.',
+  id: 'Proyek klien, tugas sekolah, dan karya lomba. Masing-masing punya halaman sendiri dengan sesuatu untuk dicoba.',
+};
+---
+<Base lang={lang} route="/projects/" title={lang === 'id' ? 'Proyek Asad Baqir Baozhi' : 'Projects by Asad Baqir Baozhi'} description={intro[lang]}>
+  <div class="wrap page">
+    <h1>{ui.work[lang]}</h1>
+    <p class="intro">{intro[lang]}</p>
+    <ProjectList lang={lang} projects={projects} heading="h2" />
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(32px, 6vw, 80px) clamp(72px, 10vw, 140px); }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; }
+  .intro { margin-top: 20px; max-width: 56ch; font-size: 1.1875rem; }
+</style>

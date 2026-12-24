@@ -1,0 +1,41 @@
+---
+import { ui, type Lang } from '../data/i18n';
+import type { Project } from '../data/projects';
+interface Props { lang: Lang; projects: Project[]; heading?: 'h2' | 'h3' }
+const { lang, projects, heading: Heading = 'h3' } = Astro.props;
+---
+{projects.map((p) => {
+  const href = `/${p.slug}/?lang=${lang}`;
+  return (
+    <article>
+      <a class:list={['shot', p.sheet]} href={href} tabindex="-1" aria-hidden="true">
+        <img src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt[lang]} loading="lazy" />
+      </a>
+      <div>
+        <Heading class="title"><a href={href}>{p.name}</a></Heading>
+        <p>{p.summary[lang]}</p>
+        <p class="part">{p.part[lang]}</p>
+        <dl>
+          <div><dt>{lang === 'id' ? 'Tahun' : 'Year'}</dt><dd>{p.year}</dd></div>
+          <div><dt>{lang === 'id' ? 'Dibuat dengan' : 'Built with'}</dt><dd>{p.stack}</dd></div>
+        </dl>
+        {p.repo && <a href={p.repo}>{ui.code[lang]}</a>}
+      </div>
+    </article>
+  );
+})}
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(40px, 6vw, 80px); }
+  .shot { display: block; padding: 0 16px 16px 0; background: linear-gradient(var(--tone), var(--tone)) 16px 16px / 100% 100% no-repeat; }
+  .shot.yellow { --tone: var(--yellow); }
+  .shot.pink { --tone: var(--pink); }
+  .shot.blue { --tone: var(--blue); }
+  .shot img { width: 100%; border: 2px solid var(--carbon); }
+  article .title { line-height: 1.2; font-size: clamp(1.5rem, 2.4vw, 2rem); font-stretch: 112%; font-weight: 780; letter-spacing: -0.015em; }
+  article p { margin-top: 14px; }
+  .part { color: var(--soft); }
+  article dl { margin-block: 20px; display: grid; gap: 4px; }
+  article dl div { display: flex; gap: 12px; }
+  article dt { color: var(--soft); flex: 0 0 7.5em; }
+  @media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>

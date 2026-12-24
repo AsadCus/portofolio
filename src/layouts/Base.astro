@@ -34,7 +34,7 @@ const url = (l: Lang) => new URL(path(l, route), Astro.site).href;
     <header class="site wrap">
       <a class="name" href={path(lang)}>{profile.name}</a>
       <nav aria-label={lang === 'id' ? 'Utama' : 'Main'}>
-        <a href={path(lang, '/#work')}>{ui.work[lang]}</a>
+        <a href={path(lang, '/projects/')} aria-current={route === '/projects/' ? 'page' : undefined}>{ui.work[lang]}</a>
         <a href={path(lang, '/#experience')}>{ui.experience[lang]}</a>
         <a href={path(lang, '/library/')} aria-current={route === '/library/' ? 'page' : undefined}>{ui.library[lang]}</a>
         <a href="#contact">{ui.contact[lang]}</a>

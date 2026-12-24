@@ -7,6 +7,7 @@ export const path = (lang: Lang, to = '/'): string => (lang === 'id' ? `/id${to}
 
 export const ui = {
   work: { en: 'Projects', id: 'Proyek' },
+  allWork: { en: 'All projects', id: 'Semua proyek' },
   experience: { en: 'Experience', id: 'Pengalaman' },
   library: { en: 'Library', id: 'Perpustakaan' },
   contact: { en: 'Contact', id: 'Kontak' },

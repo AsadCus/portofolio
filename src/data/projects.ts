@@ -13,10 +13,30 @@ export interface Project {
   sheet: 'pink' | 'yellow' | 'blue';
   /** localStorage key the project page keeps its language in. */
   langKey: string;
+  /** Shown on the landing page. Every project is on the Projects page. */
+  featured?: boolean;
 }
 
 /** To add a project: add its page to src/artifacts, its images to public/<slug>, and an entry here. */
 export const projects: Project[] = [
+  {
+    slug: 'travel-management-system',
+    name: 'Travel Management System',
+    year: '2026',
+    summary: {
+      en: 'The back office for Umrah and Hajj agencies, from the first enquiry to the hotel room list. Seats held without payment are released after 14 days.',
+      id: 'Sistem operasional agensi umrah dan haji, dari pertanyaan pertama sampai daftar kamar hotel. Kursi yang tidak dibayar dilepas setelah 14 hari.',
+    },
+    part: {
+      en: 'Main developer on a small team. Private client work, shown here with made-up data.',
+      id: 'Pengembang utama dalam tim kecil. Proyek klien yang privat, ditunjukkan dengan data karangan.',
+    },
+    stack: 'Laravel, React, TypeScript, MySQL',
+    image: { src: '/travel-management-system/img/dashboard.jpg', width: 1440, height: 900, alt: { en: 'Travel agency dashboard with total sales and upcoming departures', id: 'Dashboard agensi travel dengan total penjualan dan keberangkatan terdekat' } },
+    sheet: 'yellow',
+    langKey: 'tms-lang',
+    featured: true,
+  },
   {
     slug: 'dokumentasi-gigi',
     name: 'Dokumentasi Gigi',
@@ -34,24 +54,7 @@ export const projects: Project[] = [
     image: { src: '/dokumentasi-gigi/img/gallery.jpg', width: 1440, height: 900, alt: { en: 'Gallery of check-ups with sample tooth drawings, dates and plaque scores', id: 'Galeri pemeriksaan dengan gambar gigi contoh, tanggal, dan skor plak' } },
     sheet: 'blue',
     langKey: 'gigi-lang',
-  },
-  {
-    slug: 'nugas-tap-tap',
-    name: 'Nugas Tap-Tap',
-    year: '2021',
-    summary: {
-      en: 'School equipment lending by ID card. Tap a card on the reader, the laptop is booked out, and a receipt with the borrower’s photo pops up. Five database triggers keep the stock count right.',
-      id: 'Peminjaman alat sekolah pakai kartu pelajar. Tap kartu di reader, laptop tercatat dipinjam, dan resi dengan foto peminjam muncul. Lima trigger database menjaga hitungan stok tetap benar.',
-    },
-    part: {
-      en: 'School project, with a friend’s help on the tap feature. Reopened in 2026 to fix the database and close SQL injection holes.',
-      id: 'Proyek sekolah, dibantu teman di fitur tap. Dibuka lagi tahun 2026 untuk membenahi database dan menutup celah SQL injection.',
-    },
-    stack: 'PHP, MySQL, jQuery, RFID',
-    repo: 'https://github.com/AsadCus/inventory-tap-tap',
-    image: { src: '/nugas-tap-tap/img/home.jpg', width: 1440, height: 640, alt: { en: 'Nugas dashboard showing 33 items available, 6 on loan, and the latest loans', id: 'Dashboard Nugas: 33 barang tersedia, 6 dipinjam, dan daftar peminjaman terbaru' } },
-    sheet: 'yellow',
-    langKey: 'nugas-lang',
+    featured: true,
   },
   {
     slug: 'quicksilver',
@@ -70,5 +73,42 @@ export const projects: Project[] = [
     image: { src: '/quicksilver/img/cover.jpg', width: 1440, height: 900, alt: { en: 'Quicksilver cover: the word Transportasi over a night-time aerial view of a road', id: 'Cover Quicksilver: tulisan Transportasi di atas foto udara jalan raya malam hari' } },
     sheet: 'pink',
     langKey: 'qs-lang',
+    featured: true,
+  },
+  {
+    slug: 'lelang-online',
+    name: 'LelangGelap',
+    year: '2023',
+    summary: {
+      en: 'An online auction for second-hand goods. Officers list the items, residents place bids, and the project page has an auction you can play.',
+      id: 'Lelang online untuk barang bekas. Petugas mendata barang, masyarakat memasang tawaran, dan di halamannya ada lelang yang bisa dimainkan.',
+    },
+    part: {
+      en: 'Vocational school practical exam (UKK), built in under three weeks.',
+      id: 'Uji Kompetensi Keahlian (UKK) SMK, dibuat kurang dari tiga minggu.',
+    },
+    stack: 'Laravel, Tailwind CSS, MySQL',
+    repo: 'https://github.com/AsadCus/ukk_sistem_lelang_online',
+    image: { src: '/lelang-online/img/detail.jpg', width: 1280, height: 760, alt: { en: 'Auction page for a scooter with its opening price and latest bids', id: 'Halaman lelang motor dengan harga buka dan tawaran terbaru' } },
+    sheet: 'blue',
+    langKey: 'lelang-lang',
+  },
+  {
+    slug: 'nugas-tap-tap',
+    name: 'Nugas Tap-Tap',
+    year: '2021',
+    summary: {
+      en: 'School equipment lending by ID card. Tap a card on the reader, the laptop is booked out, and a receipt with the borrower’s photo pops up. Five database triggers keep the stock count right.',
+      id: 'Peminjaman alat sekolah pakai kartu pelajar. Tap kartu di reader, laptop tercatat dipinjam, dan resi dengan foto peminjam muncul. Lima trigger database menjaga hitungan stok tetap benar.',
+    },
+    part: {
+      en: 'School project, with a friend’s help on the tap feature. Reopened in 2026 to fix the database and close SQL injection holes.',
+      id: 'Proyek sekolah, dibantu teman di fitur tap. Dibuka lagi tahun 2026 untuk membenahi database dan menutup celah SQL injection.',
+    },
+    stack: 'PHP, MySQL, jQuery, RFID',
+    repo: 'https://github.com/AsadCus/inventory-tap-tap',
+    image: { src: '/nugas-tap-tap/img/home.jpg', width: 1440, height: 640, alt: { en: 'Nugas dashboard showing 33 items available, 6 on loan, and the latest loans', id: 'Dashboard Nugas: 33 barang tersedia, 6 dipinjam, dan daftar peminjaman terbaru' } },
+    sheet: 'yellow',
+    langKey: 'nugas-lang',
   },
 ];
