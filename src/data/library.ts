@@ -82,4 +82,22 @@ export const study: Module[] = [
     },
     source: { artifact: '63082566-92d5-47e1-b638-5b6cc962345f', version: '1792548632-c0a0' },
   },
+  {
+    slug: 'k3',
+    name: 'K3',
+    about: {
+      en: 'Occupational health and safety: work-related diseases, their causes, and how they are diagnosed in five steps.',
+      id: 'Kesehatan dan Keselamatan Kerja: penyakit akibat kerja, faktor penyebab, dan lima langkah diagnosisnya.',
+    },
+    source: { artifact: 'e6e4c6d8-2622-4178-93ff-90e510ac9740', version: '1791081719-8458' },
+  },
+  {
+    slug: 'cpet',
+    name: 'CPET',
+    about: {
+      en: 'Cardiopulmonary exercise testing: how the system works, its parameters, operation, calibration and troubleshooting.',
+      id: 'Cardiopulmonary Exercise Test: cara kerja alat, parameter, pengoperasian, kalibrasi, dan troubleshooting.',
+    },
+    source: { artifact: 'b09646fc-e3d3-4273-a9a7-4ee42385b6a9', version: '1791081731-f64c' },
+  },
 ];

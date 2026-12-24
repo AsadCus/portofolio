@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K3: Modul Belajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style id="engine-style">
+/* ENGINE:STYLE v1 — sama untuk semua modul */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f5f7f7; --surface: #ffffff; --surface-2: #f0f4f4; --line: #dde4e4;
+  --text: #17201f; --muted: #62706e; --accent: #40a09d; --accent-strong: #2e7f7c; --accent-soft: #e2f2f1;
+  --group: #eaf3f2; --shadow: 0 1px 2px rgba(20,40,40,.06), 0 8px 24px rgba(20,40,40,.06);
+  --ok-bg: #dcfce7; --ok-tx: #166534; --warn-bg: #fef3c7; --warn-tx: #92400e;
+  --bad-bg: #fee2e2; --bad-tx: #991b1b; --info-bg: #dbeafe; --info-tx: #1e40af;
+  --pro: #166534; --pro-bg: #e8f5ec; --con: #9f1239; --con-bg: #fcecef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1514; --surface: #151d1c; --surface-2: #1b2524; --line: #2a3634;
+    --text: #e6eeed; --muted: #93a3a1; --accent: #5cc0bc; --accent-strong: #7fd3cf; --accent-soft: #173331;
+    --group: #1a2d2b; --shadow: 0 1px 2px rgba(0,0,0,.4);
+    --ok-bg: rgba(34,197,94,.16); --ok-tx: #bbf7d0; --warn-bg: rgba(245,158,11,.16); --warn-tx: #fde68a;
+    --bad-bg: rgba(239,68,68,.16); --bad-tx: #fecaca; --info-bg: rgba(59,130,246,.16); --info-tx: #bfdbfe;
+  --pro: #9fe3b8; --pro-bg: rgba(34,197,94,.12); --con: #fda4af; --con-bg: rgba(244,63,94,.12);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1514; --surface: #151d1c; --surface-2: #1b2524; --line: #2a3634;
+  --text: #e6eeed; --muted: #93a3a1; --accent: #5cc0bc; --accent-strong: #7fd3cf; --accent-soft: #173331;
+  --group: #1a2d2b; --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --ok-bg: rgba(34,197,94,.16); --ok-tx: #bbf7d0; --warn-bg: rgba(245,158,11,.16); --warn-tx: #fde68a;
+  --bad-bg: rgba(239,68,68,.16); --bad-tx: #fecaca; --info-bg: rgba(59,130,246,.16); --info-tx: #bfdbfe;
+  --pro: #9fe3b8; --pro-bg: rgba(34,197,94,.12); --con: #fda4af; --con-bg: rgba(244,63,94,.12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px; line-height: 1.55; padding: 24px 18px 64px;
+}
+img, svg { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.wrap > *, .materi > *, .calc-layout > *, .quiz-layout > * { min-width: 0; }
+
+/* Header */
+.head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between; }
+.course { color: var(--accent-strong); font-weight: 600; font-size: 13px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 2px 0 0; letter-spacing: -.01em; text-wrap: balance; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch; font-size: 14px; }
+.head-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1 1 320px; justify-content: flex-end; }
+.select, .input {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 8px 11px; font-size: 14px; min-height: 40px;
+}
+.input { width: 100%; }
+.search { position: relative; flex: 1 1 240px; max-width: 360px; }
+.results {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); max-height: 60vh; overflow-y: auto; padding: 6px;
+}
+.results button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; }
+.results button:hover, .results button:focus-visible { background: var(--accent-soft); }
+.results .rt { font-weight: 600; font-size: 14px; }
+.results .rk { color: var(--muted); font-size: 12px; }
+.results .empty { padding: 10px; color: var(--muted); font-size: 13px; }
+
+/* Tabs */
+.tabbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); padding: 6px 0; }
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: 0 0 auto; font-weight: 500; border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; white-space: nowrap; }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--text); }
+.sync { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.sync.on::before { background: var(--accent); }
+
+/* Common */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px;
+  padding: 5px 12px; font-size: 13px; font-weight: 500; white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); border-color: transparent; }
+.badge { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.b-pdf { background: var(--accent-soft); color: var(--accent-strong); }
+.b-add { background: var(--info-bg); color: var(--info-tx); }
+.b-ai { background: var(--warn-bg); color: var(--warn-tx); }
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 8px 14px; font-weight: 500; font-size: 14px;
+}
+.btn.primary { background: var(--text); color: var(--surface); border-color: var(--text); }
+.btn.ghost { border-color: transparent; background: none; color: var(--accent-strong); padding: 6px 4px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+thead th { background: var(--surface-2); font-size: 13px; font-weight: 600; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } .flip-inner { transition: none !important; } }
+
+/* Materi */
+.materi { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+.toc { position: sticky; top: 72px; display: grid; gap: 2px; }
+.toc button {
+  text-align: left; border: 0; background: none; padding: 8px 12px; border-radius: 9px; color: var(--muted); font-weight: 500; font-size: 14px;
+  display: flex; gap: 10px; align-items: baseline;
+}
+.toc button .sl { font-size: 12px; margin-left: auto; color: var(--muted); font-weight: 400; white-space: nowrap; }
+.toc button[aria-current="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.toc .sep { border-top: 1px solid var(--line); margin: 8px 12px; }
+.topic-head { margin-bottom: 4px; }
+.topic-head h2 { font-size: 22px; margin: 2px 0 4px; letter-spacing: -.01em; }
+.sec { scroll-margin-top: 80px; }
+.sec + .sec { margin-top: 16px; }
+.sec h3 { font-size: 17px; margin: 0 0 8px; }
+.sec h4 { font-size: 15px; margin: 14px 0 6px; }
+.sec p { margin: 8px 0; max-width: 72ch; }
+.sec ul, .sec ol { padding-left: 20px; margin: 8px 0; max-width: 72ch; }
+.sec li { margin: 3px 0; }
+.formula {
+  display: inline-block; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 6px 0;
+  font-size: 18px; font-weight: 600; letter-spacing: .01em;
+}
+.formula small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; letter-spacing: 0; }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.mini { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--surface-2); }
+.mini > b { display: block; font-size: 15px; }
+.mini .u { color: var(--accent-strong); font-weight: 600; font-size: 13px; }
+.note { border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 14px; max-width: 76ch; border: 1px solid transparent; }
+.note b.nt { display: block; font-size: 13px; margin-bottom: 2px; }
+.note.koreksi { background: var(--warn-bg); color: var(--warn-tx); }
+.note.info { background: var(--info-bg); color: var(--info-tx); }
+.note p { margin: 4px 0; }
+.related { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.related button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 500; color: var(--accent-strong); }
+.dg { display: block; width: 100%; max-width: 440px; height: auto; color: var(--text); margin: 10px 0; }
+.dg .w { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dg .acc { stroke: var(--accent); }
+.dg .fc { fill: currentColor; }
+.dg .fa { fill: var(--accent); }
+.dg .dash { stroke-dasharray: 5 5; stroke: var(--muted); }
+.dg text { fill: currentColor; font-size: 12.5px; font-family: inherit; }
+.dg text.m { fill: var(--muted); }
+.dg text.a { fill: var(--accent-strong); font-weight: 600; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
+.fig { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface-2); }
+.fig .cap { font-size: 13px; color: var(--muted); }
+.pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+/* Calculators */
+.calc-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+.calc-list { display: grid; gap: 2px; position: sticky; top: 72px; }
+.calc-list .grp { font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 12px 4px; }
+.calc-list button { text-align: left; border: 0; background: none; padding: 7px 12px; border-radius: 9px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.calc-list button[aria-current="true"] { background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.calc-head h2 { margin: 0; font-size: 20px; }
+.calc-head .f { font-size: 17px; font-weight: 600; color: var(--accent-strong); margin-top: 2px; }
+.seg { display: inline-flex; gap: 3px; padding: 3px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; flex-wrap: wrap; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 7px; font-weight: 500; font-size: 14px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.field label .u { color: var(--muted); font-weight: 400; }
+.field .hint { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.field .presets { margin-top: 6px; display: flex; gap: 4px; flex-wrap: wrap; }
+.field .presets button { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; font-size: 12px; padding: 2px 9px; }
+.result { border-radius: 12px; background: var(--group); padding: 14px 16px; }
+.result .big { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.result .big small { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+.result.err { background: var(--bad-bg); color: var(--bad-tx); }
+.result.idle { background: var(--surface-2); color: var(--muted); }
+.steps { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.steps li { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 8px; }
+.steps .k { color: var(--muted); font-size: 13px; }
+.steps .v { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.extra { margin-top: 10px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* Contoh soal */
+.cs-list { display: grid; gap: 12px; margin-top: 14px; }
+.cs .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.cs .q { font-weight: 500; }
+.cs ol { margin: 10px 0 6px; padding-left: 22px; }
+.cs .ans { font-weight: 600; color: var(--accent-strong); }
+.sol { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 6px; }
+
+/* Latihan */
+.quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+.qcard .qtext { font-size: 17px; font-weight: 500; margin: 8px 0 14px; white-space: pre-line; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 11px 14px; font-size: 15px;
+  display: flex; gap: 10px; align-items: baseline;
+}
+.opt .l { font-weight: 700; color: var(--muted); width: 18px; flex: 0 0 auto; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.right { background: var(--ok-bg); color: var(--ok-tx); border-color: transparent; }
+.opt.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: transparent; }
+.expl { margin-top: 14px; border-radius: 10px; padding: 12px 14px; background: var(--surface-2); font-size: 14px; }
+.expl b { display: block; }
+.score { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.score b { color: var(--text); font-size: 18px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.prog-row { display: grid; gap: 4px; margin: 10px 0; font-size: 13px; }
+.prog-row .row { justify-content: space-between; }
+.ai-status { font-size: 14px; margin: 10px 0; }
+
+/* Kartu */
+.flip { perspective: 1200px; max-width: 560px; margin: 14px auto 0; }
+.flip-inner {
+  position: relative; min-height: 240px; transition: transform .45s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d;
+}
+.flip.on .flip-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 24px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer;
+}
+.face .t { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.face.back { transform: rotateY(180deg); background: var(--group); }
+.face.back .t { font-size: 18px; font-weight: 500; }
+.face .h { position: absolute; bottom: 12px; font-size: 12px; color: var(--muted); }
+.face .tp { position: absolute; top: 12px; left: 14px; }
+.card-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+
+
+
+/* ---------- Komponen isi materi (dipakai di sections[].html) ---------- */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.two > * { min-width: 0; }
+.trio.wide { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.btn.link { border: 0; background: none; padding: 0; min-height: 0; color: var(--accent-strong); text-align: left; }
+.flow { list-style: none; padding: 0 !important; margin: 12px 0; display: grid; gap: 0; max-width: 78ch; counter-reset: f; }
+.flow > li { counter-increment: f; position: relative; padding: 0 0 18px 44px; margin: 0 !important; }
+.flow > li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.flow > li::after { content: ''; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: var(--line); }
+.flow > li:last-child { padding-bottom: 0; }
+.flow > li:last-child::after { display: none; }
+.flow b.t { display: block; font-size: 15.5px; line-height: 30px; }
+.flow .k { color: var(--accent-strong); font-weight: 600; font-size: 13px; }
+.flow ul { margin: 4px 0 0; font-size: 14px; }
+.timeline { list-style: none; padding: 0 !important; margin: 10px 0; display: grid; gap: 0; max-width: 76ch; }
+.timeline li { display: grid; grid-template-columns: 128px minmax(0,1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
+.timeline li:last-child { border-bottom: 0; }
+.timeline .d { font-weight: 600; color: var(--accent-strong); font-size: 14px; }
+/* ---------- Tambahan engine terpadu ---------- */
+.textarea { width: 100%; min-height: 110px; resize: vertical; line-height: 1.5; font-size: 15px; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 10px 12px; }
+.b-acc { background: var(--accent-soft); color: var(--accent-strong); }
+.b-ok { background: var(--ok-bg); color: var(--ok-tx); }
+.b-warn { background: var(--warn-bg); color: var(--warn-tx); }
+.ai-status.err { color: var(--bad-tx); }
+.views > .view > .card + .card, .stack > * + * { margin-top: 14px; }
+.toc button .ck { margin-left: 6px; color: var(--accent-strong); font-weight: 700; }
+.topic-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.topic-lede { color: var(--muted); margin: 2px 0 10px; max-width: 70ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+.stat { border-radius: 10px; padding: 12px 14px; background: var(--group); }
+.stat .big { font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.stat .lbl { font-size: 13px; color: var(--muted); }
+.stat .src { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.mis { display: grid; gap: 8px; }
+.mis .m { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.mis .m .x, .mis .m .v { border-radius: 6px; padding: 1px 6px; font-weight: 600; font-size: 12px; margin-right: 6px; }
+.mis .m .x { color: var(--bad-tx); background: var(--bad-bg); }
+.mis .m .v { color: var(--ok-tx); background: var(--ok-bg); }
+.mis .m div + div { margin-top: 4px; }
+.disc { counter-reset: d; list-style: none; padding: 0 !important; }
+.disc li { counter-increment: d; padding-left: 30px; position: relative; }
+.disc li::before { content: counter(d); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+/* daftar pilih (mosi, pertanyaan lisan, soal esai) */
+.pick { display: grid; gap: 8px; max-height: 62vh; overflow-y: auto; padding-right: 2px; }
+.pick button { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 500; }
+.pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pick button .t { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.pick button .ok { color: var(--accent-strong); font-weight: 700; }
+.pick-select { display: none; width: 100%; margin-bottom: 10px; }
+.big-q { font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; margin: 6px 0 12px; text-wrap: balance; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.side { border-radius: 12px; padding: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.side.a { background: var(--accent-soft); border-color: transparent; }
+.side.pro { background: var(--pro-bg); border-color: transparent; }
+.side.con { background: var(--con-bg); border-color: transparent; }
+.side h3 { margin: 0 0 6px; font-size: 15px; }
+.side .eg { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.side h4 { margin: 0 0 6px; font-size: 15px; }
+.side.pro h4 { color: var(--pro); }
+.side.con h4 { color: var(--con); }
+.side ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.side li + li { margin-top: 6px; }
+details.more { margin-top: 8px; font-size: 14px; }
+details.more summary { cursor: pointer; font-weight: 600; color: var(--accent-strong); }
+.layout-2 { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.layout-2 > * { min-width: 0; }
+.chat { display: grid; gap: 10px; margin: 12px 0; }
+.msg { border-radius: 12px; padding: 10px 14px; font-size: 14.5px; white-space: pre-wrap; max-width: 92%; }
+.msg .who { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.msg.me { background: var(--accent-soft); justify-self: end; }
+.msg.ai { background: var(--surface-2); border: 1px solid var(--line); }
+.msg.ai .who { color: var(--accent-strong); }
+.msg.sys { background: transparent; color: var(--muted); font-size: 13px; padding: 0; justify-self: center; text-align: center; }
+.verdict { border-radius: 12px; background: var(--group); padding: 14px 16px; margin-top: 12px; }
+.verdict .big { font-size: 26px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.verdict p { margin: 6px 0; max-width: 70ch; }
+.verdict ul { margin: 4px 0 8px; padding-left: 18px; font-size: 14px; }
+.verdict h5 { margin: 10px 0 0; font-size: 13px; }
+.rubric { display: grid; gap: 8px; margin-top: 10px; }
+.rubric .r { display: grid; grid-template-columns: 150px minmax(0, 1fr) 34px; gap: 10px; align-items: center; font-size: 14px; }
+.res-list { display: grid; gap: 6px; margin-top: 10px; }
+.res-list .r { display: grid; grid-template-columns: minmax(0, 1fr) 120px 48px; gap: 10px; align-items: center; font-size: 13.5px; }
+.res-list .r .s { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.linkbtn { border: 0; background: none; padding: 2px 0; text-align: left; font: inherit; color: var(--text); }
+.linkbtn:hover { color: var(--accent-strong); text-decoration: underline; }
+.chain { display: grid; gap: 10px; }
+.chain .c { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); }
+.chain .c b { display: block; font-size: 14.5px; }
+.chain .c p { margin: 4px 0 6px; font-size: 14px; }
+.chain .path { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); }
+.chain .path button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 500; color: var(--accent-strong); }
+.hist { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.hist span { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Studi kasus */
+.chip .sc { margin-left: 6px; color: var(--accent-strong); font-weight: 600; }
+.case-intro { font-size: 16px; max-width: 70ch; margin: 4px 0 14px; }
+.stepper { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+.st { border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; font-size: 12.5px; line-height: 1.3; background: var(--surface-2); color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.st .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--surface); border: 1px solid var(--line); flex: 0 0 auto; }
+.st.cur { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.st.ok .n { background: var(--ok-bg); color: var(--ok-tx); border-color: transparent; }
+.st.no .n { background: var(--bad-bg); color: var(--bad-tx); border-color: transparent; }
+.step-title { font-size: 18px; margin: 0 0 4px; letter-spacing: -.01em; }
+.finding { border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 10px 0; font-size: 14.5px; max-width: 74ch; }
+.finding b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.trail { margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; display: grid; gap: 6px; font-size: 13.5px; }
+.trail li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; }
+.trail .tl { color: var(--muted); }
+/* Pilah */
+.pitem { font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; margin: 10px 0 16px; text-wrap: balance; min-height: 58px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.fbtn { border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; font-weight: 600; font-size: 14px; background: var(--surface); }
+.fbtn:hover:not(:disabled) { border-color: var(--accent); }
+.fbtn:disabled { opacity: 1; cursor: default; }
+.fbtn.right { background: var(--ok-bg); color: var(--ok-tx); border-color: transparent; }
+.fbtn.wrong { background: var(--bad-bg); color: var(--bad-tx); border-color: transparent; }
+.fbtn.dim { opacity: .5; }
+details.cheat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--surface-2); }
+details.cheat summary { font-weight: 600; cursor: pointer; font-size: 14px; }
+details.cheat dl { margin: 10px 0 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; }
+details.cheat dt { font-weight: 600; }
+details.cheat dd { margin: 0; color: var(--muted); }
+@media (max-width: 860px) {
+  .materi, .calc-layout, .quiz-layout { grid-template-columns: 1fr; }
+  .toc, .calc-list { position: static; display: flex; overflow-x: auto; gap: 4px; padding-bottom: 4px; scrollbar-width: thin; }
+  .toc button, .calc-list button { flex: 0 0 auto; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); }
+  .toc .sep, .calc-list .grp { display: none; }
+  .toc button .sl { display: none; }
+}
+@media (max-width: 520px) {
+  body { padding: 16px 12px 56px; font-size: 15px; }
+  h1 { font-size: 22px; }
+  .card { padding: 14px; }
+  .steps li { grid-template-columns: 1fr; gap: 0; }
+  .search { max-width: none; }
+}
+@media (max-width: 860px) {
+  .two { grid-template-columns: 1fr; }
+  .layout-2 { grid-template-columns: 1fr; }
+  .pick { display: none; }
+  .pick-select { display: block; }
+  .sides { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+  .rubric .r { grid-template-columns: 110px minmax(0, 1fr) 30px; }
+  .res-list .r { grid-template-columns: minmax(0, 1fr) 70px 44px; }
+  .msg { max-width: 100%; }
+  .st .lb { display: none; }
+  .st { justify-content: center; padding: 7px 4px; }
+  .trail li { grid-template-columns: 1fr; gap: 0; }
+  .pitem { font-size: 19px; }
+  details.cheat dl { grid-template-columns: 1fr; gap: 0; }
+  details.cheat dd { margin-bottom: 8px; }
+}
+</style>
+<style id="modul-style">
+/* Gaya khusus mata kuliah (opsional) */
+:root { --psi-bg: #f3e8ff; --psi-tx: #6b21a8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --psi-bg: rgba(168,85,247,.18); --psi-tx: #e9d5ff; } }
+:root[data-theme="dark"] { --psi-bg: rgba(168,85,247,.18); --psi-tx: #e9d5ff; }
+.f-bio { background: var(--ok-bg); color: var(--ok-tx); }
+.f-erg { background: var(--accent-soft); color: var(--accent-strong); }
+.f-fis { background: var(--info-bg); color: var(--info-tx); }
+.f-kim { background: var(--warn-bg); color: var(--warn-tx); }
+.f-psi { background: var(--psi-bg); color: var(--psi-tx); }
+.macam { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+.mc { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface-2); }
+.mc .nm { font-weight: 600; font-size: 15px; display: block; margin-bottom: 6px; }
+.mc h4 { margin: 10px 0 2px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.mc ul { margin: 0; padding-left: 18px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="course" id="course"></div>
+      <h1 id="ch-title"></h1>
+      <p class="lede" id="ch-lede"></p>
+    </div>
+    <div class="head-tools">
+      <select class="select" id="bab" aria-label="Pilih pertemuan" hidden></select>
+      <div class="search">
+        <input class="input" id="q" type="search" autocomplete="off" placeholder="Cari materi, rumus, istilah…" aria-label="Cari di modul">
+        <div class="results" id="results" hidden></div>
+      </div>
+    </div>
+  </header>
+  <div class="tabbar"><div class="tabs" role="tablist" id="tabs"></div></div>
+  <main class="views" id="views"></main>
+  <footer class="row small muted">
+    <span class="sync" id="sync">Menyiapkan penyimpanan progres…</span>
+  </footer>
+</div>
+
+<script id="engine-core">
+'use strict';
+/* =========================================================================
+   ENGINE:CORE v1 — utilitas bersama. JANGAN diubah per mata kuliah.
+   ========================================================================= */
+const ENGINE_VERSION = '1.0';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const strip = h => String(h ?? '').replace(/<(svg|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/µ/g, 'u');
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function nf(x, sig = 4) {
+  if (!isFinite(x)) return '—';
+  const v = Number(Number(x).toPrecision(sig));
+  return v.toLocaleString('id-ID', { maximumFractionDigits: 12 });
+}
+const rp = x => { if (!isFinite(x)) return '—'; const r = Math.round(x * 100) / 100; return 'Rp' + r.toLocaleString('id-ID', { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+const PFX = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
+function eng(x, u = '', sig = 4) {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0 ' + u;
+  const a = Math.abs(x);
+  for (const [f, p] of PFX) {
+    if (a >= f * 0.99995) {
+      const v = Number((x / f).toPrecision(sig));
+      if (Math.abs(v) >= 1000 && f < 1e9) continue;
+      return nf(x / f, sig) + ' ' + p + u;
+    }
+  }
+  return nf(x / 1e-12, sig) + ' p' + u;
+}
+function eng2(x, u) {
+  if (!isFinite(x) || x === 0) return eng(x, u);
+  const a = Math.abs(x);
+  for (let i = 0; i < PFX.length; i++) {
+    const [f, p] = PFX[i];
+    if (a >= f * 0.99995) {
+      const v = Number((x / f).toPrecision(4));
+      if (Math.abs(v) >= 1000 && i > 0) return nf(x / PFX[i - 1][0]) + ' ' + PFX[i - 1][1] + u;
+      return nf(x / f) + ' ' + p + u;
+    }
+  }
+  return nf(x / 1e-12) + ' p' + u;
+}
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const sup = n => String(n).split('').map(c => SUP[c] ?? c).join('');
+function sci(x, u = '') {
+  if (!isFinite(x)) return '—';
+  if (x === 0) return '0' + (u ? ' ' + u : '');
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  if (e >= -2 && e < 4) return nf(x) + (u ? ' ' + u : '');
+  return nf(x / Math.pow(10, e)) + '×10' + sup(e) + (u ? ' ' + u : '');
+}
+const MULT = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, R: 1, m: 1e-3, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, n: 1e-9, p: 1e-12 };
+function parseVal(str) {
+  if (str == null) return NaN;
+  let s = String(str).trim().replace(/\s+/g, '');
+  if (!s) return NaN;
+  s = s.replace(/(Ω|ohm|Ohm|OHM|Hz|hz|F|H|V|A|W|%)$/, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  let m = s.match(/^(\d+)([GMkKRmuµμnp])(\d+)$/);
+  if (m) return parseFloat(m[1] + '.' + m[3]) * MULT[m[2]];
+  m = s.match(/^([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)([GMkKRmuµμnp]?)$/);
+  if (!m) return NaN;
+  return parseFloat(m[1]) * (m[2] ? MULT[m[2]] : 1);
+}
+/* Soal pilihan ganda dari generator: jawaban benar + 3 pengecoh unik */
+function mcq(t, q, correct, wrongs, p, extra = {}) {
+  const uniq = [...new Set(wrongs.filter(w => w && w !== correct))].slice(0, 3);
+  if (uniq.length < 3) return null;
+  const o = shuffle([correct, ...uniq]);
+  return { t, q, o, k: o.indexOf(correct), p, gen: true, ...extra };
+}
+const readJSON = key => { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch { return null; } };
+</script>
+<script id="modul">
+/* =========================================================================
+   MODUL: K3 (Kesehatan dan Keselamatan Kerja) — isi khusus mata kuliah.
+   Engine (ENGINE:CORE / ENGINE:APP) tidak boleh diubah; tambah materi baru
+   dengan menambah objek ke MODUL.bab.
+   ========================================================================= */
+const FAKTOR = {"fisika": {"n": "Fisika", "c": "f-fis", "eg": "Bising, suhu tinggi, suhu rendah, radiasi, tekanan udara, getaran"}, "kimia": {"n": "Kimia", "c": "f-kim", "eg": "Debu, gas, uap, pelarut, logam berat, pestisida"}, "biologi": {"n": "Biologi", "c": "f-bio", "eg": "Virus (rabies, hepatitis), bakteri (TBC)"}, "ergonomi": {"n": "Ergonomi", "c": "f-erg", "eg": "Cara kerja, posisi kerja, alat kerja, konstruksi tidak ergonomis"}, "psikososial": {"n": "Psikososial", "c": "f-psi", "eg": "Organisasi kerja, kerja monoton, shift, beban berlebih, terpencil"}};
+const MACAM_PAK = [{"n": "Penyakit paru-paru akibat kerja", "f": ["kimia", "biologi"], "contoh": ["Pneumokoniosis (silicosis, asbestosis, byssinosis)", "Asma akibat kerja", "Bronkitis kronis karena paparan zat iritan", "Tuberkulosis akibat kerja, misalnya pada petugas kesehatan"], "sumber": ["Debu industri (silika, asbes, kapas)", "Gas dan uap kimia (klorin, amonia)", "Bakteri TBC dari pasien, pada tenaga kesehatan"]}, {"n": "Penyakit kulit akibat kerja (dermatitis kontak)", "f": ["kimia", "biologi"], "contoh": ["Dermatitis kontak iritan atau alergi", "Infeksi kulit akibat kontaminasi mikroorganisme"], "sumber": ["Bahan kimia (pelarut, detergen, logam)", "Getah tanaman atau lateks", "Mikroorganisme di lingkungan kerja (tenaga medis, peternak)"]}, {"n": "Gangguan pendengaran akibat bising", "f": ["fisika"], "contoh": ["Noise-Induced Hearing Loss (NIHL): kehilangan pendengaran akibat paparan bising berlebihan dalam jangka waktu tertentu, terutama di lingkungan kerja"], "sumber": ["Bising mesin industri (pabrik, tambang)", "Paparan suara keras berkepanjangan (lebih dari 85 dB)"]}, {"n": "Gangguan muskuloskeletal (MSDs)", "f": ["ergonomi", "fisika"], "contoh": ["Low Back Pain (LBP)", "Carpal Tunnel Syndrome", "Tendinitis"], "sumber": ["Posisi kerja tidak ergonomis", "Gerakan berulang dan berat (mengangkat, mendorong)", "Getaran alat berat"]}, {"n": "Penyakit akibat pajanan zat kimia", "f": ["kimia"], "contoh": ["Keracunan timbal, merkuri, arsen, pestisida", "Penyakit hati atau ginjal karena bahan kimia"], "sumber": ["Industri kimia, pelapisan logam, pertanian (pestisida)", "Kurangnya alat pelindung diri (APD)"]}, {"n": "Kanker akibat kerja", "f": ["kimia", "fisika"], "contoh": ["Kanker paru-paru (asbes, radon)", "Kanker kulit (radiasi UV)", "Leukemia (benzena)"], "sumber": ["Pajanan bahan karsinogenik (asbes, formaldehida, benzena)", "Pajanan radiasi (ionisasi dan non-ionisasi)"]}, {"n": "Penyakit infeksi akibat kerja", "f": ["biologi"], "contoh": ["Hepatitis B dan C, HIV", "Bruselosis, leptospirosis"], "sumber": ["Pekerjaan berisiko: petugas kesehatan, peternak, pekerja laboratorium", "Pajanan darah atau cairan tubuh yang terinfeksi"]}, {"n": "Gangguan psikososial akibat beban kerja", "f": ["psikososial"], "contoh": ["Stres kerja", "Burnout syndrome", "Gangguan kecemasan atau depresi"], "sumber": ["Tekanan kerja tinggi, jam kerja panjang", "Konflik di tempat kerja", "Kurangnya dukungan sosial dan manajemen"]}];
+const BAB_PAK = {"id": "pak", "label": "PAK", "judul": "Penyakit Akibat Kerja (PAK)", "lede": "Apa itu PAK, bagaimana mendiagnosisnya dalam lima langkah, lima faktor penyebabnya, dan delapan kelompok penyakit yang paling sering ditemui di tempat kerja.", "topik": [{"id": "pengertian", "judul": "Pengertian dan ciri PAK", "short": "Pengertian", "sections": [{"h": "", "html": "\n      <p><b>Penyakit Akibat Kerja (PAK)</b>, atau <i>occupational disease</i>, adalah <b>setiap penyakit yang disebabkan oleh pekerjaan atau lingkungan kerja</b>.</p>\n      <h3>Dua istilah, satu pengertian</h3>\n      <div class=\"trio\">\n        <div class=\"mini\"><span class=\"u\">Kepres 22 Tahun 1993</span><b>Penyakit yang timbul karena hubungan kerja</b></div>\n        <div class=\"mini\"><span class=\"u\">Permennakertrans No. Per. 01/Men/1981</span><b>Penyakit akibat kerja</b></div>\n      </div>\n      <p>Keduanya menunjuk hal yang sama: penyakit yang disebabkan oleh pekerjaan atau lingkungan kerja.</p>\n      <h3>Enam ciri PAK</h3>\n      <div class=\"trio\">\n        <div class=\"mini\"><b>Timbul karena pekerjaan</b><p>Penyakitnya muncul karena adanya pekerjaan.</p></div>\n        <div class=\"mini\"><b>Ada sebabnya</b><p>Terdapat sebab-sebab yang bisa ditelusuri.</p></div>\n        <div class=\"mini\"><b>Man made disease</b><p>Penyakit buatan manusia.</p></div>\n        <div class=\"mini\"><b>Dapat dicegah</b><p>Karena sebabnya diketahui, pajanannya bisa dikendalikan.</p></div>\n        <div class=\"mini\"><b>Wajib dilaporkan</b><p>Kasus PAK harus dilaporkan.</p></div>\n        <div class=\"mini\"><b>Mendapat kompensasi</b><p>Bersifat <i>compensable</i>.</p></div>\n      </div>\n      <h3>Tiga penanda PAK</h3>\n      <ul>\n        <li>Diakibatkan <b>pekerjaan yang dilakukan</b>, <b>kondisi lingkungan kerja</b>, atau <b>kegiatan secara kontinu</b> yang berdampak pada kesehatan.</li>\n        <li>Terjadi akibat <b>kerja yang spesifik</b> dan menimbulkan <b>kondisi patologis spesifik</b>.</li>\n        <li>Didukung oleh <b>data klinis, patologis, dan analisa pekerjaan</b>.</li>\n      </ul>"}]}, {"id": "banding", "judul": "PAK dan penyakit berhubungan dengan kerja", "short": "PAK vs berhubungan kerja", "sections": [{"h": "", "html": "\n      <p>Dua istilah ini sering tertukar. Bedanya ada pada peran pekerjaan: <b>menyebabkan</b> atau hanya <b>memperberat</b>.</p>\n      <div class=\"two\">\n        <div class=\"side a\"><h3>Penyakit akibat kerja</h3>\n          <ul>\n            <li><b>Disebabkan</b> oleh pekerjaan atau lingkungan kerja.</li>\n            <li>Akibat kerja yang spesifik dengan kondisi patologis spesifik.</li>\n            <li>Didukung data klinis, patologis, dan analisa pekerjaan.</li>\n          </ul>\n          <div class=\"eg\">Contoh tambahan (di luar slide): silikosis pada pemotong batu.</div>\n        </div>\n        <div class=\"side\"><h3>Penyakit berhubungan dengan kerja</h3>\n          <ul>\n            <li><b>Diperberat</b> karena pekerjaannya.</li>\n            <li>Frekuensinya lebih tinggi pada jenis pekerjaan tertentu.</li>\n            <li>Etiologi kompleks (penyebabnya banyak).</li>\n          </ul>\n          <div class=\"eg\">Contoh tambahan (di luar slide): asma sejak kecil yang makin sering kambuh di ruang kerja berdebu.</div>\n        </div>\n      </div>\n      <p><button class=\"btn\" data-act=\"tab\" data-v=\"kasus\">Coba bedakan lewat studi kasus</button></p>"}]}, {"id": "rendah", "judul": "Mengapa diagnosis PAK masih rendah", "short": "Diagnosis PAK rendah", "sections": [{"h": "", "html": "\n      <p>Angka PAK yang kecil tidak otomatis berarti pekerja sehat. Slide menyebut enam kemungkinan penyebabnya.</p>\n      <div class=\"trio\">\n        <div class=\"mini\"><b>Tak ada PAK</b><p>Memang tidak terjadi kasus.</p></div>\n        <div class=\"mini\"><b>Tak terdiagnosis</b><ul><li>Tidak tahu atau tidak bisa mendiagnosis PAK</li><li>Data pendukung tidak ada</li></ul></div>\n        <div class=\"mini\"><b>Tak dilaporkan</b><ul><li>Tak memahami ketentuan</li><li>Kebijakan perusahaan</li><li>Dilaporkan sebagai penyakit umum</li></ul></div>\n        <div class=\"mini\"><b>Data awal tidak ada</b><p>Rikes (pemeriksaan kesehatan) awal tidak dilakukan.</p></div>\n        <div class=\"mini\"><b>Rikes bermasalah</b><p>Rikes tidak dilakukan atau tidak sesuai.</p></div>\n        <div class=\"mini\"><b>Monitoring lingkungan kerja bermasalah</b><p>Tidak dilakukan, atau dilakukan tapi tidak sesuai dengan faktor lingkungan kerja.</p></div>\n      </div>\n      <div class=\"note info\"><b class=\"nt\">Cara mengingat</b><p>Hanya satu dari enam yang berarti \"memang sehat\". Lima lainnya adalah masalah sistem: kemampuan diagnosis, pelaporan, data awal, rikes, dan monitoring.</p></div>"}]}, {"id": "langkah", "judul": "Lima langkah mendiagnosis PAK", "short": "Lima langkah diagnosis", "sections": [{"h": "", "html": "\n      <p>Diagnosis PAK ditegakkan berurutan. Penyakitnya ditetapkan dulu secara medis, baru kaitannya dengan pekerjaan dibuktikan.</p>\n      <ol class=\"flow\">\n        <li><b class=\"t\">Diagnosis klinis</b>\n          <span class=\"k\">Menetapkan penyakit secara medis, tanpa melihat terlebih dahulu faktor pekerjaan.</span>\n          <ul>\n            <li>Berdasarkan tanda dan gejala, pemeriksaan fisik, dan pemeriksaan penunjang.</li>\n            <li>Dilakukan melalui pemeriksaan medis oleh tenaga kesehatan.</li>\n            <li>Meliputi anamnesis, pemeriksaan fisik, dan penunjang (laboratorium, radiologi, spirometri, dll).</li>\n          </ul></li>\n        <li><b class=\"t\">Menentukan hubungan sebab akibat</b>\n          <span class=\"k\">Apakah pekerjaan atau lingkungan kerja berkaitan langsung dengan penyakitnya?</span>\n          <ul>\n            <li>Yang dinilai: cara kerja, sifat pekerjaan, jenis pajanan, proses kerja, bahan berbahaya yang digunakan.</li>\n            <li>Caranya: interview riwayat pekerjaan dan riwayat penyakit.</li>\n            <li>Mengacu pada daftar PAK resmi, misalnya dari ILO atau Permenaker RI.</li>\n          </ul></li>\n        <li><b class=\"t\">Menilai jumlah dan durasi pajanan</b>\n          <span class=\"k\">Berapa lama, seberapa sering, dan seberapa banyak pekerja terpapar.</span>\n          <ul>\n            <li>Sumber data: rekam medis kerja, hasil pemeriksaan lingkungan kerja, wawancara dengan pekerja dan pengawas.</li>\n          </ul></li>\n        <li><b class=\"t\">Mengevaluasi kemungkinan penyebab lain</b>\n          <span class=\"k\">Menyingkirkan penyebab di luar pekerjaan (non-occupational causes).</span>\n          <ul>\n            <li>Gaya hidup (merokok, alkohol), riwayat penyakit keluarga, infeksi, atau kondisi lain.</li>\n            <li>Membandingkan dengan prevalensi umum penyakit itu di populasi non-pekerja.</li>\n          </ul></li>\n        <li><b class=\"t\">Menetapkan diagnosis PAK</b>\n          <span class=\"k\">Ditegakkan jika semua kriteria terpenuhi.</span>\n          <ul>\n            <li>Dilakukan oleh dokter pemeriksa PAK yang memiliki kompetensi dan kewenangan sesuai peraturan perundangan.</li>\n            <li>Penting untuk klaim jaminan kecelakaan kerja, intervensi medis, dan perbaikan lingkungan kerja.</li>\n          </ul></li>\n      </ol>\n      <div class=\"note info\"><b class=\"nt\">Di luar slide</b><p>Permenkes No. 56 Tahun 2016 menjabarkan diagnosis PAK dalam tujuh langkah: diagnosis klinis, pajanan yang dialami, hubungan pajanan dengan penyakit, besarnya pajanan, faktor individu, faktor lain di luar pekerjaan, dan diagnosis okupasi. Versi lima langkah di slide adalah bentuk ringkasnya. Untuk ujian, pakai versi dosen.</p></div>\n      <p><button class=\"btn\" data-act=\"tab\" data-v=\"kasus\">Latih lima langkah ini di studi kasus</button></p>"}]}, {"id": "aturan", "judul": "Peraturan perundangan terkait PAK", "short": "Peraturan", "sections": [{"h": "", "html": "\n      <p>Slide mencantumkan tujuh peraturan. Kolom \"tentang\" tidak ada di slide dan ditambahkan supaya nomornya lebih mudah diingat.</p>\n      <div class=\"scroll\"><table>\n        <thead><tr><th>Peraturan</th><th>Tentang (tambahan)</th></tr></thead>\n        <tbody>\n          <tr><td><b>UU No. 1 Tahun 1970</b></td><td>Keselamatan Kerja</td></tr>\n          <tr><td><b>UU No. 3 Tahun 1992</b></td><td>Jaminan Sosial Tenaga Kerja (Jamsostek)</td></tr>\n          <tr><td><b>PP 14 Tahun 1993</b></td><td>Penyelenggaraan Program Jamsostek</td></tr>\n          <tr><td><b>Kepres 22 Tahun 1993</b></td><td>Penyakit yang Timbul karena Hubungan Kerja</td></tr>\n          <tr><td><b>Permennakertrans No. Per. 01/Men/1981</b></td><td>Kewajiban Melapor Penyakit Akibat Kerja</td></tr>\n          <tr><td><b>Kepmenaker No. Kepts. 333 Tahun 1989</b></td><td>Diagnosis dan Pelaporan Penyakit Akibat Kerja</td></tr>\n          <tr><td><b>Permennakertrans No. Per. 25/Men/XII/2008</b></td><td>Pedoman Diagnosis dan Penilaian Cacat karena Kecelakaan dan Penyakit Akibat Kerja</td></tr>\n        </tbody>\n      </table></div>\n      <div class=\"note koreksi\"><b class=\"nt\">Pembaruan (di luar slide)</b>\n        <p>Sebagian aturan di slide sudah diganti. <b>Kepres 22 Tahun 1993 telah dicabut</b> dan digantikan <b>Perpres No. 7 Tahun 2019 tentang Penyakit Akibat Kerja</b>. Program Jamsostek (UU 3/1992 dan PP 14/1993) kini berjalan lewat BPJS Ketenagakerjaan, dengan dasar UU No. 24 Tahun 2011 dan PP No. 44 Tahun 2015 tentang JKK dan JKM.</p>\n        <p>Untuk ujian, hafalkan daftar versi slide. Sebutkan pembaruannya kalau ditanya aturan yang berlaku sekarang, dan cek naskah resminya sebelum mengutip.</p></div>"}]}, {"id": "faktor", "judul": "Lima faktor penyebab PAK", "short": "Lima faktor penyebab", "sections": [{"h": "", "html": "\n      <p>Semua penyebab PAK dikelompokkan ke dalam lima faktor. Faktor kimia paling panjang rinciannya, jadi dibahas di bagian tersendiri.</p>\n      <div class=\"trio wide\">\n        <div class=\"mini\"><span class=\"badge f-fis\">Fisika</span>\n          <ul><li>Suara tinggi atau bising</li><li>Temperatur atau suhu tinggi</li><li>Temperatur rendah</li><li>Radiasi</li><li>Tekanan udara</li><li>Getaran</li></ul></div>\n        <div class=\"mini\"><span class=\"badge f-kim\">Kimia</span>\n          <p>Dilihat dari asal, bentuk, jalan masuk, dan efeknya terhadap tubuh.</p>\n          <p><button class=\"btn link\" data-act=\"sec\" data-v=\"kimia\">Buka rincian faktor kimia</button></p></div>\n        <div class=\"mini\"><span class=\"badge f-bio\">Biologi</span>\n          <ul><li><b>Viral:</b> rabies, hepatitis</li><li><b>Bakterial:</b> TBC</li></ul></div>\n        <div class=\"mini\"><span class=\"badge f-erg\">Ergonomi atau fisiologi</span>\n          <h4>Penyebab</h4><p>Cara kerja, posisi kerja, alat kerja, lingkungan kerja, konstruksi tidak ergonomis.</p>\n          <h4>Efek terhadap tubuh</h4><p>Kelelahan fisik, nyeri otot, deformitas tulang, perubahan bentuk, dislokasi.</p></div>\n        <div class=\"mini\"><span class=\"badge f-psi\">Psikososial</span>\n          <h4>Penyebab</h4><p><b>Organisasi kerja:</b> tipe kepemimpinan, hubungan kerja, komunikasi, keamanan.</p><p><b>Tipe kerja:</b> monoton, berulang-ulang, kerja berlebihan, kerja kurang, kerja shift, terpencil.</p>\n          <h4>Akibat</h4><p>Stres, psikosomatis, somatis.</p></div>\n      </div>\n      <p><button class=\"btn\" data-act=\"tab\" data-v=\"pilah\">Latih di Pilah faktor</button></p>"}]}, {"id": "kimia", "judul": "Faktor kimia secara rinci", "short": "Faktor kimia", "sections": [{"h": "", "html": "\n      <p>Bahan kimia di tempat kerja dijelaskan lewat empat pertanyaan: dari mana asalnya, apa bentuknya, lewat mana masuk ke tubuh, dan apa efeknya.</p>\n      <div class=\"trio\">\n        <div class=\"mini\"><b>Asal</b>\n          <ul><li>Bahan baku</li><li>Bahan tambahan</li><li>Hasil antara</li><li>Hasil samping</li><li>Hasil (produk)</li><li>Sisa produksi atau bahan buangan</li></ul></div>\n        <div class=\"mini\"><b>Bentuk</b>\n          <ul><li>Padat</li><li>Cair</li><li>Gas</li><li>Uap</li><li>Partikel</li></ul></div>\n        <div class=\"mini\"><b>Jalan masuk</b>\n          <ul><li><b>Inhalasi:</b> rute paling sering</li><li><b>Penyerapan kulit dan selaput lendir:</b> lebih sering terjadi</li><li><b>Penelanan:</b> tidak lazim</li></ul></div>\n      </div>\n      <h3>Efek terhadap tubuh</h3>\n      <div class=\"chips\">\n        <span class=\"badge f-kim\">Iritasi</span><span class=\"badge f-kim\">Alergi</span><span class=\"badge f-kim\">Korosif</span><span class=\"badge f-kim\">Keracunan sistemik</span><span class=\"badge f-kim\">Kanker</span><span class=\"badge f-kim\">Kerusakan atau kelainan janin</span><span class=\"badge f-kim\">Pneumoconiosis</span><span class=\"badge f-kim\">Efek bius (narkose)</span><span class=\"badge f-kim\">Pengaruh genetik</span>\n      </div>\n      <h3>Target organ paling lazim</h3>\n      <div class=\"chips\">\n        <span class=\"badge b-acc\">Kulit</span><span class=\"badge b-acc\">Paru</span><span class=\"badge b-acc\">Hati</span><span class=\"badge b-acc\">Sistem saraf</span><span class=\"badge b-acc\">Sumsum tulang</span><span class=\"badge b-acc\">Ginjal</span><span class=\"badge b-acc\">Kardiovaskuler</span>\n      </div>\n      <div class=\"note info\"><b class=\"nt\">Cara mengingat</b><p>Dua target pertama, kulit dan paru, adalah pintu masuk utama bahan kimia (penyerapan kulit dan inhalasi). Hati dan ginjal adalah organ yang mengolah dan membuang racun.</p></div>"}]}, {"id": "macam", "judul": "Delapan macam PAK dan sumber penyebabnya", "short": "Delapan macam PAK", "sections": [{"h": "", "html": "\n      <p>Delapan kelompok PAK yang umum ditemui. Saring menurut faktor penyebab untuk melihat kaitannya dengan lima faktor.</p>\n      <div class=\"chips\" id=\"mf\"></div>\n      <div class=\"macam\" id=\"macam-grid\"></div>\n      <div class=\"note info\"><b class=\"nt\">Catatan istilah (di luar slide)</b><p>Label faktor pada tiap kartu adalah pemetaan tambahan ke lima faktor penyebab. Slide menulis radiasi \"ionisasi dan non-ionisasi\"; istilah bakunya radiasi pengion dan non-pengion.</p></div>"}]}, {"id": "jebakan", "judul": "Yang sering tertukar", "short": "Sering tertukar", "sections": [{"h": "", "html": "\n      <p>Delapan pernyataan keliru yang mudah muncul sebagai pengecoh soal.</p>\n      <div class=\"mis\">\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>Diagnosis klinis sudah memperhitungkan pekerjaan pasien.</div><div><span class=\"v\">Benar</span>Langkah 1 menetapkan penyakit secara medis dulu, tanpa melihat faktor pekerjaan. Pekerjaan baru dinilai di langkah 2.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>PAK sama dengan penyakit berhubungan dengan kerja.</div><div><span class=\"v\">Benar</span>PAK disebabkan oleh pekerjaan. Penyakit berhubungan dengan kerja hanya diperberat oleh pekerjaan dan etiologinya kompleks.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>Bahan kimia paling sering masuk lewat mulut.</div><div><span class=\"v\">Benar</span>Inhalasi adalah rute paling sering. Penelanan justru tidak lazim.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>PAK adalah risiko pekerjaan yang tidak bisa dihindari.</div><div><span class=\"v\">Benar</span>PAK adalah man made disease dan dapat dicegah.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>Angka PAK rendah berarti tempat kerja aman.</div><div><span class=\"v\">Benar</span>Bisa juga karena tak terdiagnosis, tak dilaporkan, data awal tidak ada, atau rikes dan monitoring tidak sesuai.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>Getaran termasuk faktor ergonomi.</div><div><span class=\"v\">Benar</span>Getaran tercantum sebagai faktor fisika. Getaran alat berat memang menjadi salah satu sumber gangguan muskuloskeletal.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>Stres kerja bukan PAK karena bukan penyakit fisik.</div><div><span class=\"v\">Benar</span>Psikososial adalah satu dari lima faktor penyebab. Akibatnya stres, psikosomatis, dan somatis.</div></div>\n        <div class=\"m\"><div><span class=\"x\">Keliru</span>Dokter mana pun dapat menetapkan PAK.</div><div><span class=\"v\">Benar</span>Penetapan dilakukan dokter pemeriksa PAK yang punya kompetensi dan kewenangan sesuai peraturan.</div></div>\n      </div>"}]}], "kuis": [{"id": "b0", "t": "pengertian", "q": "Penyakit akibat kerja didefinisikan sebagai…", "o": ["Setiap penyakit yang disebabkan oleh pekerjaan atau lingkungan kerja", "Setiap penyakit yang diperberat oleh pekerjaan", "Setiap penyakit yang diderita selama masa kontrak kerja", "Setiap cedera yang terjadi di tempat kerja"], "k": 0, "p": "Kata kuncinya \"disebabkan oleh pekerjaan atau lingkungan kerja\". \"Diperberat\" adalah ciri penyakit berhubungan dengan kerja."}, {"id": "b1", "t": "pengertian", "q": "Istilah \"penyakit yang timbul karena hubungan kerja\" dipakai dalam…", "o": ["Kepres 22 Tahun 1993", "Permennakertrans No. Per. 01/Men/1981", "UU No. 1 Tahun 1970", "Kepmenaker No. Kepts. 333 Tahun 1989"], "k": 0, "p": "Kepres 22/1993 memakai \"penyakit yang timbul karena hubungan kerja\", sedangkan Permennakertrans Per. 01/Men/1981 memakai \"penyakit akibat kerja\"."}, {"id": "b2", "t": "pengertian", "q": "Manakah yang BUKAN ciri PAK?", "o": ["Tidak dapat dicegah", "Wajib dilaporkan", "Mendapat kompensasi", "Merupakan man made disease"], "k": 0, "p": "PAK justru dapat dicegah, karena sebab-sebabnya diketahui."}, {"id": "b3", "t": "pengertian", "q": "PAK disebut compensable. Artinya…", "o": ["Penderitanya mendapatkan kompensasi", "Penyakitnya dapat sembuh sendiri", "Penyakitnya dapat dicegah dengan APD", "Kasusnya cukup dicatat perusahaan"], "k": 0, "p": "Compensable berarti mendapatkan kompensasi."}, {"id": "b4", "t": "pengertian", "q": "Penetapan PAK didukung oleh data…", "o": ["Klinis, patologis, dan analisa pekerjaan", "Klinis, keuangan, dan absensi", "Patologis, absensi, dan masa kerja", "Analisa pekerjaan dan penilaian kinerja"], "k": 0, "p": "Slide menyebut PAK didukung data klinis, patologis, dan analisa pekerjaan."}, {"id": "b5", "t": "banding", "q": "Ciri penyakit berhubungan dengan kerja adalah…", "o": ["Diperberat karena pekerjaan dan etiologinya kompleks", "Disebabkan langsung oleh satu pajanan spesifik", "Hanya terjadi pada pekerja pabrik", "Selalu tercantum dalam daftar PAK resmi"], "k": 0, "p": "Tiga cirinya: diperberat pekerjaan, frekuensi lebih tinggi pada pekerjaan tertentu, dan etiologi kompleks."}, {"id": "b6", "t": "banding", "q": "Seorang pekerja punya asma sejak kecil. Serangannya makin sering setelah bekerja di gudang berdebu. Kondisi ini paling tepat disebut…", "o": ["Penyakit berhubungan dengan kerja", "Penyakit akibat kerja", "Kecelakaan kerja", "Penyakit umum tanpa kaitan dengan pekerjaan"], "k": 0, "p": "Pekerjaan tidak menyebabkan, tetapi memperberat penyakit yang sudah ada."}, {"id": "b7", "t": "rendah", "q": "Kasus PAK dicatat perusahaan sebagai penyakit umum. Ini termasuk alasan diagnosis PAK rendah dalam kelompok…", "o": ["Tak dilaporkan", "Tak terdiagnosis", "Data awal tidak ada", "Tak ada PAK"], "k": 0, "p": "Tak dilaporkan mencakup: tak memahami ketentuan, kebijakan perusahaan, dan dilaporkan sebagai penyakit umum."}, {"id": "b8", "t": "rendah", "q": "Jika rikes awal tidak dilakukan, akibatnya…", "o": ["Data awal kesehatan pekerja tidak ada", "PAK tidak mungkin terjadi", "Monitoring lingkungan kerja tidak perlu", "Pekerja tidak berhak atas kompensasi"], "k": 0, "p": "Slide menulis: data awal tidak ada (rikes awal tidak dilakukan)."}, {"id": "b9", "t": "rendah", "q": "\"Tidak tahu atau tidak bisa mendiagnosis PAK\" dan \"data pendukung tidak ada\" adalah rincian dari…", "o": ["Tak terdiagnosis", "Tak dilaporkan", "Tak ada PAK", "Rikes tidak sesuai"], "k": 0, "p": "Keduanya adalah sebab PAK tak terdiagnosis."}, {"id": "b10", "t": "rendah", "q": "Masalah monitoring lingkungan kerja yang membuat diagnosis PAK rendah adalah…", "o": ["Tidak dilakukan, atau dilakukan tapi tidak sesuai dengan faktor lingkungan kerja", "Dilakukan terlalu sering sehingga mengganggu produksi", "Dilakukan oleh pihak di luar perusahaan", "Hasilnya diumumkan kepada pekerja"], "k": 0, "p": "Monitoring bisa tidak dilakukan sama sekali, atau dilakukan tetapi tidak sesuai dengan faktor lingkungan kerja yang ada."}, {"id": "b11", "t": "langkah", "q": "Urutan langkah diagnosis PAK yang benar adalah…", "o": ["Diagnosis klinis, hubungan sebab akibat, jumlah pajanan, penyebab lain, menetapkan diagnosis", "Hubungan sebab akibat, diagnosis klinis, jumlah pajanan, penyebab lain, menetapkan diagnosis", "Diagnosis klinis, jumlah pajanan, penyebab lain, hubungan sebab akibat, menetapkan diagnosis", "Jumlah pajanan, diagnosis klinis, hubungan sebab akibat, menetapkan diagnosis, penyebab lain"], "k": 0, "p": "Penyakit ditetapkan dulu secara medis, lalu dikaitkan dengan pekerjaan, dihitung pajanannya, disingkirkan penyebab lain, baru ditetapkan."}, {"id": "b12", "t": "langkah", "q": "Tujuan langkah diagnosis klinis adalah…", "o": ["Menetapkan penyakit secara medis, tanpa melihat dulu faktor pekerjaan", "Membuktikan bahwa penyakit disebabkan oleh pekerjaan", "Menghitung lamanya pajanan di tempat kerja", "Menentukan besarnya kompensasi"], "k": 0, "p": "Faktor pekerjaan baru dinilai pada langkah kedua."}, {"id": "b13", "t": "langkah", "q": "Dalam menentukan hubungan sebab akibat, penilai mengacu pada…", "o": ["Daftar PAK resmi, misalnya dari ILO atau Permenaker RI", "Daftar hadir pekerja", "Laporan keuangan perusahaan", "Prevalensi penyakit di populasi non-pekerja"], "k": 0, "p": "Prevalensi di populasi non-pekerja dipakai pada langkah 4, bukan langkah 2."}, {"id": "b14", "t": "langkah", "q": "Data jumlah dan durasi pajanan dapat diperoleh dari sumber berikut, KECUALI…", "o": ["Riwayat penyakit keluarga", "Rekam medis kerja", "Hasil pemeriksaan lingkungan kerja", "Wawancara dengan pekerja dan pengawas"], "k": 0, "p": "Riwayat penyakit keluarga dipakai untuk mengevaluasi penyebab lain (langkah 4)."}, {"id": "b15", "t": "langkah", "q": "Kebiasaan merokok dan minum alkohol dievaluasi pada langkah…", "o": ["Kemungkinan penyebab lain", "Diagnosis klinis", "Jumlah pajanan", "Hubungan sebab akibat"], "k": 0, "p": "Gaya hidup termasuk penyebab non-pekerjaan yang harus disingkirkan pada langkah 4."}, {"id": "b16", "t": "langkah", "q": "Diagnosis PAK ditetapkan oleh…", "o": ["Dokter pemeriksa PAK yang kompeten dan berwenang", "Atasan langsung pekerja", "Petugas administrasi BPJS", "Pekerja yang bersangkutan"], "k": 0, "p": "Penetapan dilakukan dokter pemeriksa PAK yang memiliki kompetensi dan kewenangan sesuai peraturan perundangan."}, {"id": "b17", "t": "langkah", "q": "Diagnosis PAK penting untuk hal berikut, KECUALI…", "o": ["Menentukan besaran upah lembur", "Klaim jaminan kecelakaan kerja", "Intervensi medis", "Perbaikan lingkungan kerja"], "k": 0, "p": "Tiga kegunaannya menurut slide: klaim jaminan kecelakaan kerja, intervensi medis, dan perbaikan lingkungan kerja."}, {"id": "b18", "t": "langkah", "q": "Spirometri, radiologi, dan laboratorium dalam diagnosis klinis tergolong…", "o": ["Pemeriksaan penunjang", "Anamnesis", "Pemeriksaan lingkungan kerja", "Analisa pekerjaan"], "k": 0, "p": "Diagnosis klinis meliputi anamnesis, pemeriksaan fisik, dan pemeriksaan penunjang."}, {"id": "b19", "t": "langkah", "q": "Membandingkan dengan prevalensi umum penyakit di populasi non-pekerja dilakukan pada langkah…", "o": ["Mengevaluasi kemungkinan penyebab lain", "Menilai jumlah pajanan", "Diagnosis klinis", "Menetapkan diagnosis PAK"], "k": 0, "p": "Perbandingan ini membantu menilai apakah penyakitnya memang lebih mungkin berasal dari luar pekerjaan."}, {"id": "b20", "t": "aturan", "q": "Menurut slide, peraturan mana yang termasuk daftar peraturan terkait PAK?", "o": ["Permennakertrans No. Per. 25/Men/XII/2008", "UU No. 13 Tahun 2003", "PP No. 50 Tahun 2012", "Permenkes No. 56 Tahun 2016"], "k": 0, "p": "Tujuh peraturan di slide: UU 1/1970, UU 3/1992, PP 14/1993, Kepres 22/1993, Permennakertrans Per. 01/Men/1981, Kepmenaker Kepts. 333/1989, dan Permennakertrans Per. 25/Men/XII/2008."}, {"id": "b21", "t": "aturan", "q": "Undang-undang tertua dalam daftar peraturan terkait PAK di slide adalah…", "o": ["UU No. 1 Tahun 1970", "UU No. 3 Tahun 1992", "PP 14 Tahun 1993", "Kepres 22 Tahun 1993"], "k": 0, "p": "UU No. 1 Tahun 1970 adalah yang paling awal dalam daftar."}, {"id": "b22", "t": "faktor", "q": "Manakah yang termasuk faktor fisika?", "o": ["Getaran", "Pestisida", "Kerja shift", "Posisi kerja"], "k": 0, "p": "Faktor fisika: bising, suhu tinggi, suhu rendah, radiasi, tekanan udara, getaran."}, {"id": "b23", "t": "faktor", "q": "Tekanan udara sebagai penyebab PAK termasuk faktor…", "o": ["Fisika", "Kimia", "Ergonomi", "Biologi"], "k": 0, "p": "Tekanan udara tercantum dalam daftar faktor fisika."}, {"id": "b24", "t": "faktor", "q": "Contoh faktor biologi viral menurut slide adalah…", "o": ["Rabies dan hepatitis", "TBC dan rabies", "Hepatitis dan TBC", "Leptospirosis dan TBC"], "k": 0, "p": "Viral: rabies dan hepatitis. TBC adalah contoh bakterial."}, {"id": "b25", "t": "faktor", "q": "Efek faktor ergonomi terhadap tubuh meliputi…", "o": ["Kelelahan fisik, nyeri otot, deformitas tulang, dislokasi", "Stres, psikosomatis, somatis", "Iritasi, alergi, korosif", "Gangguan pendengaran dan keracunan"], "k": 0, "p": "Stres dan psikosomatis adalah akibat faktor psikososial; iritasi dan alergi adalah efek faktor kimia."}, {"id": "b26", "t": "faktor", "q": "Akibat faktor psikososial menurut slide adalah…", "o": ["Stres, psikosomatis, somatis", "Dislokasi dan deformitas tulang", "Pneumoconiosis dan kanker", "Iritasi dan alergi"], "k": 0, "p": "Faktor psikososial berakibat stres, psikosomatis, dan somatis."}, {"id": "b27", "t": "faktor", "q": "Kerja monoton, kerja shift, dan bekerja terpencil tergolong penyebab faktor…", "o": ["Psikososial", "Ergonomi", "Fisika", "Biologi"], "k": 0, "p": "Ketiganya adalah tipe kerja pada faktor psikososial."}, {"id": "b28", "t": "kimia", "q": "Jalan masuk bahan kimia ke tubuh yang paling sering adalah…", "o": ["Inhalasi", "Penelanan", "Penyerapan kulit", "Suntikan"], "k": 0, "p": "Inhalasi adalah rute paling sering."}, {"id": "b29", "t": "kimia", "q": "Menurut slide, penelanan sebagai jalan masuk bahan kimia bersifat…", "o": ["Tidak lazim", "Paling sering", "Lebih sering terjadi daripada inhalasi", "Satu-satunya rute pada pekerja pabrik"], "k": 0, "p": "Penelanan disebut tidak lazim, sedangkan penyerapan kulit dan selaput lendir lebih sering terjadi."}, {"id": "b30", "t": "kimia", "q": "Manakah yang BUKAN bentuk bahan kimia menurut slide?", "o": ["Radiasi", "Uap", "Partikel", "Padat"], "k": 0, "p": "Bentuk bahan kimia: padat, cair, gas, uap, partikel. Radiasi adalah faktor fisika."}, {"id": "b31", "t": "kimia", "q": "Target organ paling lazim mencakup organ berikut, KECUALI…", "o": ["Pankreas", "Sumsum tulang", "Ginjal", "Sistem saraf"], "k": 0, "p": "Tujuh target organ: kulit, paru, hati, sistem saraf, sumsum tulang, ginjal, kardiovaskuler."}, {"id": "b32", "t": "kimia", "q": "Efek bius akibat bahan kimia disebut…", "o": ["Narkose", "Korosif", "Iritasi", "Pneumoconiosis"], "k": 0, "p": "Slide menulis: efek bius (narkose)."}, {"id": "b33", "t": "kimia", "q": "Hasil antara, hasil samping, dan sisa produksi adalah penggolongan bahan kimia berdasarkan…", "o": ["Asal", "Bentuk", "Jalan masuk", "Efek terhadap tubuh"], "k": 0, "p": "Asal bahan kimia: bahan baku, bahan tambahan, hasil antara, hasil samping, hasil (produk), sisa produksi atau bahan buangan."}, {"id": "b34", "t": "macam", "q": "Byssinosis berkaitan dengan pajanan debu…", "o": ["Kapas", "Silika", "Asbes", "Batu bara"], "k": 0, "p": "Debu industri di slide: silika (silicosis), asbes (asbestosis), kapas (byssinosis)."}, {"id": "b35", "t": "macam", "q": "Sumber NIHL menurut slide adalah paparan suara keras berkepanjangan di atas…", "o": ["85 dB", "55 dB", "65 dB", "140 dB"], "k": 0, "p": "Slide menyebut paparan suara keras berkepanjangan lebih dari 85 dB."}, {"id": "b36", "t": "macam", "q": "Manakah contoh gangguan muskuloskeletal?", "o": ["Carpal tunnel syndrome", "Byssinosis", "Burnout syndrome", "Bruselosis"], "k": 0, "p": "Contoh MSDs: low back pain, carpal tunnel syndrome, tendinitis."}, {"id": "b37", "t": "macam", "q": "Leukemia sebagai kanker akibat kerja dikaitkan dengan pajanan…", "o": ["Benzena", "Asbes", "Radiasi UV", "Radon"], "k": 0, "p": "Asbes dan radon dikaitkan dengan kanker paru, radiasi UV dengan kanker kulit."}, {"id": "b38", "t": "macam", "q": "Kanker kulit akibat kerja dikaitkan dengan…", "o": ["Radiasi UV", "Benzena", "Formaldehida", "Debu kapas"], "k": 0, "p": "Slide menulis: kanker kulit (radiasi UV)."}, {"id": "b39", "t": "macam", "q": "Bruselosis dan leptospirosis termasuk kelompok…", "o": ["Penyakit infeksi akibat kerja", "Penyakit akibat pajanan zat kimia", "Gangguan muskuloskeletal", "Penyakit paru akibat kerja"], "k": 0, "p": "Keduanya contoh penyakit infeksi akibat kerja, bersama hepatitis B dan C serta HIV."}, {"id": "b40", "t": "macam", "q": "Burnout syndrome termasuk kelompok…", "o": ["Gangguan psikososial akibat beban kerja", "Gangguan muskuloskeletal", "Penyakit infeksi akibat kerja", "Penyakit akibat pajanan zat kimia"], "k": 0, "p": "Contoh gangguan psikososial: stres kerja, burnout syndrome, kecemasan atau depresi."}, {"id": "b41", "t": "macam", "q": "Getaran alat berat disebut sebagai sumber penyebab…", "o": ["Gangguan muskuloskeletal", "Dermatitis kontak", "Kanker paru", "Hepatitis B"], "k": 0, "p": "Sumber MSDs: posisi kerja tidak ergonomis, gerakan berulang dan berat, getaran alat berat."}, {"id": "b42", "t": "macam", "q": "Sumber penyebab dermatitis kontak akibat kerja antara lain…", "o": ["Pelarut, detergen, logam, getah tanaman atau lateks", "Bising mesin industri", "Posisi kerja tidak ergonomis", "Tekanan kerja tinggi"], "k": 0, "p": "Juga mikroorganisme di lingkungan kerja, misalnya pada tenaga medis dan peternak."}, {"id": "b43", "t": "macam", "q": "Pekerjaan yang disebut berisiko penyakit infeksi akibat kerja adalah…", "o": ["Petugas kesehatan, peternak, pekerja laboratorium", "Operator mesin tenun dan penambang", "Tukang las dan pengecat", "Sopir dan kurir"], "k": 0, "p": "Mereka terpajan darah, cairan tubuh, atau hewan yang terinfeksi."}], "kartu": [{"id": "k0", "t": "pengertian", "f": "Penyakit akibat kerja (PAK)", "b": "Setiap penyakit yang disebabkan oleh pekerjaan atau lingkungan kerja."}, {"id": "k1", "t": "pengertian", "f": "Occupational disease", "b": "Istilah bahasa Inggris untuk penyakit akibat kerja."}, {"id": "k2", "t": "pengertian", "f": "Enam ciri PAK", "b": "Timbul karena pekerjaan\nTerdapat sebab-sebab\nMan made disease\nDapat dicegah\nWajib dilaporkan\nMendapat kompensasi"}, {"id": "k3", "t": "pengertian", "f": "Man made disease", "b": "Penyakit buatan manusia. Salah satu ciri PAK."}, {"id": "k4", "t": "pengertian", "f": "Compensable", "b": "PAK mendapatkan kompensasi."}, {"id": "k5", "t": "aturan", "f": "Kepres 22 Tahun 1993", "b": "Memakai istilah \"penyakit yang timbul karena hubungan kerja\"."}, {"id": "k6", "t": "aturan", "f": "Permennakertrans No. Per. 01/Men/1981", "b": "Memakai istilah \"penyakit akibat kerja\"."}, {"id": "k7", "t": "aturan", "f": "Tujuh peraturan terkait PAK", "b": "UU 1/1970\nUU 3/1992\nPP 14/1993\nKepres 22/1993\nPermennakertrans Per. 01/Men/1981\nKepmenaker Kepts. 333/1989\nPermennakertrans Per. 25/Men/XII/2008"}, {"id": "k8", "t": "pengertian", "f": "Tiga penanda PAK", "b": "Diakibatkan pekerjaan, lingkungan kerja, atau kegiatan kontinu\nAkibat kerja spesifik dan kondisi patologis spesifik\nDidukung data klinis, patologis, dan analisa pekerjaan"}, {"id": "k9", "t": "banding", "f": "Penyakit berhubungan dengan kerja", "b": "Diperberat karena pekerjaannya\nFrekuensi lebih tinggi pada jenis pekerjaan tertentu\nEtiologi kompleks"}, {"id": "k10", "t": "rendah", "f": "Enam alasan diagnosis PAK rendah", "b": "Tak ada PAK\nTak terdiagnosis\nTak dilaporkan\nData awal tidak ada\nRikes tidak dilakukan atau tidak sesuai\nMonitoring lingkungan kerja tidak dilakukan atau tidak sesuai"}, {"id": "k11", "t": "rendah", "f": "Mengapa PAK tak terdiagnosis?", "b": "Tidak tahu atau tidak bisa mendiagnosis PAK\nData pendukung tidak ada"}, {"id": "k12", "t": "rendah", "f": "Mengapa PAK tak dilaporkan?", "b": "Tak memahami ketentuan\nKebijakan perusahaan\nDilaporkan sebagai penyakit umum"}, {"id": "k13", "t": "rendah", "f": "Rikes", "b": "Pemeriksaan kesehatan. Tanpa rikes awal, data awal pekerja tidak ada."}, {"id": "k14", "t": "langkah", "f": "Lima langkah diagnosis PAK", "b": "1. Diagnosis klinis\n2. Hubungan sebab akibat\n3. Jumlah pajanan\n4. Kemungkinan penyebab lain\n5. Menetapkan diagnosis PAK"}, {"id": "k15", "t": "langkah", "f": "Langkah 1: diagnosis klinis", "b": "Menetapkan penyakit secara medis lewat anamnesis, pemeriksaan fisik, dan penunjang, tanpa melihat dulu faktor pekerjaan."}, {"id": "k16", "t": "langkah", "f": "Langkah 2: hubungan sebab akibat", "b": "Menilai kaitan langsung pekerjaan dengan penyakit: cara kerja, sifat pekerjaan, jenis pajanan. Mengacu daftar PAK resmi (ILO, Permenaker)."}, {"id": "k17", "t": "langkah", "f": "Langkah 3: jumlah pajanan", "b": "Berapa lama, seberapa sering, seberapa banyak. Data dari rekam medis kerja, pemeriksaan lingkungan kerja, wawancara pekerja dan pengawas."}, {"id": "k18", "t": "langkah", "f": "Langkah 4: penyebab lain", "b": "Menyingkirkan penyebab non-pekerjaan: gaya hidup, riwayat keluarga, infeksi. Dibandingkan dengan prevalensi di populasi non-pekerja."}, {"id": "k19", "t": "langkah", "f": "Langkah 5: menetapkan diagnosis", "b": "Oleh dokter pemeriksa PAK yang kompeten dan berwenang. Penting untuk klaim JKK, intervensi medis, dan perbaikan lingkungan kerja."}, {"id": "k20", "t": "langkah", "f": "Pajanan", "b": "Exposure. Paparan pekerja terhadap faktor risiko di tempat kerja."}, {"id": "k21", "t": "faktor", "f": "Lima faktor penyebab PAK", "b": "Fisika\nKimia\nBiologi\nErgonomi\nPsikososial"}, {"id": "k22", "t": "faktor", "f": "Enam faktor fisika", "b": "Bising\nSuhu tinggi\nSuhu rendah\nRadiasi\nTekanan udara\nGetaran"}, {"id": "k23", "t": "kimia", "f": "Asal bahan kimia", "b": "Bahan baku\nBahan tambahan\nHasil antara\nHasil samping\nHasil (produk)\nSisa produksi atau bahan buangan"}, {"id": "k24", "t": "kimia", "f": "Bentuk bahan kimia", "b": "Padat, cair, gas, uap, partikel."}, {"id": "k25", "t": "kimia", "f": "Jalan masuk bahan kimia", "b": "Inhalasi: paling sering\nKulit dan selaput lendir: lebih sering terjadi\nPenelanan: tidak lazim"}, {"id": "k26", "t": "kimia", "f": "Sembilan efek bahan kimia", "b": "Iritasi, alergi, korosif, keracunan sistemik, kanker, kelainan janin, pneumoconiosis, efek bius (narkose), pengaruh genetik."}, {"id": "k27", "t": "kimia", "f": "Narkose", "b": "Efek bius akibat bahan kimia."}, {"id": "k28", "t": "kimia", "f": "Tujuh target organ paling lazim", "b": "Kulit, paru, hati, sistem saraf, sumsum tulang, ginjal, kardiovaskuler."}, {"id": "k29", "t": "faktor", "f": "Faktor biologi", "b": "Viral: rabies, hepatitis\nBakterial: TBC"}, {"id": "k30", "t": "faktor", "f": "Faktor ergonomi", "b": "Penyebab: cara kerja, posisi kerja, alat kerja, lingkungan kerja, konstruksi tidak ergonomis\nEfek: kelelahan fisik, nyeri otot, deformitas tulang, perubahan bentuk, dislokasi"}, {"id": "k31", "t": "faktor", "f": "Faktor psikososial", "b": "Penyebab: organisasi kerja dan tipe kerja (monoton, berulang, berlebihan, kurang, shift, terpencil)\nAkibat: stres, psikosomatis, somatis"}, {"id": "k32", "t": "macam", "f": "Pneumokoniosis", "b": "Penyakit paru akibat debu industri. Contoh: silicosis (silika), asbestosis (asbes), byssinosis (kapas)."}, {"id": "k33", "t": "macam", "f": "NIHL", "b": "Noise-Induced Hearing Loss. Kehilangan pendengaran akibat bising berlebihan dalam jangka waktu tertentu, misalnya di atas 85 dB berkepanjangan."}, {"id": "k34", "t": "macam", "f": "MSDs", "b": "Gangguan muskuloskeletal: low back pain, carpal tunnel syndrome, tendinitis. Sumber: posisi tidak ergonomis, gerakan berulang dan berat, getaran alat berat."}, {"id": "k35", "t": "macam", "f": "Dermatitis kontak", "b": "Penyakit kulit akibat kerja, iritan atau alergi. Sumber: pelarut, detergen, logam, getah tanaman, lateks."}, {"id": "k36", "t": "macam", "f": "Kanker akibat kerja", "b": "Kanker paru: asbes, radon\nKanker kulit: radiasi UV\nLeukemia: benzena"}, {"id": "k37", "t": "macam", "f": "Penyakit infeksi akibat kerja", "b": "Hepatitis B dan C, HIV, bruselosis, leptospirosis. Berisiko: petugas kesehatan, peternak, pekerja laboratorium."}, {"id": "k38", "t": "macam", "f": "Gangguan psikososial akibat beban kerja", "b": "Stres kerja, burnout syndrome, kecemasan atau depresi. Sumber: tekanan tinggi, jam kerja panjang, konflik, kurang dukungan."}, {"id": "k39", "t": "macam", "f": "APD", "b": "Alat pelindung diri. Kurangnya APD menjadi sumber penyakit akibat pajanan zat kimia."}], "kasus": {"judul": "Simulasi diagnosis lima langkah", "intro": "Pilih kasus, lalu putuskan tiap langkah. Tidak semua kasus berakhir sebagai PAK.", "langkah": ["Diagnosis klinis", "Hubungan sebab akibat", "Jumlah pajanan", "Kemungkinan penyebab lain", "Menetapkan diagnosis PAK"], "list": [{"id": "batu", "short": "Pemotong batu", "intro": "Pak Rudi, 41 tahun, bekerja sebagai pemotong batu selama 12 tahun. Tiga bulan terakhir ia batuk kering dan sesak napas yang makin berat.", "verdict": "PAK", "end": "Penyakitnya jelas secara medis, pekerjaannya menghasilkan debu silika, pajanannya lama dan tanpa pelindung, dan penyebab lain sudah tersingkir. Ini silikosis akibat kerja. Diagnosisnya menjadi dasar klaim jaminan kecelakaan kerja, pengobatan, dan perbaikan lingkungan kerja.", "steps": [{"info": "Rontgen dada menunjukkan nodul-nodul kecil di lapang paru atas. Spirometri menunjukkan gangguan restriktif.", "q": "Apa yang ditetapkan pada langkah ini?", "o": ["Penyakitnya secara medis, dari anamnesis, pemeriksaan fisik, dan penunjang", "Status PAK, karena pasien bekerja di tempat berdebu", "Besar kompensasi yang akan diterima pasien"], "a": 0, "w": "Langkah 1 menetapkan penyakit secara medis (di sini mengarah ke pneumokoniosis) tanpa melihat dulu faktor pekerjaan."}, {"info": "Dari wawancara: ia memotong dan menggerinda batu setiap hari. Prosesnya kering, sehingga debu beterbangan.", "q": "Temuan mana yang paling menguatkan hubungan sebab akibat?", "o": ["Proses kerjanya menghasilkan debu silika, dan silikosis tercantum dalam daftar PAK resmi", "Hasil spirometrinya menunjukkan gangguan restriktif", "Berat badannya turun tiga kilogram dalam sebulan"], "a": 0, "w": "Langkah 2 menilai kaitan langsung pekerjaan dengan penyakit: jenis pekerjaan, proses kerja, bahan berbahaya, dengan mengacu daftar PAK resmi. Spirometri dan berat badan adalah data klinis."}, {"info": "Ia bekerja 8 jam sehari, 6 hari seminggu, selama 12 tahun, tanpa masker. Kadar debu di bengkel belum pernah diukur.", "q": "Data apa yang masih perlu dilengkapi pada langkah ini?", "o": ["Hasil pengukuran kadar debu di lingkungan kerja", "Riwayat penyakit paru dalam keluarga", "Hasil rontgen dada ulangan"], "a": 0, "w": "Langkah 3 menghitung berapa lama, seberapa sering, dan seberapa banyak pajanan. Lama dan frekuensi sudah ada; banyaknya pajanan butuh hasil pemeriksaan lingkungan kerja."}, {"info": "Ia tidak merokok. Pemeriksaan dahak untuk TBC negatif. Tidak ada riwayat penyakit paru di keluarga.", "q": "Apa arti temuan ini?", "o": ["Penyebab di luar pekerjaan dapat disingkirkan", "Diagnosis klinis harus diulang dari awal", "Pajanan debu di tempat kerja terbukti tinggi"], "a": 0, "w": "Langkah 4 menyingkirkan penyebab non-pekerjaan: gaya hidup seperti merokok, riwayat keluarga, infeksi, atau kondisi lain."}, {"info": "Keempat langkah sebelumnya sudah lengkap.", "q": "Kesimpulan mana yang tepat?", "o": ["PAK: silikosis akibat kerja, ditetapkan dokter pemeriksa PAK yang berwenang", "Penyakit berhubungan dengan kerja, karena etiologinya kompleks", "Penyakit umum, karena batuk dan sesak bisa dialami siapa saja"], "a": 0, "w": "Semua kriteria terpenuhi, sehingga diagnosis PAK dapat ditegakkan oleh dokter pemeriksa PAK yang kompeten dan berwenang."}]}, {"id": "tenun", "short": "Operator mesin tenun", "intro": "Bu Sari, 38 tahun, operator mesin tenun selama 15 tahun. Ia makin sulit mengikuti percakapan dan telinganya sering berdenging.", "verdict": "PAK", "end": "Gangguan pendengarannya terbukti secara klinis, sumbernya bising mesin (faktor fisika), pajanannya 95 dB selama bertahun-tahun, dan tidak ada penyebab lain. Ini Noise-Induced Hearing Loss akibat kerja.", "steps": [{"info": "Audiometri menunjukkan penurunan pendengaran di kedua telinga.", "q": "Audiometri di sini berperan sebagai apa?", "o": ["Pemeriksaan penunjang untuk menegakkan diagnosis klinis", "Pengukuran jumlah pajanan bising di tempat kerja", "Bukti bahwa penyakitnya pasti PAK"], "a": 0, "w": "Diagnosis klinis meliputi anamnesis, pemeriksaan fisik, dan pemeriksaan penunjang. Audiometri mengukur pendengaran pasien, bukan kebisingan ruangan."}, {"info": "Ruang tenun berisi puluhan mesin yang menyala sepanjang shift.", "q": "Faktor penyebab apa yang paling relevan dengan keluhannya?", "o": ["Faktor fisika: bising", "Faktor kimia: debu kapas", "Faktor ergonomi: posisi kerja"], "a": 0, "w": "Gangguan pendengaran akibat bising bersumber dari faktor fisika. Debu kapas memang ada di pabrik tekstil, tetapi berkaitan dengan penyakit paru (byssinosis)."}, {"info": "Hasil pengukuran lingkungan kerja: 95 dB, 8 jam sehari. Pelindung telinga jarang dipakai.", "q": "Mengapa data ini penting?", "o": ["Pajanannya di atas 85 dB dan berkepanjangan, cukup untuk menimbulkan NIHL", "Datanya menunjukkan Bu Sari lalai, sehingga ia tidak berhak atas kompensasi", "Datanya menggantikan kebutuhan akan diagnosis klinis"], "a": 0, "w": "Langkah 3 menilai lama, frekuensi, dan besarnya pajanan. Slide menyebut paparan suara keras berkepanjangan di atas 85 dB sebagai sumber NIHL."}, {"info": "Dokter ingin memastikan tidak ada penyebab di luar pekerjaan.", "q": "Apa yang perlu ditanyakan?", "o": ["Riwayat infeksi telinga dan kebiasaan terpapar suara keras di luar pekerjaan", "Jumlah mesin tenun di ruang kerjanya", "Jenis pelindung telinga yang disediakan perusahaan"], "a": 0, "w": "Langkah 4 mencari penyebab non-pekerjaan: infeksi, gaya hidup, riwayat keluarga, atau kondisi lain. Dua pilihan lain adalah data pajanan di tempat kerja."}, {"info": "Tidak ada riwayat infeksi telinga dan tidak ada kebiasaan terpapar suara keras di luar pekerjaan.", "q": "Kesimpulan mana yang tepat?", "o": ["PAK: gangguan pendengaran akibat bising (NIHL)", "Bukan PAK, karena pendengaran menurun seiring usia", "Penyakit berhubungan dengan kerja, karena hanya diperberat pekerjaan"], "a": 0, "w": "Diagnosis klinis, hubungan sebab akibat, dan pajanan terpenuhi, sementara penyebab lain tersingkir. Diagnosis PAK dapat ditegakkan."}]}, {"id": "perawat", "short": "Perawat IGD", "intro": "Ners Dita, 29 tahun, perawat IGD selama 5 tahun. Dua minggu ini ia lemas, mual, dan matanya menguning.", "verdict": "PAK", "end": "Hepatitis B terbukti lewat laboratorium, sumbernya pajanan darah pasien (faktor biologi), ada riwayat tertusuk jarum, dan tidak ditemukan sumber penularan lain. Ini penyakit infeksi akibat kerja.", "steps": [{"info": "Laboratorium: HBsAg positif dan enzim hati meningkat.", "q": "Apa diagnosis klinisnya?", "o": ["Hepatitis B, ditetapkan dari gejala dan hasil laboratorium", "Hepatitis B akibat kerja, karena ia seorang perawat", "Keracunan bahan kimia rumah sakit"], "a": 0, "w": "Pada langkah 1 cukup ditetapkan penyakitnya. Label \"akibat kerja\" baru boleh diberikan setelah empat langkah berikutnya."}, {"info": "Ia rutin memasang infus dan mengambil darah. Enam bulan lalu jarinya tertusuk jarum bekas pasien.", "q": "Faktor penyebab dan jalur pajanannya apa?", "o": ["Faktor biologi (virus), lewat pajanan darah yang terinfeksi", "Faktor kimia, lewat inhalasi uap disinfektan", "Faktor psikososial, lewat beban kerja shift"], "a": 0, "w": "Hepatitis termasuk faktor biologi viral. Slide menyebut pajanan darah atau cairan tubuh yang terinfeksi sebagai sumber penyakit infeksi akibat kerja."}, {"info": "Dokter mengumpulkan data pajanan.", "q": "Data mana yang menggambarkan jumlah pajanan?", "o": ["Seberapa sering ia melakukan tindakan dengan jarum dan berapa kali tertusuk", "Kadar HBsAg dan enzim hati", "Riwayat hepatitis pada anggota keluarga"], "a": 0, "w": "Jumlah pajanan berarti berapa lama, seberapa sering, dan seberapa banyak ia terpapar. Hasil laboratorium adalah data klinis; riwayat keluarga masuk langkah 4."}, {"info": "Tidak ada riwayat transfusi, tato, atau anggota keluarga dengan hepatitis B.", "q": "Temuan ini dipakai untuk apa?", "o": ["Menyingkirkan sumber penularan di luar pekerjaan", "Menghitung lama pajanan di tempat kerja", "Menegakkan diagnosis klinis"], "a": 0, "w": "Langkah 4 memastikan penyakitnya tidak berasal dari luar pekerjaan."}, {"info": "Semua data sudah terkumpul.", "q": "Kesimpulan mana yang tepat?", "o": ["PAK: hepatitis B sebagai penyakit infeksi akibat kerja", "Penyakit umum, karena hepatitis B bisa menular di mana saja", "Penyakit berhubungan dengan kerja, karena etiologinya kompleks"], "a": 0, "w": "Ada pajanan spesifik di tempat kerja dan penyebab lain tersingkir, sehingga diagnosis PAK dapat ditegakkan."}]}, {"id": "arsip", "short": "Staf arsip dengan asma", "intro": "Pak Bayu, 34 tahun, staf arsip selama 2 tahun. Ia punya asma sejak SD. Sejak pindah ke ruang arsip yang berdebu, serangannya makin sering.", "verdict": "Penyakit berhubungan dengan kerja", "end": "Asmanya sudah ada jauh sebelum ia bekerja dan punya penyebab di luar pekerjaan. Pekerjaan tidak menyebabkan, tetapi memperberat. Ini penyakit berhubungan dengan kerja: diperberat pekerjaan dan etiologinya kompleks. Lingkungan kerjanya tetap perlu diperbaiki.", "steps": [{"info": "Pemeriksaan menunjukkan mengi. Spirometri menunjukkan sumbatan saluran napas yang membaik dengan obat pelega.", "q": "Apa diagnosis klinisnya?", "o": ["Asma bronkial", "Asma akibat kerja", "Pneumokoniosis"], "a": 0, "w": "Langkah 1 hanya menetapkan penyakit secara medis. \"Akibat kerja\" belum boleh ditambahkan sebelum pekerjaan dinilai."}, {"info": "Serangan lebih sering saat ia bekerja di ruang arsip dan berkurang saat cuti.", "q": "Apa arti pola ini?", "o": ["Lingkungan kerja berkaitan dengan kekambuhan, tetapi belum tentu menjadi penyebab penyakitnya", "Pekerjaan sudah pasti menjadi penyebab asmanya", "Pekerjaan sama sekali tidak berkaitan dengan asmanya"], "a": 0, "w": "Ada kaitan dengan lingkungan kerja, tetapi \"berkaitan\" belum sama dengan \"menyebabkan\". Itu baru jelas setelah langkah 3 dan 4."}, {"info": "Dokter menilai pajanan debu di ruang arsip.", "q": "Data pajanan apa yang dicari?", "o": ["Lama bekerja di ruang arsip, frekuensinya, dan kadar debu ruangan", "Usia saat pertama kali terkena asma", "Riwayat alergi pada orang tuanya"], "a": 0, "w": "Langkah 3 selalu tentang berapa lama, seberapa sering, dan seberapa banyak pajanan di tempat kerja."}, {"info": "Asmanya muncul sejak usia 8 tahun. Ibunya juga penderita asma, dan ia alergi debu rumah.", "q": "Apa kesimpulan dari temuan ini?", "o": ["Ada penyebab kuat di luar pekerjaan, dan penyakitnya sudah ada sebelum ia bekerja", "Penyebab lain sudah tersingkir sepenuhnya", "Pajanan kerja terbukti sebagai penyebab tunggal"], "a": 0, "w": "Riwayat penyakit keluarga dan kondisi yang sudah ada sebelumnya adalah penyebab non-pekerjaan yang harus dievaluasi di langkah 4."}, {"info": "Pekerjaan memperburuk, tetapi bukan asal penyakitnya.", "q": "Kesimpulan mana yang tepat?", "o": ["Penyakit berhubungan dengan kerja: diperberat pekerjaan, etiologi kompleks", "PAK: asma akibat kerja", "Penyakit umum yang tidak ada kaitannya dengan pekerjaan"], "a": 0, "w": "Kriteria PAK tidak terpenuhi karena pekerjaan bukan penyebabnya. Cirinya cocok dengan penyakit berhubungan dengan kerja."}]}, {"id": "satpam", "short": "Petugas keamanan", "intro": "Pak Anton, 52 tahun, petugas keamanan di lobi gedung perkantoran ber-AC selama 20 tahun. Tiga tahun terakhir ia batuk berdahak hampir setiap pagi.", "verdict": "Bukan PAK", "end": "Tidak ada pajanan di tempat kerja yang bisa menjelaskan penyakitnya, sedangkan kebiasaan merokoknya sangat kuat sebagai penyebab. Masa kerja yang panjang tidak otomatis menjadikan sebuah penyakit sebagai PAK.", "steps": [{"info": "Batuk berdahak menahun. Spirometri menunjukkan sumbatan saluran napas ringan.", "q": "Apa diagnosis klinisnya?", "o": ["Bronkitis kronis", "Bronkitis kronis karena zat iritan di tempat kerja", "Silikosis"], "a": 0, "w": "Langkah 1 menetapkan penyakit secara medis, tanpa melihat dulu faktor pekerjaan."}, {"info": "Ia berjaga di lobi dan meja penerima tamu. Tidak ada proses produksi, debu industri, gas, atau uap kimia.", "q": "Apa hasil penilaian hubungan sebab akibat?", "o": ["Tidak ditemukan pajanan di tempat kerja yang dapat menjelaskan penyakitnya", "Pekerjaan pasti penyebabnya, karena ia sudah 20 tahun bekerja", "Hubungan sebab akibat tidak perlu dinilai untuk pekerja kantor"], "a": 0, "w": "Langkah 2 melihat jenis pekerjaan, proses kerja, bahan berbahaya, dan potensi pajanan. Di sini tidak ada pajanan zat iritan."}, {"info": "Dokter tetap menilai pajanan.", "q": "Bagaimana jumlah pajanan zat iritan di tempat kerjanya?", "o": ["Tidak bermakna: sumber pajanannya tidak ada, meski masa kerjanya panjang", "Tinggi, karena masa kerjanya 20 tahun", "Tidak bisa dinilai tanpa rontgen dada"], "a": 0, "w": "Yang dihitung adalah lama, frekuensi, dan banyaknya pajanan faktor risiko, bukan lamanya bekerja saja."}, {"info": "Ia merokok satu bungkus sehari selama 30 tahun.", "q": "Bagaimana menilai temuan ini?", "o": ["Merokok adalah penyebab di luar pekerjaan yang paling mungkin", "Merokok tidak relevan, karena dilakukan di luar jam kerja", "Merokok memperkuat dugaan bahwa penyakitnya PAK"], "a": 0, "w": "Gaya hidup seperti merokok dan alkohol adalah penyebab non-pekerjaan yang dievaluasi di langkah 4."}, {"info": "Tidak ada pajanan kerja, dan ada penyebab lain yang kuat.", "q": "Kesimpulan mana yang tepat?", "o": ["Bukan PAK: penyakit umum dengan penyebab di luar pekerjaan", "PAK: bronkitis kronis akibat kerja", "Penyakit berhubungan dengan kerja, karena ia seorang pekerja"], "a": 0, "w": "Kriteria PAK tidak terpenuhi. Menjadi pekerja saja tidak cukup; harus ada pajanan yang menyebabkan atau memperberat."}]}]}, "pilah": {"judul": "Pilah faktor penyebab", "tanya": "Termasuk faktor penyebab apa?", "ronde": 10, "materi": "faktor", "kategori": {"fisika": {"n": "Fisika", "eg": "Bising, suhu tinggi, suhu rendah, radiasi, tekanan udara, getaran"}, "kimia": {"n": "Kimia", "eg": "Debu, gas, uap, pelarut, logam berat, pestisida"}, "biologi": {"n": "Biologi", "eg": "Virus (rabies, hepatitis), bakteri (TBC)"}, "ergonomi": {"n": "Ergonomi", "eg": "Cara kerja, posisi kerja, alat kerja, konstruksi tidak ergonomis"}, "psikososial": {"n": "Psikososial", "eg": "Organisasi kerja, kerja monoton, shift, beban berlebih, terpencil"}}, "items": [{"t": "Bising mesin tenun 95 dB", "c": "fisika", "w": "Bising adalah faktor fisika. Akibatnya bisa NIHL."}, {"t": "Suhu tinggi di dekat tungku peleburan", "c": "fisika", "w": "Temperatur tinggi termasuk faktor fisika."}, {"t": "Suhu rendah di gudang pendingin", "c": "fisika", "w": "Temperatur rendah termasuk faktor fisika."}, {"t": "Radiasi UV pada pekerja lapangan", "c": "fisika", "w": "Radiasi termasuk faktor fisika. Radiasi UV dikaitkan dengan kanker kulit."}, {"t": "Tekanan udara pada penyelam", "c": "fisika", "w": "Tekanan udara termasuk faktor fisika."}, {"t": "Getaran alat berat", "c": "fisika", "w": "Getaran termasuk faktor fisika, dan menjadi salah satu sumber gangguan muskuloskeletal."}, {"t": "Radiasi sinar-X di ruang radiologi", "c": "fisika", "w": "Radiasi termasuk faktor fisika."}, {"t": "Debu silika di bengkel pemotongan batu", "c": "kimia", "w": "Debu industri berbentuk partikel dan masuk lewat inhalasi. Akibatnya silikosis."}, {"t": "Serat asbes pada pekerja konstruksi", "c": "kimia", "w": "Asbes adalah bahan karsinogenik: asbestosis dan kanker paru."}, {"t": "Uap pelarut di bengkel cat", "c": "kimia", "w": "Uap adalah salah satu bentuk bahan kimia."}, {"t": "Gas klorin dan amonia", "c": "kimia", "w": "Gas dan uap kimia menjadi sumber penyakit paru akibat kerja."}, {"t": "Pestisida pada petani", "c": "kimia", "w": "Pestisida menyebabkan keracunan, terutama jika APD kurang."}, {"t": "Timbal di industri pelapisan logam", "c": "kimia", "w": "Timbal menyebabkan keracunan sistemik."}, {"t": "Benzena", "c": "kimia", "w": "Benzena adalah bahan karsinogenik yang dikaitkan dengan leukemia."}, {"t": "Detergen pada petugas kebersihan", "c": "kimia", "w": "Detergen dapat menimbulkan dermatitis kontak."}, {"t": "Formaldehida", "c": "kimia", "w": "Formaldehida termasuk bahan karsinogenik."}, {"t": "Merkuri", "c": "kimia", "w": "Merkuri menyebabkan keracunan."}, {"t": "Virus hepatitis B dari darah pasien", "c": "biologi", "w": "Faktor biologi viral. Berisiko pada petugas kesehatan."}, {"t": "Bakteri TBC dari pasien", "c": "biologi", "w": "Faktor biologi bakterial."}, {"t": "Virus rabies pada petugas kesehatan hewan", "c": "biologi", "w": "Faktor biologi viral."}, {"t": "Leptospirosis", "c": "biologi", "w": "Penyakit infeksi akibat kerja, termasuk faktor biologi."}, {"t": "Bruselosis pada peternak", "c": "biologi", "w": "Penyakit infeksi akibat kerja, termasuk faktor biologi."}, {"t": "Cairan tubuh pasien yang terinfeksi HIV", "c": "biologi", "w": "Pajanan darah atau cairan tubuh yang terinfeksi adalah faktor biologi."}, {"t": "Mikroorganisme pada sampel laboratorium", "c": "biologi", "w": "Pekerja laboratorium berisiko penyakit infeksi akibat kerja."}, {"t": "Posisi kerja membungkuk berjam-jam", "c": "ergonomi", "w": "Posisi kerja tidak ergonomis. Akibatnya bisa low back pain."}, {"t": "Gerakan pergelangan tangan yang berulang", "c": "ergonomi", "w": "Gerakan berulang menjadi sumber carpal tunnel syndrome."}, {"t": "Mengangkat beban berat dengan cara yang salah", "c": "ergonomi", "w": "Cara kerja yang salah menjadi sumber gangguan muskuloskeletal."}, {"t": "Kursi dan meja yang tidak sesuai ukuran tubuh", "c": "ergonomi", "w": "Alat kerja yang tidak ergonomis."}, {"t": "Konstruksi tempat kerja tidak ergonomis", "c": "ergonomi", "w": "Disebut langsung di slide sebagai penyebab ergonomi."}, {"t": "Kerja shift malam", "c": "psikososial", "w": "Kerja shift termasuk tipe kerja pada faktor psikososial."}, {"t": "Pekerjaan monoton", "c": "psikososial", "w": "Tipe kerja monoton termasuk faktor psikososial."}, {"t": "Beban kerja berlebihan", "c": "psikososial", "w": "Kerja berlebihan termasuk faktor psikososial. Akibatnya stres dan burnout."}, {"t": "Konflik dengan atasan", "c": "psikososial", "w": "Hubungan kerja dan tipe kepemimpinan termasuk organisasi kerja."}, {"t": "Bekerja di lokasi terpencil", "c": "psikososial", "w": "Terpencil disebut di slide sebagai tipe kerja pada faktor psikososial."}, {"t": "Komunikasi buruk dalam tim", "c": "psikososial", "w": "Komunikasi termasuk organisasi kerja."}, {"t": "Terlalu sedikit pekerjaan (kerja kurang)", "c": "psikososial", "w": "Kerja kurang juga disebut di slide, bukan hanya kerja berlebihan."}, {"t": "Kurangnya dukungan manajemen", "c": "psikososial", "w": "Menjadi sumber gangguan psikososial akibat beban kerja."}]}, "ujian": {"esai": [{"q": "Jelaskan lima langkah mendiagnosis PAK secara berurutan, berikut apa yang dilakukan pada tiap langkah.", "kunci": ["Diagnosis klinis: menetapkan penyakit secara medis (anamnesis, pemeriksaan fisik, penunjang), tanpa melihat dulu faktor pekerjaan", "Hubungan sebab akibat: menilai kaitan pekerjaan dengan penyakit lewat riwayat pekerjaan, mengacu daftar PAK resmi", "Jumlah pajanan: berapa lama, seberapa sering, seberapa banyak", "Penyebab lain: menyingkirkan faktor di luar pekerjaan seperti gaya hidup, riwayat keluarga, infeksi", "Menetapkan diagnosis PAK oleh dokter pemeriksa PAK yang kompeten dan berwenang"]}, {"q": "Bedakan penyakit akibat kerja dengan penyakit berhubungan dengan kerja. Beri satu contoh untuk masing-masing.", "kunci": ["PAK disebabkan oleh pekerjaan atau lingkungan kerja", "PAK terjadi akibat kerja spesifik dengan kondisi patologis spesifik, didukung data klinis, patologis, analisa pekerjaan", "Penyakit berhubungan dengan kerja diperberat karena pekerjaan", "Frekuensinya lebih tinggi pada jenis pekerjaan tertentu dan etiologinya kompleks", "Contoh yang masuk akal untuk tiap jenis"]}, {"q": "Mengapa angka diagnosis PAK masih rendah? Sebutkan dan jelaskan minimal empat penyebabnya.", "kunci": ["Tak ada PAK (memang tidak terjadi kasus)", "Tak terdiagnosis: tidak tahu atau tidak bisa mendiagnosis, data pendukung tidak ada", "Tak dilaporkan: tak memahami ketentuan, kebijakan perusahaan, dilaporkan sebagai penyakit umum", "Data awal tidak ada karena rikes awal tidak dilakukan", "Rikes tidak dilakukan atau tidak sesuai", "Monitoring lingkungan kerja tidak dilakukan atau tidak sesuai faktor lingkungan kerja"]}, {"q": "Sebutkan lima faktor penyebab PAK dan beri satu contoh penyebab serta penyakit untuk masing-masing.", "kunci": ["Fisika: misalnya bising yang menyebabkan NIHL", "Kimia: misalnya debu silika yang menyebabkan silikosis, atau benzena dan leukemia", "Biologi: misalnya virus hepatitis pada petugas kesehatan, atau TBC", "Ergonomi: misalnya posisi kerja tidak ergonomis yang menyebabkan low back pain", "Psikososial: misalnya beban kerja berlebihan yang menyebabkan stres atau burnout"]}, {"q": "Uraikan faktor kimia sebagai penyebab PAK: bentuk, jalan masuk ke tubuh, efek terhadap tubuh, dan target organnya.", "kunci": ["Bentuk: padat, cair, gas, uap, partikel", "Jalan masuk: inhalasi paling sering, kulit dan selaput lendir lebih sering terjadi, penelanan tidak lazim", "Efek: iritasi, alergi, korosif, keracunan sistemik, kanker, kelainan janin, pneumoconiosis, narkose, pengaruh genetik (minimal beberapa)", "Target organ: kulit, paru, hati, sistem saraf, sumsum tulang, ginjal, kardiovaskuler (minimal beberapa)"]}, {"q": "Seorang operator mesin di pabrik tekstil sudah 15 tahun bekerja di ruangan yang sangat bising dan kini mengeluh pendengarannya menurun. Terapkan lima langkah diagnosis PAK pada kasus ini.", "kunci": ["Diagnosis klinis: memastikan gangguan pendengaran lewat anamnesis, pemeriksaan fisik, dan penunjang seperti audiometri", "Hubungan sebab akibat: bising mesin sebagai faktor fisika, gangguan pendengaran akibat bising ada dalam daftar PAK", "Jumlah pajanan: tingkat kebisingan (di atas 85 dB), jam kerja per hari, masa kerja 15 tahun, pemakaian pelindung telinga", "Penyebab lain: usia, infeksi telinga, paparan suara keras di luar pekerjaan", "Menetapkan diagnosis NIHL sebagai PAK oleh dokter pemeriksa PAK yang berwenang, untuk klaim JKK dan perbaikan lingkungan kerja"]}]}};
+
+/* Grid "Delapan macam PAK" dengan filter faktor (dipasang di bagian materi 'macam') */
+let macamFilter = 'semua';
+function mountMacam(root) {
+  const host = root.querySelector('#macam-grid'), chips = root.querySelector('#mf');
+  if (!host || !chips) return;
+  const fb = k => `<span class="badge ${FAKTOR[k].c}">${esc(FAKTOR[k].n)}</span>`;
+  const draw = () => {
+    chips.innerHTML = [['semua', 'Semua'], ...Object.entries(FAKTOR).map(([k, v]) => [k, v.n])].map(([k, n]) => `<button class="chip" aria-pressed="${macamFilter === k}" data-mf="${k}">${esc(n)}</button>`).join('');
+    host.innerHTML = MACAM_PAK.map((m, i) => ({ ...m, no: i + 1 })).filter(m => macamFilter === 'semua' || m.f.includes(macamFilter)).map(m => `<div class="mc"><span class="nm">${m.no}. ${esc(m.n)}</span><div class="chips">${m.f.map(fb).join('')}</div>
+      <h4>Contoh</h4><ul>${m.contoh.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h4>Sumber penyebab</h4><ul>${m.sumber.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+    chips.querySelectorAll('[data-mf]').forEach(b => b.onclick = () => { macamFilter = b.dataset.mf; draw(); });
+  };
+  draw();
+}
+function k3Legacy(v) {
+  if (!v || typeof v !== 'object') return null;
+  const kartu = {}; for (const [i, val] of Object.entries(v.kartu || {})) if (val) kartu['k' + i] = 'hafal';
+  const ai = (v.ai || []).filter(q => q && Array.isArray(q.o) && Number.isInteger(q.a)).map((q, i) => ({ id: q.id || 'ai-lama-' + i, t: q.s || '', q: q.q, o: q.o, k: q.a, p: q.w || '', ai: true }));
+  return { dipelajari: v.studied || {}, quiz: v.quiz || {}, salah: v.salah || [], kartu, kasus: v.kasus || {}, pilah: v.pilah || { b: 0, t: 0, best: 0 }, ai };
+}
+
+const MODUL = {
+  id: 'k3',
+  matkul: 'K3 (Kesehatan dan Keselamatan Kerja)',
+  prodi: 'Kesehatan Masyarakat',
+  peran: 'dosen mata kuliah Kesehatan dan Keselamatan Kerja (K3), prodi Kesehatan Masyarakat',
+  aturanAI: '- Ikuti istilah dan pembagian di materi (lima langkah diagnosis PAK, lima faktor penyebab, delapan macam PAK).',
+  contohCari: '"silikosis" atau "Kepres 22"',
+  label: { kasus: 'Studi kasus', pilah: 'Pilah faktor' },
+  bab: [BAB_PAK],
+  setelahMateri: (el, t) => { if (t.id === 'macam') mountMacam(el); },
+  migrasi: {
+    lokal: read => { const all = read('k3-modul-v1'); if (!all) return {}; const out = {}; for (const [k, v] of Object.entries(all)) out[k] = k3Legacy(v); return out; },
+    akun: doc => { const out = {}; for (const [k, v] of Object.entries(doc?.bab || {})) out[k] = k3Legacy(v); return out; },
+  },
+};
+</script>
+<script id="engine-app">
+'use strict';
+/* =========================================================================
+   ENGINE:APP v1 — mesin modul belajar. JANGAN diubah per mata kuliah.
+   Semua isi mata kuliah ada di objek MODUL (script sebelumnya).
+   ========================================================================= */
+const M = MODUL;
+const LABEL = Object.assign({
+  materi: 'Materi', kalkulator: 'Kalkulator', contoh: 'Contoh soal', kasus: 'Studi kasus', pilah: 'Pilah',
+  debat: 'Arena debat', lisan: 'Simulasi lisan', kartu: 'Kartu hafalan', latihan: 'Latihan', ujian: 'Ujian',
+}, M.label || {});
+const TAB_ORDER = ['materi', 'kalkulator', 'contoh', 'kasus', 'pilah', 'debat', 'lisan', 'kartu', 'latihan', 'ujian'];
+const CALCS = M.kalkulator?.calcs || {};
+
+/* ---------- Normalisasi data ---------- */
+M.bab.forEach((b, bi) => {
+  b.nomor ??= bi + 1;
+  b.label ||= 'Pertemuan ' + b.nomor;
+  for (const k of ['topik', 'kuis', 'kartu', 'contoh', 'lisan', 'debat']) b[k] ||= [];
+  b.ujian ||= {}; b.ujian.esai ||= []; b.ujian.rantai ||= [];
+  b.topik.forEach(t => { t.id = String(t.id); t.sections ||= []; t.short ||= t.judul; });
+  const ids = new Set();
+  const uid = (pref, x, i) => { let id = String(x.id ?? pref + i); while (ids.has(id)) id += '_'; ids.add(id); return id; };
+  b.kuis.forEach((q, i) => { q.id = uid('q', q, i); q.t = q.t == null ? '' : String(q.t); });
+  b.kartu.forEach((c, i) => { c.id = uid('k', c, i); c.t = c.t == null ? '' : String(c.t); });
+  b.contoh.forEach(c => { c.t = c.t == null ? '' : String(c.t); });
+  b.lisan.forEach((x, i) => { x.key ||= 'l' + i; x.t = String(x.t ?? ''); });
+  b.debat.forEach((x, i) => { x.key ||= 'd' + i; x.t = String(x.t ?? ''); });
+  b.ujian.esai.forEach(e => { e.topik = (e.topik || []).map(String); });
+  b.ujian.rantai.forEach(r => { r.ids = r.ids.map(String); });
+});
+
+function tabsFor(b) {
+  return TAB_ORDER.filter(t => ({
+    materi: true, kalkulator: Object.keys(CALCS).length > 0, contoh: b.contoh.length > 0,
+    kasus: !!b.kasus?.list?.length, pilah: !!b.pilah?.items?.length, debat: b.debat.length > 0,
+    lisan: b.lisan.length > 0, kartu: b.kartu.length > 0, latihan: true, ujian: true,
+  })[t]);
+}
+
+/* ---------- State tampilan ---------- */
+const UI_KEY = `modul-${M.id}-ui`;
+const ui0 = readJSON(UI_KEY) || {};
+const app = { bab: M.bab.find(b => b.id === ui0.bab) || M.bab[0], tab: 'materi', topic: null, calc: null };
+app.topic = app.bab.topik.some(t => t.id === ui0.topic) ? ui0.topic : app.bab.topik[0]?.id;
+app.tab = tabsFor(app.bab).includes(ui0.tab) ? ui0.tab : 'materi';
+app.calc = CALCS[ui0.calc] ? ui0.calc : Object.keys(CALCS)[0];
+function saveUI() { try { localStorage.setItem(UI_KEY, JSON.stringify({ bab: app.bab.id, tab: app.tab, topic: app.topic, calc: app.calc })); } catch {} }
+const topicById = id => app.bab.topik.find(t => t.id === String(id));
+const topicName = id => topicById(id)?.short || (id ? 'Topik ' + id : 'Lintas topik');
+const examTopics = () => app.bab.topik.filter(t => !t.extra);
+
+/* ---------- Penyimpanan progres (perangkat + akun Claude) ---------- */
+const STORE_KEY = `modul-${M.id}-v2`;
+const blank = () => ({ dipelajari: {}, quiz: {}, salah: [], kartu: {}, kasus: {}, pilah: { b: 0, t: 0, best: 0 }, lisan: {}, ujian: [], ai: [] });
+function merge(a, b) {
+  a = { ...blank(), ...(a || {}) }; b = { ...blank(), ...(b || {}) };
+  const out = blank();
+  out.dipelajari = { ...a.dipelajari, ...b.dipelajari };
+  out.kartu = { ...a.kartu, ...b.kartu };
+  out.lisan = { ...a.lisan, ...b.lisan };
+  out.quiz = { ...a.quiz };
+  for (const [k, v] of Object.entries(b.quiz)) { const c = out.quiz[k]; out.quiz[k] = !c || (v.t || 0) >= (c.t || 0) ? v : c; }
+  out.salah = [...new Set([...(a.salah || []), ...(b.salah || [])])];
+  out.kasus = { ...a.kasus };
+  for (const [k, v] of Object.entries(b.kasus)) out.kasus[k] = Math.max(v || 0, out.kasus[k] || 0);
+  const pa = a.pilah || {}, pb = b.pilah || {}, px = (pb.t || 0) >= (pa.t || 0) ? pb : pa;
+  out.pilah = { b: px.b || 0, t: px.t || 0, best: Math.max(pa.best || 0, pb.best || 0) };
+  const seen = new Set(); out.ujian = [...(a.ujian || []), ...(b.ujian || [])].filter(x => x && !seen.has(x.d) && seen.add(x.d)).sort((x, y) => x.d - y.d).slice(-12);
+  const ai = new Map(); [...(a.ai || []), ...(b.ai || [])].forEach(q => q && q.id && Array.isArray(q.o) && Number.isInteger(q.k) && ai.set(q.id, q)); out.ai = [...ai.values()].slice(-80);
+  return out;
+}
+const store = {
+  mode: 'local', ref: null, all: {}, timer: null, writing: false, pending: false,
+  get data() { return this.all[app.bab.id] || (this.all[app.bab.id] = blank()); },
+  absorb(map) { for (const [k, v] of Object.entries(map || {})) if (v && typeof v === 'object') this.all[k] = merge(this.all[k], v); },
+  loadLocal() {
+    this.absorb(readJSON(STORE_KEY) || {});
+    if (M.migrasi?.lokal) { try { this.absorb(M.migrasi.lokal(readJSON)); } catch {} }
+  },
+  saveLocal() { try { localStorage.setItem(STORE_KEY, JSON.stringify(this.all)); } catch {} },
+  async init() {
+    this.loadLocal(); this.saveLocal();
+    try {
+      if (!window.claude?.use) throw 0;
+      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+      if (!db || !user) throw 0;
+      const id = await user.id();
+      if (!id) throw 0;
+      this.ref = db.doc(`data/users/${id}/progres`);
+      const snap = await this.ref.get();
+      const remote = snap.exists ? (snap.data() || {}) : {};
+      if (remote.bab && remote.engine) this.absorb(remote.bab);
+      else if (M.migrasi?.akun) { try { this.absorb(M.migrasi.akun(remote)); } catch {} }
+      this.mode = 'cloud';
+      this.saveLocal();
+      setSync('Progres tersimpan di akun Claude kamu.', true);
+      this.flush();
+      softRefresh();
+    } catch {
+      setSync('Progres tersimpan di perangkat ini. Buka di Claude untuk sinkron antarperangkat.', false);
+    }
+  },
+  save() {
+    this.saveLocal();
+    if (this.mode !== 'cloud') return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.flush(), 1200);
+  },
+  async flush() {
+    if (!this.ref) return;
+    if (this.writing) { this.pending = true; return; }
+    this.writing = true;
+    try { await this.ref.set({ bab: this.all, updated: Date.now(), engine: ENGINE_VERSION }); setSync('Progres tersimpan di akun Claude kamu.', true); }
+    catch { setSync('Gagal menyimpan ke akun. Progres tetap tersimpan di perangkat ini.', false); }
+    this.writing = false;
+    if (this.pending) { this.pending = false; this.flush(); }
+  },
+};
+function setSync(msg, on) { const el = $('#sync'); el.textContent = msg; el.classList.toggle('on', !!on); }
+function recordAnswer(q, ok) {
+  const d = store.data;
+  if (q.t) { const p = d.quiz[q.t] ||= { b: 0, t: 0 }; p.t++; if (ok) p.b++; }
+  if (q.id) { const s = new Set(d.salah); if (ok) s.delete(q.id); else s.add(q.id); d.salah = [...s]; }
+  store.save();
+}
+
+/* ---------- AI (kemampuan sample) ---------- */
+const AI = { s: undefined, blocked: false, on() { return !!this.s && !this.blocked; } };
+const AI_OFF = '<p class="small muted">Fitur AI aktif saat modul dibuka di Claude dan aksesnya diizinkan.</p>';
+function aiErr(e) {
+  const c = e?.code;
+  if (c === 'not_granted') { AI.blocked = true; setTimeout(softRefresh, 0); return 'Akses AI tidak diizinkan, jadi fitur AI disembunyikan untuk sesi ini. Muat ulang halaman untuk mengizinkannya.'; }
+  if (c === 'cancelled') return 'Dihentikan.';
+  if (c === 'rate_limited') return 'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.';
+  if (c === 'session_expired') return 'Sesi berakhir. Muat ulang halaman, lalu coba lagi.';
+  if (c === 'empty') return 'AI tidak mengembalikan hasil yang valid. Coba lagi.';
+  return 'AI tidak berhasil menjawab' + (c ? ` (${c})` : '') + '. Coba lagi.';
+}
+function topicContext(t, max = 3500) {
+  if (!t) return '';
+  const parts = [`Topik: ${t.judul}`];
+  if (t.lede) parts.push(t.lede);
+  t.sections.forEach(s => parts.push(`${s.h ? s.h + ': ' : ''}${strip(s.html)}`));
+  if (t.mis?.length) parts.push('Miskonsepsi: ' + t.mis.map(m => `${m[0]} → ${m[1]}`).join(' | '));
+  const kt = app.bab.kartu.filter(c => c.t === t.id);
+  if (kt.length) parts.push('Istilah: ' + kt.map(c => `${c.f} = ${c.b}`).join(' | '));
+  return parts.join('\n').slice(0, max);
+}
+function babContext(ids, max = 9000) {
+  const ts = ids ? ids.map(topicById).filter(Boolean) : examTopics();
+  const each = Math.max(700, Math.floor(max / Math.max(ts.length, 1)));
+  return ts.map(t => topicContext(t, each)).join('\n\n---\n\n').slice(0, max);
+}
+const validQ = x => x && typeof x.q === 'string' && x.q.trim() && Array.isArray(x.o) && x.o.length === 4 && x.o.every(s => typeof s === 'string' && s.trim())
+  && Number.isInteger(x.k) && x.k >= 0 && x.k < 4 && new Set(x.o.map(s => s.trim())).size === 4;
+function cekSpec() {
+  const list = Object.entries(CALCS).filter(([, c]) => c.solve && c.vars);
+  if (!list.length) return '';
+  return `- Untuk soal hitungan yang memakai salah satu rumus berikut, isi "cek" agar jawaban bisa diperiksa ulang oleh kalkulator:\n` +
+    list.map(([id, c]) => `  ${id}: ${Object.entries(c.vars).map(([k, v]) => `${k} (${v.n}${v.si || v.u ? ', ' + (v.si || v.u) : ''})`).join(', ')}`).join('\n') +
+    `\n  Format cek: {"rumus": nama, "cari": variabel yang dicari, "nilai": {variabel lain dalam satuan dasar SI tanpa awalan}, "hasil": jawaban benar dalam satuan dasar SI}. Untuk soal lain isi "cek": null.`;
+}
+function verifyCek(q) {
+  const c = q.cek;
+  if (!c || !c.rumus || c.rumus === 'null') return true;
+  const calc = CALCS[c.rumus];
+  if (!calc?.solve?.[c.cari]) return true;
+  const vals = {};
+  for (const [k, v] of Object.entries(c.nilai || {})) vals[k] = Number(v);
+  const need = Object.keys(calc.vars).filter(k => k !== c.cari);
+  if (need.some(k => !isFinite(vals[k]))) return false;
+  const r = calc.solve[c.cari].fn(vals), h = Number(c.hasil);
+  return isFinite(r) && isFinite(h) && h !== 0 && Math.abs(r - h) / Math.abs(r) <= 0.02;
+}
+/* Membuat soal pilihan ganda baru dari materi; hasil divalidasi & disimpan */
+async function genQuestions({ topik, n = 5, lintas = false, signal }) {
+  const ids = topik === 'semua' || !topik ? null : [topik];
+  const avoid = app.bab.kuis.filter(q => !ids || q.t === topik).map(q => q.q).slice(0, 25);
+  const allowed = examTopics().map(t => t.id);
+  const prompt = `Kamu adalah ${M.peran}. Buat ${n} soal pilihan ganda BARU dalam Bahasa Indonesia tentang ${ids ? '"' + topicName(topik) + '"' : 'seluruh materi ' + app.bab.label}, HANYA berdasarkan bahan di bawah.
+Aturan:
+- Variasikan: pemahaman konsep, penerapan pada kasus, analisis${Object.keys(CALCS).length ? ', dan soal hitungan' : ''}${lintas ? '. WAJIB menghubungkan minimal dua topik berbeda di setiap soal' : ''}. Tingkat mudah sampai sedang.
+- Tepat 4 opsi, satu jawaban benar, pengecoh masuk akal (kesalahan umum mahasiswa) dan sejenis panjangnya.
+- Hanya gunakan fakta, angka, pasal, dan rumus yang ada di bahan. Jangan mengarang angka atau tanggal. Jika ada catatan koreksi, pakai versi yang sudah dikoreksi.
+- Jangan mengulang atau sekadar memparafrasekan soal berikut: ${avoid.map(q => '"' + q.slice(0, 120) + '"').join('; ')}
+- "k" adalah indeks opsi yang benar (0–3). "p" adalah pembahasan 1–3 kalimat${Object.keys(CALCS).length ? ' (sertakan langkah hitung bila soal hitungan)' : ''}.
+${M.aturanAI ? M.aturanAI + '\n' : ''}${cekSpec()}
+Balas HANYA JSON valid tanpa teks lain:
+{"soal":[{"q":"...","o":["...","...","...","..."],"k":0,"p":"...","t":"id topik","cek":null}]}
+Id topik yang boleh dipakai: ${allowed.join(', ')}.
+
+BAHAN:
+${babContext(ids, 9000)}`;
+  const data = await AI.s.json(prompt, { cache: false, signal });
+  const raw = Array.isArray(data?.soal) ? data.soal : [];
+  let dropped = 0;
+  const good = raw.filter(x => { if (!validQ(x) || !verifyCek(x)) { dropped++; return false; } return true; }).map((x, i) => {
+    const t = allowed.includes(String(x.t)) ? String(x.t) : (ids ? topik : (lintas ? '' : allowed[0] || ''));
+    const correct = x.o[x.k].trim(), o = shuffle(x.o.map(s => s.trim()));
+    return { id: 'ai' + Date.now().toString(36) + i, t: lintas ? '' : t, q: x.q.trim(), o, k: o.indexOf(correct), p: String(x.p || '').trim(), ai: true };
+  });
+  const d = store.data; d.ai = [...d.ai, ...good].slice(-80); store.save();
+  return { good, dropped };
+}
+
+/* ---------- Header, tab, navigasi ---------- */
+function renderHeader() {
+  const b = app.bab;
+  $('#course').textContent = [M.matkul, M.prodi].filter(Boolean).join(', ');
+  $('#ch-title').textContent = b.judul;
+  $('#ch-lede').textContent = b.lede || '';
+  const sel = $('#bab');
+  sel.hidden = M.bab.length < 2 && !M.babBerikut;
+  sel.innerHTML = M.bab.map(x => `<option value="${esc(x.id)}" ${x === b ? 'selected' : ''}>${esc(x.label)}</option>`).join('') + (M.babBerikut ? `<option disabled>${esc(M.babBerikut)}</option>` : '');
+  document.title = M.judulHalaman || `${M.matkul}: Modul Belajar`;
+  const tabs = tabsFor(b);
+  $('#tabs').innerHTML = tabs.map(t => `<button role="tab" data-tab="${t}" aria-selected="${t === app.tab}">${esc(LABEL[t])}</button>`).join('');
+  $('#views').innerHTML = tabs.map(t => `<section id="view-${t}" class="view" ${t === app.tab ? '' : 'hidden'}></section>`).join('');
+}
+const RENDER = {};
+function setTab(tab, opts = {}) {
+  if (!tabsFor(app.bab).includes(tab)) tab = 'materi';
+  app.tab = tab; saveUI();
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + tab; if (v.hidden) v.innerHTML = ''; });
+  RENDER[tab]();
+  if (opts.top !== false) window.scrollTo({ top: 0 });
+}
+function softRefresh() { if (RENDER[app.tab]) RENDER[app.tab](); }
+function gotoTopic(id, tab = 'materi') { app.topic = String(id); saveUI(); setTab(tab); }
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) setTab(b.dataset.tab); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-open-calc]'); if (c) { openCalc(c.dataset.openCalc); return; }
+  const g = e.target.closest('[data-goto]'); if (g) { gotoTopic(g.dataset.goto, g.dataset.gotab || 'materi'); }
+});
+function focusEl(id) {
+  requestAnimationFrame(() => { const el = document.getElementById(id); if (!el) return; el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+}
+function topicSelect(id, cur, { semua = 'Semua topik', list = examTopics() } = {}) {
+  return `<select class="select" id="${id}" aria-label="Pilih topik"><option value="semua" ${cur === 'semua' ? 'selected' : ''}>${esc(semua)}</option>${list.map(t => `<option value="${esc(t.id)}" ${cur === t.id ? 'selected' : ''}>${esc(t.short)}</option>`).join('')}</select>`;
+}
+const listBlock = (h, arr) => Array.isArray(arr) && arr.length ? `<h5>${esc(h)}</h5><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+function verdictHtml(v, labels, heads = ['Sudah bagus', 'Keliru atau kurang', 'Saran', 'Contoh yang lebih kuat']) {
+  const r = v.rubrik || {};
+  return `<div class="verdict" aria-live="polite"><div class="small muted">Skor</div><div class="big">${esc(v.skor)}<small class="muted" style="font-size:14px"> / 100</small></div>
+    <div class="rubric">${Object.entries(labels).map(([k, l]) => { const n = Math.max(0, Math.min(5, +r[k] || 0)); return `<div class="r"><span>${esc(Array.isArray(l) ? l[0] : l)}</span><div class="bar"><i style="width:${n * 20}%"></i></div><b>${n}/5</b></div>`; }).join('')}</div>
+    ${listBlock(heads[0], v.kekuatan)}${listBlock(heads[1], v.kelemahan)}${listBlock(heads[2], v.saran)}
+    ${v.kalimat ? `<h5>${esc(heads[3])}</h5><p style="margin:4px 0 0;font-size:14px">${esc(v.kalimat)}</p>` : ''}</div>`;
+}
+const rubricSpec = labels => Object.entries(labels).map(([k, l]) => `${k} (${Array.isArray(l) ? l[1] || l[0] : l})`).join(', ');
+const rubricJSON = labels => Object.keys(labels).map(k => `"${k}":1-5`).join(',');
+
+/* ---------- Materi ---------- */
+RENDER.materi = function renderMateri() {
+  const v = $('#view-materi'), b = app.bab, d = store.data;
+  const t = topicById(app.topic) || b.topik[0];
+  if (!t) { v.innerHTML = '<div class="card muted">Belum ada materi.</div>'; return; }
+  app.topic = t.id;
+  const idx = b.topik.indexOf(t), prev = b.topik[idx - 1], next = b.topik[idx + 1];
+  const done = b.topik.filter(x => d.dipelajari[x.id]).length;
+  const nk = b.kuis.filter(q => q.t === t.id).length + d.ai.filter(q => q.t === t.id).length;
+  const nc = b.kartu.filter(c => c.t === t.id).length;
+  const nl = b.lisan.filter(x => x.t === t.id).length, nd = b.debat.filter(x => x.t === t.id).length, ncs = b.contoh.filter(x => x.t === t.id).length;
+  let firstExtra = true;
+  v.innerHTML = `<div class="materi">
+    <nav class="toc" aria-label="Daftar topik">${b.topik.map(x => {
+      const sep = x.extra && firstExtra && b.topik.some(y => !y.extra) ? (firstExtra = false, '<div class="sep"></div>') : '';
+      return `${sep}<button data-topic="${esc(x.id)}" aria-current="${x.id === t.id}">${esc(x.short)}${d.dipelajari[x.id] ? '<span class="ck" aria-label="sudah dipelajari">✓</span>' : ''}${x.badge ? `<span class="sl">${esc(x.badge)}</span>` : ''}</button>`;
+    }).join('')}</nav>
+    <article class="card">
+      <div class="topic-meta"><span>Topik ${idx + 1} dari ${b.topik.length}</span>${t.badge ? `<span class="badge ${t.extra ? 'b-add' : 'b-pdf'}">${esc(t.badge)}</span>` : ''}<span class="spacer"></span><span>${done}/${b.topik.length} dipelajari</span></div>
+      <div class="topic-head"><h2>${esc(t.judul)}</h2>${t.lede ? `<p class="topic-lede">${esc(t.lede)}</p>` : ''}</div>
+      ${t.stats?.length ? `<section class="sec"><h3>Angka penting</h3><div class="stats">${t.stats.map(s => `<div class="stat"><div class="big">${esc(s.big)}</div><div class="lbl">${esc(s.lbl)}</div>${s.src ? `<div class="src">${esc(s.src)}</div>` : ''}</div>`).join('')}</div></section>` : ''}
+      ${t.sections.map((s, i) => `<section class="sec" id="sec-${esc(t.id)}-${i}">${s.h ? `<h3>${esc(s.h)}</h3>` : ''}${s.html}</section>`).join('')}
+      ${t.mis?.length ? `<section class="sec"><h3>Miskonsepsi yang sering muncul</h3><div class="mis">${t.mis.map(m => `<div class="m"><div><span class="x">Keliru</span>${esc(m[0])}</div><div><span class="v">Benar</span>${esc(m[1])}</div></div>`).join('')}</div></section>` : ''}
+      ${t.diskusi?.length ? `<section class="sec"><h3>Pertanyaan diskusi</h3><ol class="disc">${t.diskusi.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>` : ''}
+      <section class="sec"><h3>Cek pemahaman</h3><div class="row">
+        <button class="btn ${d.dipelajari[t.id] ? '' : 'primary'}" id="mark-done">${d.dipelajari[t.id] ? 'Sudah dipelajari ✓' : 'Tandai sudah dipelajari'}</button>
+        ${nk || AI.on() || M.generator ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="latihan">Latihan topik ini${nk ? ` (${nk})` : ''}</button>` : ''}
+        ${nc ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="kartu">Kartu hafalan (${nc})</button>` : ''}
+        ${ncs ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="contoh">Contoh soal (${ncs})</button>` : ''}
+        ${nl ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="lisan">${esc(LABEL.lisan)} (${nl})</button>` : ''}
+        ${nd ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="debat">${esc(LABEL.debat)} (${nd})</button>` : ''}
+      </div>
+      ${t.rel?.length ? `<div class="related">Terkait: ${t.rel.map(r => topicById(r) ? `<button data-topic="${esc(String(r))}">${esc(topicName(r))}</button>` : '').join('')}</div>` : ''}</section>
+      <div class="pager">${prev ? `<button class="btn" data-topic="${esc(prev.id)}">← ${esc(prev.short)}</button>` : '<span></span>'}${next ? `<button class="btn" data-topic="${esc(next.id)}">${esc(next.short)} →</button>` : ''}</div>
+    </article></div>`;
+  const cur = v.querySelector('.toc [aria-current="true"]');
+  if (cur && cur.parentElement.scrollWidth > cur.parentElement.clientWidth) cur.parentElement.scrollLeft = cur.offsetLeft - 12;
+  v.querySelectorAll('[data-topic]').forEach(btn => btn.onclick = () => { app.topic = btn.dataset.topic; saveUI(); RENDER.materi(); v.scrollIntoView({ block: 'start' }); });
+  if (M.setelahMateri) { try { M.setelahMateri(v.querySelector('article'), t); } catch (e) { console.warn(e); } }
+  $('#mark-done').onclick = () => { d.dipelajari[t.id] = d.dipelajari[t.id] ? 0 : 1; if (!d.dipelajari[t.id]) delete d.dipelajari[t.id]; store.save(); RENDER.materi(); };
+};
+
+/* ---------- Kalkulator ---------- */
+const calcState = {};
+function fmtVar(def, val) {
+  if (!isFinite(val)) return '—';
+  if (def.fmt) return def.fmt(val);
+  if (def.scale) return nf(val / def.scale) + ' ' + def.u;
+  if (def.plain) return nf(val) + (def.u ? ' ' + def.u : '');
+  return eng2(val, def.u);
+}
+function fmtSub(def, val) {
+  if (def.scale) return sci(val, def.si);
+  if (def.plain) return nf(val);
+  return eng2(val, def.u);
+}
+function openCalc(id) { if (!CALCS[id]) return; app.calc = id; saveUI(); setTab('kalkulator'); }
+RENDER.kalkulator = function renderKalkulator() {
+  const v = $('#view-kalkulator');
+  const groups = M.kalkulator.groups || [['Kalkulator', Object.keys(CALCS)]];
+  if (!CALCS[app.calc]) app.calc = Object.keys(CALCS)[0];
+  v.innerHTML = `<div class="calc-layout">
+    <nav class="calc-list" aria-label="Daftar kalkulator">${groups.map(([g, ids]) => `<div class="grp">${esc(g)}</div>${ids.filter(id => CALCS[id]).map(id => `<button data-calc="${id}" aria-current="${id === app.calc}">${esc(CALCS[id].nama)}</button>`).join('')}`).join('')}</nav>
+    <div id="calc-panel"></div></div>`;
+  v.querySelectorAll('[data-calc]').forEach(b => b.onclick = () => { app.calc = b.dataset.calc; saveUI(); RENDER.kalkulator(); });
+  const cur = v.querySelector('.calc-list [aria-current="true"]'); if (cur && cur.parentElement.scrollWidth > cur.parentElement.clientWidth) cur.parentElement.scrollLeft = cur.offsetLeft - 12;
+  renderCalc(app.calc);
+};
+function calcSolve(c, unk, vals) {
+  const keys = Object.keys(c.vars).filter(k => k !== unk);
+  for (const k of keys) if (!isFinite(vals[k])) return { idle: true };
+  for (const k of keys) if (!(c.vars[k].nol ? vals[k] >= 0 : vals[k] > 0)) return { err: `${c.vars[k].n} harus bernilai positif.` };
+  const verr = c.valid?.(vals, unk); if (verr) return { err: verr };
+  const sv = c.solve[unk], r = sv.fn(vals);
+  if (!isFinite(r) || r <= 0) return { err: 'Kombinasi nilai ini tidak menghasilkan jawaban yang masuk akal. Periksa kembali nilainya.' };
+  return { r, sub: sv.s.replace(/\{(\w+)\}/g, (_, k) => fmtSub(c.vars[k], vals[k])) };
+}
+function renderCalc(id) {
+  const c = CALCS[id], host = $('#calc-panel');
+  if (c.custom) { M.kalkulator.custom[id](host, c); return; }
+  const st = calcState[id] ||= { unk: c.def, raw: { ...(c.ex || {}) } };
+  const keys = Object.keys(c.vars);
+  const solvable = c.forward ? [] : keys.filter(k => c.solve[k]);
+  const inputs = c.forward ? keys : keys.filter(k => k !== st.unk);
+  const hasPfx = inputs.some(k => !c.vars[k].scale && !c.vars[k].plain);
+  host.innerHTML = `<div class="card">
+      <div class="calc-head"><h2>${esc(c.nama)}</h2><div class="f">${esc(c.rumus)}</div>${c.note ? `<p class="small muted" style="margin:6px 0 0">${esc(c.note)}</p>` : ''}</div>
+      ${solvable.length > 1 ? `<div class="row" style="margin-top:14px"><span class="small muted">Yang dicari:</span><div class="seg" role="group" aria-label="Variabel yang dicari">${solvable.map(k => `<button data-unk="${k}" aria-pressed="${k === st.unk}">${esc(c.vars[k].s)}</button>`).join('')}</div></div>` : ''}
+      <div class="fields">${inputs.map(k => {
+        const vd = c.vars[k];
+        return `<div class="field"><label for="cf-${k}">${esc(vd.n)} (${esc(vd.s)}) <span class="u">${vd.u ? esc(vd.u) : ''}</span></label>
+          <input class="input" id="cf-${k}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(st.raw[k] ?? '')}" placeholder="${vd.scale || vd.plain ? 'contoh: 2,5' : 'contoh: 4,7k atau 20m'}">
+          ${vd.hint ? `<div class="hint">${esc(vd.hint)}</div>` : ''}
+          ${vd.presets ? `<div class="presets">${vd.presets.map(([lbl, val]) => `<button data-k="${k}" data-v="${esc(val)}">${esc(lbl)}</button>`).join('')}</div>` : ''}</div>`;
+      }).join('')}</div>
+      <div id="calc-out"></div>
+      <p class="small muted" style="margin:12px 0 0">Desimal boleh pakai koma atau titik.${hasPfx ? ' Awalan satuan boleh dipakai: p, n, u/µ, m, k, M, G (contoh: <b>4,7k</b> = 4.700; <b>20m</b> = 0,02).' : ''}</p>
+    </div>`;
+  const compute = () => {
+    const vals = {};
+    for (const k of inputs) { const vd = c.vars[k]; vals[k] = parseVal(st.raw[k]) * (vd.scale || 1); }
+    const out = $('#calc-out');
+    const known = inputs.map(k => `${esc(c.vars[k].s)} = ${fmtVar(c.vars[k], vals[k])}`).join(', ');
+    if (c.forward) {
+      for (const k of inputs) if (!isFinite(vals[k])) { out.innerHTML = `<div class="result idle">Isi semua nilai untuk melihat hasilnya.</div>`; return; }
+      for (const k of inputs) if (!(c.vars[k].nol ? vals[k] >= 0 : vals[k] > 0)) { out.innerHTML = `<div class="result err">${esc(c.vars[k].n)} harus bernilai positif.</div>`; return; }
+      const er = c.valid?.(vals); if (er) { out.innerHTML = `<div class="result err">${esc(er)}</div>`; return; }
+      const extra = c.extra?.(null, null, vals);
+      out.innerHTML = `<div class="result" aria-live="polite">${c.out.map(o => { const r = o.fn(vals); const sub = o.s.replace(/\{(\w+)\}/g, (_, k) => fmtSub(c.vars[k], vals[k])); return `<div class="big">${esc(o.sym)} = ${o.fmt ? o.fmt(r) : eng2(r, o.u)}</div><ol class="steps"><li><span class="k">Rumus</span><span class="v">${esc(o.f)}</span></li><li><span class="k">Substitusi</span><span class="v">${esc(o.sym)} = ${esc(sub)}</span></li></ol>`; }).join('<div style="height:10px"></div>')}
+        <ol class="steps"><li><span class="k">Diketahui</span><span class="v">${known}</span></li></ol>${extra ? `<div class="extra">${extra}</div>` : ''}</div>`;
+      return;
+    }
+    const res = calcSolve(c, st.unk, vals);
+    if (res.idle) { out.innerHTML = `<div class="result idle">Isi nilai yang diketahui untuk menghitung ${esc(c.vars[st.unk].s)}.</div>`; return; }
+    if (res.err) { out.innerHTML = `<div class="result err">${esc(res.err)}</div>`; return; }
+    const ud = c.vars[st.unk], extra = c.extra?.(st.unk, res.r, vals);
+    out.innerHTML = `<div class="result" aria-live="polite">
+      <div class="big">${esc(ud.s)} = ${fmtVar(ud, res.r)}${ud.scale ? `<small>= ${sci(res.r, ud.si)}</small>` : ''}</div>
+      <ol class="steps">
+        <li><span class="k">Diketahui</span><span class="v">${known}</span></li>
+        <li><span class="k">Rumus</span><span class="v">${esc(c.solve[st.unk].f)}</span></li>
+        <li><span class="k">Substitusi</span><span class="v">${esc(ud.s)} = ${esc(res.sub)}</span></li>
+        <li><span class="k">Hasil</span><span class="v"><b>${esc(ud.s)} = ${fmtVar(ud, res.r)}</b></span></li>
+      </ol>${extra ? `<div class="extra">${extra}</div>` : ''}</div>`;
+  };
+  host.querySelectorAll('[data-unk]').forEach(b => b.onclick = () => { st.unk = b.dataset.unk; renderCalc(id); });
+  host.querySelectorAll('input[data-k]').forEach(inp => inp.oninput = () => { st.raw[inp.dataset.k] = inp.value; compute(); });
+  host.querySelectorAll('.presets button').forEach(b => b.onclick = () => { st.raw[b.dataset.k] = b.dataset.v; $('#cf-' + b.dataset.k).value = b.dataset.v; compute(); });
+  compute();
+}
+
+/* ---------- Contoh soal ---------- */
+const csState = { topik: 'semua' };
+RENDER.contoh = function renderContoh() {
+  const v = $('#view-contoh'), b = app.bab;
+  if (app.topic && b.contoh.some(c => c.t === app.topic) && csState.from !== app.topic) { csState.topik = app.topic; csState.from = app.topic; }
+  const topics = b.topik.filter(t => b.contoh.some(c => c.t === t.id));
+  const list = b.contoh.map((c, i) => ({ ...c, i })).filter(c => csState.topik === 'semua' || c.t === csState.topik);
+  v.innerHTML = `<div class="card"><div class="row">${topicSelect('cs-topik', csState.topik, { semua: `Semua topik (${b.contoh.length})`, list: topics })}<span class="spacer"></span><button class="btn ghost" id="cs-all">Buka semua penyelesaian</button></div>
+    <p class="small muted" style="margin:10px 0 0">Coba kerjakan dulu, baru buka penyelesaiannya.</p></div>
+    <div class="cs-list">${list.map(c => `<article class="card cs" id="cs-${c.i}">
+      <div class="meta">${c.src ? `<span class="badge ${/^(PDF|Slide|Materi)/i.test(c.src) ? 'b-pdf' : 'b-add'}">${esc(c.src)}</span>` : ''}<span>${esc(topicName(c.t))}</span></div>
+      <div class="q">${esc(c.q)}</div>
+      <div class="row" style="margin-top:8px"><button class="btn" data-sol="${c.i}" aria-expanded="false">Lihat penyelesaian</button>${c.calc && CALCS[c.calc] ? `<button class="btn ghost" data-open-calc="${c.calc}">Coba di kalkulator</button>` : ''}</div>
+      <div class="sol" id="sol-${c.i}" hidden><ol>${(c.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol><div>Jawaban: <span class="ans">${esc(c.a)}</span></div></div>
+    </article>`).join('') || '<div class="card muted">Tidak ada contoh soal untuk pilihan ini.</div>'}</div>`;
+  $('#cs-topik').onchange = e => { csState.topik = e.target.value; RENDER.contoh(); };
+  v.querySelectorAll('[data-sol]').forEach(btn => btn.onclick = () => {
+    const s = $('#sol-' + btn.dataset.sol); s.hidden = !s.hidden;
+    btn.textContent = s.hidden ? 'Lihat penyelesaian' : 'Tutup penyelesaian'; btn.setAttribute('aria-expanded', String(!s.hidden));
+  });
+  $('#cs-all').onclick = () => {
+    const open = v.querySelectorAll('.sol[hidden]').length > 0;
+    v.querySelectorAll('.sol').forEach(s => s.hidden = !open);
+    v.querySelectorAll('[data-sol]').forEach(btn => { btn.textContent = open ? 'Tutup penyelesaian' : 'Lihat penyelesaian'; btn.setAttribute('aria-expanded', String(open)); });
+    $('#cs-all').textContent = open ? 'Tutup semua penyelesaian' : 'Buka semua penyelesaian';
+  };
+};
+
+/* ---------- Studi kasus (keputusan bertahap) ---------- */
+let kasusSt = null;
+function startKasus(i) {
+  const c = app.bab.kasus.list[i];
+  kasusSt = { bab: app.bab.id, i, step: 0, picks: [], order: c.steps.map(s => shuffle(s.o.map((_, k) => k))) };
+}
+RENDER.kasus = function renderKasus() {
+  const K = app.bab.kasus, d = store.data;
+  if (!kasusSt || kasusSt.bab !== app.bab.id) startKasus(0);
+  const st = kasusSt, c = K.list[st.i], n = c.steps.length;
+  const names = c.steps.map((s, i) => s.label || K.langkah?.[i] || `Langkah ${i + 1}`);
+  const chips = K.list.map((x, i) => `<button class="chip" aria-pressed="${i === st.i}" data-kc="${i}">${i + 1}. ${esc(x.short)}${d.kasus[x.id] != null ? `<span class="sc">${d.kasus[x.id]}/${x.steps.length}</span>` : ''}</button>`).join('');
+  const stepper = `<ol class="stepper" style="--n:${n}" aria-label="Langkah">${names.map((nm, i) => {
+    const p = st.picks[i], ans = p !== undefined, ok = ans && p === c.steps[i].a;
+    return `<li class="st ${ans ? (ok ? 'ok' : 'no') : ''} ${i === st.step ? 'cur' : ''}"><span class="n">${ans ? (ok ? '✓' : '✕') : i + 1}</span><span class="lb">${esc(nm)}</span></li>`;
+  }).join('')}</ol>`;
+  let body;
+  if (st.step >= n) {
+    const sc = st.picks.filter((p, i) => p === c.steps[i].a).length;
+    body = `<div class="verdict"><div class="small muted">Kesimpulan kasus</div><div class="big">${esc(c.verdict)}</div>${c.end ? `<p>${esc(c.end)}</p>` : ''}<p><b>${sc} dari ${n} langkah</b> kamu jawab tepat.</p></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" data-kc="${(st.i + 1) % K.list.length}">Kasus berikutnya</button><button class="btn ghost" data-kc="${st.i}">Ulangi kasus ini</button></div>`;
+  } else {
+    const s = c.steps[st.step], p = st.picks[st.step], ans = p !== undefined;
+    body = `<h2 class="step-title">Langkah ${st.step + 1}: ${esc(names[st.step])}</h2>
+      ${s.info ? `<div class="finding"><b>Temuan</b>${esc(s.info)}</div>` : ''}
+      <p class="qtext">${esc(s.q)}</p>
+      <div class="opts">${st.order[st.step].map((oi, k) => `<button class="opt ${ans ? (oi === s.a ? 'right' : oi === p ? 'wrong' : '') : ''}" data-kp="${oi}" ${ans ? 'disabled' : ''}><span class="l">${LETTERS[k]}</span><span>${esc(s.o[oi])}</span></button>`).join('')}</div>
+      ${ans ? `<div class="expl" aria-live="polite"><b>${p === s.a ? 'Tepat.' : 'Belum tepat.'}</b>${esc(s.w || '')}</div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="knext">${st.step < n - 1 ? 'Lanjut ke langkah ' + (st.step + 2) : 'Lihat kesimpulan'}</button></div>` : ''}`;
+  }
+  const upto = Math.min(st.step, n);
+  const trail = upto ? `<ol class="trail" aria-label="Rekam langkah">${c.steps.slice(0, upto).map((s, i) => `<li><span class="tl">${i + 1}. ${esc(names[i])}</span><span>${esc(s.o[s.a])}</span></li>`).join('')}</ol>` : '';
+  const v = $('#view-kasus');
+  v.innerHTML = `<div class="card"><b>${esc(K.judul || LABEL.kasus)}</b>${K.intro ? `<p class="small muted" style="margin:4px 0 12px">${esc(K.intro)}</p>` : ''}<div class="chips" style="margin-top:8px">${chips}</div></div>
+    <div class="card"><p class="case-intro">${esc(c.intro)}</p>${stepper}${body}${trail}</div>`;
+  v.querySelectorAll('[data-kc]').forEach(b => b.onclick = () => { startKasus(+b.dataset.kc); RENDER.kasus(); });
+  v.querySelectorAll('[data-kp]').forEach(b => b.onclick = () => {
+    if (st.picks[st.step] !== undefined) return;
+    st.picks[st.step] = +b.dataset.kp; RENDER.kasus();
+  });
+  const nx = $('#knext'); if (nx) nx.onclick = () => {
+    st.step++;
+    if (st.step >= n) { const sc = st.picks.filter((p, i) => p === c.steps[i].a).length; d.kasus[c.id] = Math.max(sc, d.kasus[c.id] || 0); store.save(); }
+    RENDER.kasus();
+  };
+};
+
+/* ---------- Pilah (kelompokkan ke kategori) ---------- */
+let pilahSt = null;
+function startPilah() { const P = app.bab.pilah; pilahSt = { bab: app.bab.id, q: shuffle(P.items).slice(0, P.ronde || 10), i: 0, pick: null, b: 0, miss: [] }; }
+RENDER.pilah = function renderPilah() {
+  const P = app.bab.pilah, d = store.data;
+  if (!pilahSt || pilahSt.bab !== app.bab.id) startPilah();
+  const p = pilahSt, K = P.kategori, R = p.q.length;
+  const cheat = `<details class="cheat"><summary>Lihat ringkasan kategori</summary><dl>${Object.values(K).map(f => `<dt>${esc(f.n)}</dt><dd>${esc(f.eg || '')}</dd>`).join('')}</dl></details>`;
+  const life = d.pilah.t ? `Sepanjang waktu: ${d.pilah.b} benar dari ${d.pilah.t}${d.pilah.best ? `, ronde terbaik ${d.pilah.best}/${R}` : ''}.` : `Belum ada riwayat. Satu ronde berisi ${R} butir.`;
+  let body;
+  if (p.i >= R) {
+    body = `<div class="verdict"><div class="small muted">Hasil ronde</div><div class="big">${p.b} dari ${R} tepat</div>
+      ${p.miss.length ? `<h5>Yang perlu diulang</h5><ul>${p.miss.map(m => `<li><b>${esc(m.t)}</b> termasuk ${esc(K[m.c].n.toLowerCase())}. ${esc(m.w || '')}</li>`).join('')}</ul>` : '<p>Semua tepat.</p>'}</div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="pnew">Main ronde baru</button>${P.materi && topicById(P.materi) ? `<button class="btn ghost" data-goto="${esc(P.materi)}">Baca materinya</button>` : ''}</div>`;
+  } else {
+    const it = p.q[p.i], ans = p.pick !== null;
+    body = `<div class="row small muted"><span>Butir ${p.i + 1} dari ${R}</span><span class="spacer"></span><span>${p.b} tepat</span></div>
+      <div class="bar" style="margin-top:6px"><i style="width:${Math.round(p.i / R * 100)}%"></i></div>
+      <p class="small muted" style="margin:16px 0 0">${esc(P.tanya || 'Masuk kategori apa?')}</p>
+      <div class="pitem">${esc(it.t)}</div>
+      <div class="fgrid">${Object.entries(K).map(([k, f]) => `<button class="fbtn ${ans ? (k === it.c ? 'right' : k === p.pick ? 'wrong' : 'dim') : ''}" data-pp="${esc(k)}" ${ans ? 'disabled' : ''}>${esc(f.n)}</button>`).join('')}</div>
+      ${ans ? `<div class="expl" aria-live="polite"><b>${p.pick === it.c ? 'Tepat.' : 'Belum tepat. Jawabannya ' + esc(K[it.c].n.toLowerCase()) + '.'}</b>${esc(it.w || '')}</div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="pnext">${p.i < R - 1 ? 'Butir berikutnya' : 'Lihat hasil ronde'}</button></div>` : ''}`;
+  }
+  const v = $('#view-pilah');
+  v.innerHTML = `<div class="card">${P.judul ? `<b>${esc(P.judul)}</b>` : ''}${body}</div><div class="card">${cheat}<p class="small muted" style="margin:10px 0 0">${life}</p></div>`;
+  v.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => {
+    if (p.pick !== null) return;
+    p.pick = b.dataset.pp; const it = p.q[p.i], ok = p.pick === it.c;
+    if (ok) p.b++; else p.miss.push(it);
+    d.pilah.t++; if (ok) d.pilah.b++; store.save(); RENDER.pilah();
+  });
+  const nx = $('#pnext'); if (nx) nx.onclick = () => { p.i++; p.pick = null; if (p.i >= R) { d.pilah.best = Math.max(d.pilah.best || 0, p.b); store.save(); } RENDER.pilah(); };
+  const nw = $('#pnew'); if (nw) nw.onclick = () => { startPilah(); RENDER.pilah(); };
+};
+
+/* ---------- Percakapan AI bersama (debat & lisan) ---------- */
+function freshChat(key) { return { key, turns: [], msgs: [], busy: false, ctl: null, verdict: null, vbusy: false, status: '', statusErr: false, draft: '', reveal: false }; }
+async function chatTurn(d, rerender) {
+  const msg = { who: 'ai', text: 'Sedang berpikir…' }; d.msgs.push(msg);
+  d.busy = true; d.status = ''; d.ctl = new AbortController(); rerender();
+  const idx = d.msgs.length - 1;
+  try {
+    const { text } = await AI.s(d.turns, { signal: d.ctl.signal, cache: false, onText: ({ text }) => { msg.text = text; const el = document.querySelector(`[data-m="${idx}"]`); if (el) el.textContent = text; } });
+    msg.text = text; d.turns.push({ role: 'assistant', content: text });
+  } catch (e) {
+    if (e?.text) { msg.text = e.text; d.turns.push({ role: 'assistant', content: e.text }); }
+    else { d.msgs.pop(); d.turns.pop(); }
+    d.statusErr = e?.code !== 'cancelled'; d.status = aiErr(e);
+  }
+  d.busy = false; d.ctl = null; rerender();
+}
+function chatHtml(d, meName, aiName, placeholder, sendLabel) {
+  return `<div class="chat" id="chat">${d.msgs.length ? '' : `<div class="msg sys">${esc(placeholder.sys)}</div>`}${d.msgs.map((m, i) => `<div class="msg ${m.who}"><div class="who">${esc(m.who === 'me' ? meName : aiName)}</div><span data-m="${i}">${esc(m.text)}</span></div>`).join('')}</div>
+    ${d.status ? `<div class="ai-status ${d.statusErr ? 'err' : ''}">${esc(d.status)}</div>` : ''}
+    <textarea class="textarea" id="chat-in" placeholder="${esc(placeholder.in)}" ${d.busy ? 'disabled' : ''}>${esc(d.draft || '')}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary" data-ca="send" ${d.busy ? 'disabled' : ''}>${esc(sendLabel)}</button>${d.busy ? '<button class="btn" data-ca="stop">Hentikan</button>' : ''}<span class="spacer"></span>
+      <button class="btn" data-ca="judge" ${d.busy || d.vbusy || !d.msgs.some(m => m.who === 'me') ? 'disabled' : ''}>${d.vbusy ? 'Menilai…' : 'Nilai jawabanku'}</button></div>`;
+}
+function pickList(items, curKey, scopeAll, label) {
+  return `<select class="select pick-select" id="pick-sel" aria-label="${esc(label)}">${items.map(x => `<option value="${esc(x.key)}" ${x.key === curKey ? 'selected' : ''}>${x.done ? '✓ ' : ''}${scopeAll ? esc(topicName(x.t)) + ': ' : ''}${esc(x.title)}</option>`).join('')}</select>
+    <div class="pick">${items.map(x => `<button data-pk="${esc(x.key)}" aria-pressed="${x.key === curKey}">${scopeAll ? `<span class="t">${esc(topicName(x.t))}</span>` : ''}${x.done ? '<span class="ok">✓ </span>' : ''}${esc(x.title)}</button>`).join('')}</div>`;
+}
+
+/* ---------- Arena debat ---------- */
+const DEBAT_RUBRIK = M.debat?.rubrik || { logika: ['Logika', 'struktur klaim-alasan-dampak'], bukti: ['Bukti & data', 'data, pasal, kasus yang akurat'], bantahan: ['Daya bantah', 'menjawab poin lawan secara langsung'], kaitan: ['Kaitan materi', 'ketepatan mengaitkan dengan konsep mata kuliah'], bahasa: ['Kejelasan bahasa', 'jelas dan ringkas'] };
+let debatSt = null, debatScope = 'topik';
+RENDER.debat = function renderDebat() {
+  const b = app.bab;
+  const inTopic = b.debat.filter(x => x.t === app.topic);
+  if (!inTopic.length) debatScope = 'semua';
+  const list = (debatScope === 'semua' ? b.debat : inTopic).map(x => ({ key: x.key, t: x.t, title: x.m }));
+  if (!debatSt || !list.some(x => x.key === debatSt.key)) debatSt = freshChat(list[0].key);
+  const d = debatSt, Mo = b.debat.find(x => x.key === d.key), T = topicById(Mo.t);
+  let left = `<div class="card"><div class="seg" role="group" aria-label="Cakupan mosi" style="margin-bottom:10px">
+      <button data-scope="topik" aria-pressed="${debatScope === 'topik'}" ${inTopic.length ? '' : 'disabled'}>Topik ini (${inTopic.length})</button>
+      <button data-scope="semua" aria-pressed="${debatScope === 'semua'}">Semua (${b.debat.length})</button></div>
+      ${pickList(list, d.key, debatScope === 'semua', 'Pilih mosi')}</div>`;
+  let right = `<div class="card"><span class="badge b-acc">Mosi · ${esc(topicName(Mo.t))}</span><div class="big-q">${esc(Mo.m)}</div>
+    <div class="sides"><div class="side pro"><h4>Argumen PRO</h4><ul>${Mo.pro.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="side con"><h4>Argumen KONTRA</h4><ul>${Mo.con.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    ${Mo.bantah ? `<details class="more"><summary>Strategi bantahan</summary><p>${esc(Mo.bantah)}</p></details>` : ''}</div>`;
+  right += `<div class="card"><h3 style="margin:0 0 4px;font-size:17px">Sparring dengan AI</h3>`;
+  if (!AI.on()) right += `<p class="small muted">Tanpa AI: pilih satu sisi, tulis argumen pembuka satu menit, lalu bantah sendiri argumen terkuat sisi lawan di atas.</p>${AI_OFF}`;
+  else if (!d.side) right += `<p class="small muted">Pilih posisimu. AI mengambil sisi sebaliknya, membantah argumenmu, lalu bisa menilai performamu dengan rubrik.</p>
+      <div class="row"><button class="btn" data-side="pro" style="border-color:var(--pro);color:var(--pro)">Saya PRO</button><button class="btn" data-side="con" style="border-color:var(--con);color:var(--con)">Saya KONTRA</button></div>`;
+  else {
+    const me = d.side === 'pro' ? 'PRO' : 'KONTRA', ai = d.side === 'pro' ? 'KONTRA' : 'PRO';
+    right += `<div class="row small muted"><span>Kamu: <b style="color:var(--${d.side})">${me}</b> · AI: <b>${ai}</b></span><span class="spacer"></span>${!d.msgs.length && !d.busy ? '<button class="btn ghost small" data-ca="aifirst">AI buka duluan</button>' : ''}<button class="btn ghost small" data-ca="reset">Mulai ulang</button></div>`
+      + chatHtml(d, `Kamu (${me})`, `Lawan AI (${ai})`, { sys: 'Tulis argumen pembukamu, atau minta AI membuka lebih dulu.', in: 'Tulis argumenmu: klaim, alasan, bukti (data/pasal), dampak…' }, 'Kirim argumen');
+    if (d.verdict) right += verdictHtml(d.verdict, DEBAT_RUBRIK, ['Kekuatan', 'Perlu diperbaiki', 'Saran', 'Contoh kalimat yang lebih kuat']);
+  }
+  right += `</div>`;
+  const v = $('#view-debat');
+  v.innerHTML = `<div class="layout-2"><div>${left}</div><div class="stack">${right}</div></div>`;
+  const ch = $('#chat'); if (ch && d.msgs.length) ch.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
+  bindPick(v, key => { if (debatSt.busy) debatSt.ctl?.abort(); debatSt = freshChat(key); RENDER.debat(); });
+  v.querySelectorAll('[data-scope]').forEach(x => x.onclick = () => { debatScope = x.dataset.scope; RENDER.debat(); });
+  v.querySelectorAll('[data-side]').forEach(x => x.onclick = () => { d.side = x.dataset.side; RENDER.debat(); });
+  const inp = $('#chat-in'); if (inp) inp.oninput = () => { d.draft = inp.value; };
+  const rer = () => { if (debatSt === d && app.tab === 'debat') RENDER.debat(); };
+  const pre = opener => {
+    const me = d.side === 'pro' ? 'PRO (setuju mosi)' : 'KONTRA (menolak mosi)', ai = d.side === 'pro' ? 'KONTRA (menolak mosi)' : 'PRO (setuju mosi)';
+    return `${M.debat?.konteks || `Kita latihan debat kelas ${M.matkul} untuk mahasiswa Indonesia.`}
+Mosi: "${Mo.m}"
+Saya di pihak ${me}. Kamu lawan saya di pihak ${ai}. Tetap di pihakmu sepanjang debat.
+Aturan jawabanmu:
+- Bahasa Indonesia, maksimal 130 kata, tegas tapi sopan, tanpa format markdown.
+- Setiap giliran: (1) bantah satu titik terlemah argumen saya secara spesifik, (2) ajukan satu argumen atau bukti untuk pihakmu, (3) tutup dengan satu pertanyaan tajam untuk saya.
+- Pakai bahan rujukan di bawah. Jangan mengarang angka; jika menyebut data di luar bahan, tandai "(perlu dicek)".
+- Jangan menilai atau memuji saya; cukup berdebat.
+
+Bahan rujukan:
+Argumen PRO: ${Mo.pro.join(' | ')}
+Argumen KONTRA: ${Mo.con.join(' | ')}
+${Mo.bantah ? 'Catatan strategi: ' + Mo.bantah + '\n' : ''}Ringkasan topik: ${topicContext(T, 1800)}
+
+${opener}`;
+  };
+  v.querySelectorAll('[data-ca]').forEach(x => x.onclick = async () => {
+    if (x.disabled) return;
+    switch (x.dataset.ca) {
+      case 'reset': d.ctl?.abort(); Object.assign(d, freshChat(d.key)); RENDER.debat(); break;
+      case 'stop': d.ctl?.abort(); break;
+      case 'aifirst': d.turns = [{ role: 'user', content: pre('Mulailah dengan argumen pembuka untuk pihakmu (maksimal 130 kata), lalu tantang saya dengan satu pertanyaan.') }]; await chatTurn(d, rer); break;
+      case 'send': {
+        const txt = (d.draft || '').trim();
+        if (txt.length < 15) { d.status = 'Tulis argumen minimal satu kalimat lengkap.'; d.statusErr = true; RENDER.debat(); return; }
+        d.msgs.push({ who: 'me', text: txt }); d.draft = '';
+        if (!d.turns.length) d.turns = [{ role: 'user', content: pre('Argumen pembuka saya:\n' + txt) }]; else d.turns.push({ role: 'user', content: txt });
+        await chatTurn(d, rer); break;
+      }
+      case 'judge': {
+        d.vbusy = true; d.status = 'Menilai argumenmu… biasanya 15–45 detik.'; d.statusErr = false; RENDER.debat();
+        const me = d.side === 'pro' ? 'PRO' : 'KONTRA';
+        const transcript = d.msgs.map(m => (m.who === 'me' ? `MAHASISWA (${me}): ` : 'LAWAN AI: ') + m.text).join('\n\n');
+        const prompt = `Kamu juri debat mata kuliah ${M.matkul}. Nilai HANYA argumen MAHASISWA (pihak ${me}) pada mosi "${Mo.m}".
+Rubrik 1–5: ${rubricSpec(DEBAT_RUBRIK)}.
+Bahan rujukan yang dianggap benar: PRO: ${Mo.pro.join(' | ')} KONTRA: ${Mo.con.join(' | ')} ${Mo.bantah ? 'Strategi: ' + Mo.bantah : ''}
+Jika mahasiswa menyebut fakta yang keliru menurut bahan, sebutkan di "kelemahan". Jujur dan spesifik, jangan memuji berlebihan.
+Balas HANYA JSON: {"skor":0-100,"rubrik":{${rubricJSON(DEBAT_RUBRIK)}},"kekuatan":["..."],"kelemahan":["..."],"saran":["..."],"kalimat":"satu contoh kalimat argumen yang lebih kuat untuk pihak ${me}"}
+
+TRANSKRIP:
+${transcript}`;
+        try { d.verdict = await AI.s.json(prompt, { cache: false }); d.status = ''; } catch (err) { d.status = aiErr(err); d.statusErr = true; }
+        d.vbusy = false; rer(); break;
+      }
+    }
+  });
+};
+function bindPick(v, onPick) {
+  v.querySelectorAll('[data-pk]').forEach(x => x.onclick = () => onPick(x.dataset.pk));
+  const s = $('#pick-sel'); if (s) s.onchange = e => onPick(e.target.value);
+}
+
+/* ---------- Simulasi lisan (tanya-jawab) ---------- */
+const LISAN_RUBRIK = M.lisan?.rubrik || { tepat: ['Ketepatan isi', 'isi benar menurut bahan'], lengkap: ['Kelengkapan', 'poin penting jawaban kunci tercakup'], istilah: ['Istilah teknis', 'istilah dipakai dengan tepat'], terapan: ['Penerapan', 'mengaitkan dengan praktik atau contoh'], jelas: ['Kejelasan', 'runtut dan mudah dipahami'] };
+let lisanSt = null, lisanScope = 'topik';
+RENDER.lisan = function renderLisan() {
+  const b = app.bab, d0 = store.data, cfg = M.lisan || {};
+  const inTopic = b.lisan.filter(x => x.t === app.topic);
+  if (!inTopic.length) lisanScope = 'semua';
+  const list = (lisanScope === 'semua' ? b.lisan : inTopic).map(x => ({ key: x.key, t: x.t, title: x.q, done: !!d0.lisan[x.key] }));
+  if (!lisanSt || !list.some(x => x.key === lisanSt.key)) lisanSt = freshChat(list[0].key);
+  const d = lisanSt, Q = b.lisan.find(x => x.key === d.key), T = topicById(Q.t);
+  const bisa = b.lisan.filter(x => d0.lisan[x.key]).length;
+  const penanya = cfg.penanya || 'Penguji';
+  let left = `<div class="card"><div class="seg" role="group" aria-label="Cakupan pertanyaan" style="margin-bottom:10px">
+      <button data-scope="topik" aria-pressed="${lisanScope === 'topik'}" ${inTopic.length ? '' : 'disabled'}>Topik ini (${inTopic.length})</button>
+      <button data-scope="semua" aria-pressed="${lisanScope === 'semua'}">Semua (${b.lisan.length})</button></div>
+    <div class="prog-row" style="margin-top:0"><div class="row"><span>Sudah bisa dijawab</span><span>${bisa} / ${b.lisan.length}</span></div><div class="bar"><i style="width:${bisa / b.lisan.length * 100}%"></i></div></div>
+    <button class="btn" id="l-acak" style="width:100%;margin-bottom:10px">Pertanyaan acak</button>
+    ${pickList(list, d.key, lisanScope === 'semua', 'Pilih pertanyaan')}</div>`;
+  let right = `<div class="card"><span class="badge b-acc">${esc(penanya)} bertanya · ${esc(topicName(Q.t))}</span><div class="big-q">"${esc(Q.q)}"</div>
+    <p class="small muted" style="margin:0 0 10px">Jawab dulu dengan kalimatmu sendiri selama 30–60 detik, baru buka jawaban kunci.</p>
+    <div class="row"><button class="btn" id="l-reveal">${d.reveal ? 'Sembunyikan jawaban kunci' : 'Lihat jawaban kunci'}</button>
+      <button class="btn ${d0.lisan[d.key] ? '' : 'primary'}" id="l-bisa">${d0.lisan[d.key] ? 'Sudah bisa ✓' : 'Tandai sudah bisa'}</button><span class="spacer"></span>
+      ${T ? `<button class="btn ghost" data-goto="${esc(T.id)}">Buka materinya</button>` : ''}</div>
+    ${d.reveal ? `<div class="expl"><b>Jawaban kunci</b>${esc(Q.a)}</div>` : ''}</div>`;
+  right += `<div class="card"><h3 style="margin:0 0 4px;font-size:17px">Diuji ${esc(penanya.toLowerCase())} AI</h3>`;
+  if (!AI.on()) right += `<p class="small muted">Tanpa AI: rekam jawabanmu di ponsel, dengarkan ulang, lalu bandingkan dengan jawaban kunci. Cek isi, istilah, dan urutannya.</p>${AI_OFF}`;
+  else {
+    right += `<div class="row small muted"><span>AI mengoreksi jawabanmu lalu memberi pertanyaan lanjutan.</span><span class="spacer"></span>${d.msgs.length ? '<button class="btn ghost small" data-ca="reset">Mulai ulang</button>' : ''}</div>`
+      + chatHtml(d, 'Kamu', `${penanya} (AI)`, { sys: 'Ketik jawabanmu atas pertanyaan di atas, seperti sedang berbicara langsung.', in: 'Tulis jawabanmu: definisi atau prinsip, bagian yang terlibat, lalu contoh atau angka kuncinya…' }, 'Kirim jawaban');
+    if (d.verdict) right += verdictHtml(d.verdict, LISAN_RUBRIK);
+  }
+  right += `</div>`;
+  const v = $('#view-lisan');
+  v.innerHTML = `<div class="layout-2"><div>${left}</div><div class="stack">${right}</div></div>`;
+  const ch = $('#chat'); if (ch && d.msgs.length) ch.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
+  bindPick(v, key => { if (lisanSt.busy) lisanSt.ctl?.abort(); lisanSt = freshChat(key); RENDER.lisan(); });
+  v.querySelectorAll('[data-scope]').forEach(x => x.onclick = () => { lisanScope = x.dataset.scope; RENDER.lisan(); });
+  $('#l-acak').onclick = () => { const pool = list.filter(x => x.key !== d.key); if (pool.length) { lisanSt = freshChat(rnd(pool).key); RENDER.lisan(); } };
+  $('#l-reveal').onclick = () => { d.reveal = !d.reveal; RENDER.lisan(); };
+  $('#l-bisa').onclick = () => { if (d0.lisan[d.key]) delete d0.lisan[d.key]; else d0.lisan[d.key] = 1; store.save(); RENDER.lisan(); };
+  const inp = $('#chat-in'); if (inp) inp.oninput = () => { d.draft = inp.value; };
+  const rer = () => { if (lisanSt === d && app.tab === 'lisan') RENDER.lisan(); };
+  v.querySelectorAll('[data-ca]').forEach(x => x.onclick = async () => {
+    if (x.disabled) return;
+    switch (x.dataset.ca) {
+      case 'reset': d.ctl?.abort(); Object.assign(d, freshChat(d.key)); RENDER.lisan(); break;
+      case 'stop': d.ctl?.abort(); break;
+      case 'send': {
+        const txt = (d.draft || '').trim();
+        if (txt.length < 10) { d.status = 'Tulis jawaban minimal satu kalimat.'; d.statusErr = true; RENDER.lisan(); return; }
+        d.msgs.push({ who: 'me', text: txt }); d.draft = '';
+        if (!d.turns.length) d.turns = [{ role: 'user', content: `${cfg.konteks || `Kita simulasi ujian lisan mata kuliah ${M.matkul}. Saya mahasiswa. Kamu berperan sebagai ${penanya.toLowerCase()} yang menguji pemahaman saya.`}
+Kamu baru saja bertanya: "${Q.q}"
+Aturan jawabanmu:
+- ${cfg.gaya || 'Bahasa Indonesia yang ramah dan jelas'}, tegas tetapi tidak merendahkan, maksimal 110 kata, tanpa format markdown.
+- Setiap giliran: (1) nilai singkat jawaban saya: sebut apa yang sudah benar dan apa yang keliru atau kurang, dengan koreksi konkret; (2) ajukan SATU pertanyaan lanjutan yang lebih dalam${cfg.fokus ? ', ' + cfg.fokus : ''}.
+- Anggap bahan rujukan di bawah sebagai kebenaran. Jangan mengarang angka; jika menyebut hal di luar bahan, tandai "(perlu dicek)".
+- Jangan membacakan seluruh jawaban kunci; cukup koreksi bagian yang salah atau kurang.
+
+Bahan rujukan:
+Jawaban kunci pertanyaan pembuka: ${Q.a}
+Ringkasan topik: ${topicContext(T, 2600)}
+
+Jawaban saya:
+${txt}` }];
+        else d.turns.push({ role: 'user', content: txt });
+        await chatTurn(d, rer); break;
+      }
+      case 'judge': {
+        d.vbusy = true; d.status = 'Menilai jawabanmu… biasanya 15–45 detik.'; d.statusErr = false; RENDER.lisan();
+        const transcript = d.msgs.map(m => (m.who === 'me' ? 'MAHASISWA: ' : penanya.toUpperCase() + ': ') + m.text).join('\n\n');
+        const prompt = `Kamu ${penanya.toLowerCase()} penguji lisan mata kuliah ${M.matkul}. Nilai HANYA jawaban MAHASISWA dalam transkrip, mulai dari pertanyaan pembuka "${Q.q}".
+Rubrik 1–5: ${rubricSpec(LISAN_RUBRIK)}.
+Jawaban kunci yang dianggap benar: ${Q.a}
+Bahan rujukan: ${topicContext(T, 2200)}
+Jika mahasiswa menyebut hal yang keliru, sebutkan di "kelemahan". Jujur dan spesifik, jangan memuji berlebihan.
+Balas HANYA JSON: {"skor":0-100,"rubrik":{${rubricJSON(LISAN_RUBRIK)}},"kekuatan":["..."],"kelemahan":["..."],"saran":["..."],"kalimat":"satu contoh jawaban lisan singkat yang lebih kuat"}
+
+TRANSKRIP:
+${transcript}`;
+        try { d.verdict = await AI.s.json(prompt, { cache: false }); d.status = ''; } catch (err) { d.status = aiErr(err); d.statusErr = true; }
+        d.vbusy = false; rer(); break;
+      }
+    }
+  });
+};
+
+/* ---------- Kartu hafalan ---------- */
+const kartu = { topik: 'semua', onlyNew: false, i: 0, order: null, flipped: false, from: null };
+const kartuAll = () => app.bab.kartu.filter(c => kartu.topik === 'semua' || c.t === kartu.topik);
+const kartuList = () => kartuAll().filter(c => !kartu.onlyNew || store.data.kartu[c.id] !== 'hafal');
+RENDER.kartu = function renderKartu() {
+  const v = $('#view-kartu'), b = app.bab, d = store.data;
+  if (app.topic !== kartu.from && b.kartu.some(c => c.t === app.topic)) { kartu.topik = app.topic; kartu.from = app.topic; kartu.order = null; }
+  const topics = b.topik.filter(t => b.kartu.some(c => c.t === t.id));
+  const all = kartuAll(), hafal = all.filter(c => d.kartu[c.id] === 'hafal').length;
+  const key = app.bab.id + kartu.topik + kartu.onlyNew;
+  if (!kartu.order || kartu.order.key !== key) { kartu.order = { key, ids: shuffle(kartuList().map(c => c.id)) }; kartu.i = 0; }
+  const live = new Set(kartuList().map(c => c.id));
+  const ids = kartu.order.ids.filter(id => live.has(id));
+  const c = ids.length ? b.kartu.find(x => x.id === ids[kartu.i % ids.length]) : null;
+  v.innerHTML = `<div class="card">
+    <div class="row">${topicSelect('k-topik', kartu.topik, { semua: `Semua topik (${b.kartu.length})`, list: topics })}<label class="row small"><input type="checkbox" id="onlynew" ${kartu.onlyNew ? 'checked' : ''}> Hanya yang belum hafal</label><span class="spacer"></span><span class="small muted">${hafal} dari ${all.length} sudah hafal</span></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${all.length ? 100 * hafal / all.length : 0}%"></i></div>
+    ${c ? `<div class="flip ${kartu.flipped ? 'on' : ''}" id="flip" tabindex="0" role="button" aria-label="Balik kartu">
+        <div class="flip-inner">
+          <div class="face front">${c.t ? `<span class="tp badge b-pdf">${esc(topicName(c.t))}</span>` : ''}<div class="t">${esc(c.f)}</div><div class="h">Ketuk untuk membalik</div></div>
+          <div class="face back"><div class="t">${esc(c.b)}</div><div class="h">Ketuk untuk kembali</div></div>
+        </div></div>
+      <div class="card-actions"><button class="btn" id="kprev">← Sebelumnya</button><button class="btn" id="kbelum">Belum hafal</button><button class="btn primary" id="khafal">Sudah hafal</button></div>
+      <p class="small muted" style="text-align:center">Kartu ${(kartu.i % ids.length) + 1} dari ${ids.length}${d.kartu[c.id] === 'hafal' ? ' · ditandai hafal' : ''}</p>`
+      : `<p class="muted" style="text-align:center;margin:30px 0">Semua kartu di pilihan ini sudah kamu tandai hafal. Matikan "Hanya yang belum hafal" untuk mengulang.</p>`}
+  </div>`;
+  $('#k-topik').onchange = e => { kartu.topik = e.target.value; kartu.flipped = false; RENDER.kartu(); };
+  $('#onlynew').onchange = e => { kartu.onlyNew = e.target.checked; kartu.flipped = false; RENDER.kartu(); };
+  if (!c) return;
+  const flip = $('#flip');
+  const toggle = () => { kartu.flipped = !kartu.flipped; flip.classList.toggle('on', kartu.flipped); };
+  flip.onclick = toggle;
+  flip.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  const mark = val => { d.kartu[c.id] = val; store.save(); kartu.flipped = false; if (!(kartu.onlyNew && val === 'hafal')) kartu.i++; RENDER.kartu(); };
+  $('#khafal').onclick = () => mark('hafal');
+  $('#kbelum').onclick = () => mark('belum');
+  $('#kprev').onclick = () => { kartu.i = (kartu.i - 1 + ids.length) % ids.length; kartu.flipped = false; RENDER.kartu(); };
+};
+
+/* ---------- Latihan ---------- */
+const quiz = { src: 'bank', topik: 'semua', onlyWrong: false, queue: [], cur: null, answered: false, total: 0, sesi: { b: 0, t: 0 }, ai: { busy: false, ctl: null, msg: '' }, from: null, bab: null };
+const bankPool = () => [...app.bab.kuis, ...store.data.ai.filter(q => q.t)];
+function buildBankQueue() {
+  let qs = bankPool().filter(q => quiz.topik === 'semua' || q.t === quiz.topik);
+  if (quiz.onlyWrong) qs = qs.filter(q => store.data.salah.includes(q.id));
+  quiz.queue = shuffle(qs).map(shuffleQ); quiz.total = quiz.queue.length;
+}
+function shuffleQ(q) { const order = shuffle([0, 1, 2, 3]); return { ...q, o: order.map(i => q.o[i]), k: order.indexOf(q.k) }; }
+function generateQuestion(topik) {
+  const pool = (M.generator || []).filter(g => topik === 'semua' || g.t === topik);
+  if (!pool.length) return null;
+  for (let i = 0; i < 20; i++) { const q = rnd(pool).fn(); if (q) return q; }
+  return null;
+}
+function nextQuestion() {
+  quiz.answered = false;
+  quiz.cur = quiz.src === 'acak' ? generateQuestion(quiz.topik) : (quiz.queue.shift() || null);
+  renderQuiz();
+}
+RENDER.latihan = function renderLatihan() {
+  const v = $('#view-latihan');
+  if (quiz.bab !== app.bab.id) { Object.assign(quiz, { bab: app.bab.id, src: 'bank', topik: 'semua', queue: [], cur: null, sesi: { b: 0, t: 0 } }); quiz.from = null; }
+  if (app.topic !== quiz.from && examTopics().some(t => t.id === app.topic)) { quiz.topik = app.topic; quiz.from = app.topic; quiz.cur = null; quiz.queue = []; }
+  const hasGen = (M.generator || []).length > 0;
+  if (quiz.src === 'acak' && !hasGen) quiz.src = 'bank';
+  v.innerHTML = `<div class="quiz-layout"><div>
+      <div class="card">
+        <div class="row">
+          <div class="seg" role="group" aria-label="Sumber soal">
+            <button data-src="bank" aria-pressed="${quiz.src === 'bank'}">Bank soal</button>
+            ${hasGen ? `<button data-src="acak" aria-pressed="${quiz.src === 'acak'}">Soal acak</button>` : ''}
+            <button data-src="ai" aria-pressed="${quiz.src === 'ai'}">Buat dengan AI</button>
+          </div><span class="spacer"></span>${topicSelect('qtopik', quiz.topik)}
+        </div>
+        <p class="small muted" style="margin:10px 0 0" id="qhelp"></p><div id="qextra"></div>
+      </div>
+      <div id="qarea" style="margin-top:14px"></div>
+    </div><aside class="card" id="qside"></aside></div>`;
+  v.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { quiz.src = b.dataset.src; quiz.sesi = { b: 0, t: 0 }; startQuiz(); });
+  $('#qtopik').onchange = e => { quiz.topik = e.target.value; quiz.sesi = { b: 0, t: 0 }; startQuiz(); };
+  if (!quiz.cur && !quiz.queue.length && quiz.src !== 'ai') startQuiz(); else { renderQuizChrome(); renderQuiz(); }
+};
+function startQuiz() {
+  quiz.cur = null; quiz.queue = [];
+  if (quiz.src === 'bank') buildBankQueue();
+  $$('#view-latihan [data-src]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === quiz.src)));
+  renderQuizChrome();
+  if (quiz.src !== 'ai') nextQuestion(); else renderQuiz();
+}
+function renderQuizChrome() {
+  const help = { bank: `Soal dari materi${store.data.ai.length ? ' ditambah soal AI yang pernah dibuat' : ''}, diacak urutan dan opsinya.`, acak: 'Soal hitungan dengan angka acak. Tidak akan habis; tiap soal baru selalu berbeda.', ai: `Claude membuat soal baru dari materi topik ini${Object.keys(CALCS).length ? '. Soal hitungan diperiksa ulang dengan kalkulator; yang hasilnya tidak cocok dibuang' : ''}. Soal yang lolos tersimpan ke bank soal.` }[quiz.src];
+  const hp = $('#qhelp'); if (!hp) return; hp.textContent = help;
+  const ex = $('#qextra');
+  if (quiz.src === 'bank') {
+    const nWrong = bankPool().filter(q => store.data.salah.includes(q.id) && (quiz.topik === 'semua' || q.t === quiz.topik)).length;
+    ex.innerHTML = `<label class="row small" style="margin-top:10px"><input type="checkbox" id="onlywrong" ${quiz.onlyWrong ? 'checked' : ''} ${nWrong || quiz.onlyWrong ? '' : 'disabled'}> Hanya soal yang pernah salah (${nWrong})</label>`;
+    $('#onlywrong').onchange = e => { quiz.onlyWrong = e.target.checked; startQuiz(); };
+  } else if (quiz.src === 'ai') {
+    const off = !AI.on();
+    ex.innerHTML = `<div class="row" style="margin-top:10px"><button class="btn primary" id="aigo" ${quiz.ai.busy || off ? 'disabled' : ''}>Buat 5 soal baru</button>${quiz.ai.busy ? '<button class="btn" id="aistop">Berhenti</button>' : ''}</div>
+      ${off ? AI_OFF : `<div class="ai-status small">${esc(quiz.ai.msg)}</div>`}`;
+    $('#aigo').onclick = runAIQuiz;
+    if ($('#aistop')) $('#aistop').onclick = () => quiz.ai.ctl?.abort();
+  } else ex.innerHTML = '';
+  renderQuizSide();
+}
+async function runAIQuiz() {
+  if (quiz.ai.busy || !AI.on()) return;
+  quiz.ai.busy = true; quiz.ai.msg = 'Sedang membuat soal… (biasanya 10–60 detik)'; quiz.ai.ctl = new AbortController(); renderQuizChrome();
+  try {
+    const { good, dropped } = await genQuestions({ topik: quiz.topik, n: 5, signal: quiz.ai.ctl.signal });
+    quiz.queue.push(...good);
+    quiz.ai.msg = good.length ? `${good.length} soal baru siap${dropped ? `; ${dropped} dibuang karena tidak lolos pemeriksaan` : ''}.` : 'Tidak ada soal yang lolos pemeriksaan. Coba lagi.';
+    if (!quiz.cur || quiz.answered) { quiz.ai.busy = false; if (app.tab === 'latihan' && quiz.src === 'ai') nextQuestion(); }
+  } catch (e) { quiz.ai.msg = aiErr(e); }
+  quiz.ai.busy = false;
+  if (app.tab === 'latihan') renderQuizChrome();
+}
+function renderQuiz() {
+  const area = $('#qarea'); if (!area) return;
+  const q = quiz.cur;
+  if (!q) {
+    if (quiz.src === 'ai') { area.innerHTML = `<div class="card muted">${AI.on() ? 'Belum ada soal AI. Tekan "Buat 5 soal baru" untuk mulai.' : 'Soal AI belum tersedia di sini. Pakai bank soal dulu.'}</div>`; return; }
+    if (quiz.src === 'bank' && quiz.sesi.t > 0) {
+      area.innerHTML = `<div class="card"><h3 style="margin:0 0 6px">Selesai</h3><p>Skor sesi ini: <b>${quiz.sesi.b} dari ${quiz.sesi.t}</b> benar.</p><div class="row"><button class="btn primary" id="again">Ulangi</button>${store.data.salah.length ? '<button class="btn" id="wrongonly">Latih soal yang salah</button>' : ''}${M.generator?.length ? '<button class="btn" id="toacak">Lanjut soal acak</button>' : ''}</div></div>`;
+      $('#again').onclick = () => { quiz.sesi = { b: 0, t: 0 }; startQuiz(); };
+      if ($('#wrongonly')) $('#wrongonly').onclick = () => { quiz.onlyWrong = true; quiz.sesi = { b: 0, t: 0 }; startQuiz(); renderQuizChrome(); };
+      if ($('#toacak')) $('#toacak').onclick = () => { quiz.src = 'acak'; quiz.sesi = { b: 0, t: 0 }; startQuiz(); };
+      return;
+    }
+    area.innerHTML = `<div class="card muted">Tidak ada soal untuk pilihan ini.${AI.on() ? ' Coba "Buat dengan AI".' : ''}</div>`; return;
+  }
+  const left = quiz.src === 'bank' ? `Soal ${quiz.total - quiz.queue.length} dari ${quiz.total}` : quiz.src === 'ai' ? `Soal AI, sisa ${quiz.queue.length}` : 'Soal acak';
+  area.innerHTML = `<div class="card qcard">
+    <div class="row small muted"><span class="badge ${q.ai ? 'b-ai' : q.gen ? 'b-add' : 'b-pdf'}">${q.ai ? 'Dibuat AI' : q.gen ? 'Soal acak' : 'Bank soal'}</span><span>${esc(topicName(q.t))}</span><span class="spacer"></span><span>${left}</span></div>
+    ${q.pre || ''}<div class="qtext">${esc(q.q)}</div>
+    <div class="opts">${q.o.map((o, i) => `<button class="opt" data-i="${i}"><span class="l">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div id="qexpl"></div></div>`;
+  area.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
+}
+function answer(i) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+  const q = quiz.cur, ok = i === q.k;
+  $$('#qarea .opt').forEach((b, j) => { b.disabled = true; if (j === q.k) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
+  quiz.sesi.t++; if (ok) quiz.sesi.b++;
+  recordAnswer(q, ok);
+  const hasNext = quiz.src === 'acak' || quiz.src === 'bank' || quiz.queue.length;
+  $('#qexpl').innerHTML = `<div class="expl" aria-live="polite"><b>${ok ? 'Benar.' : `Belum tepat. Jawaban: ${LETTERS[q.k]}.`}</b>${esc(q.p || '')}</div>
+    <div class="row" style="margin-top:12px">${hasNext || quiz.src === 'ai' ? `<button class="btn primary" id="qnext">${quiz.src === 'ai' && !quiz.queue.length ? 'Selesai' : 'Soal berikutnya'}</button>` : ''}${q.t && topicById(q.t) ? `<button class="btn ghost" data-goto="${esc(q.t)}">Buka materinya</button>` : ''}</div>`;
+  const nx = $('#qnext'); if (nx) { nx.onclick = () => nextQuestion(); nx.focus({ preventScroll: true }); }
+  renderQuizSide();
+}
+function renderQuizSide() {
+  const side = $('#qside'); if (!side) return;
+  const d = store.data;
+  const rows = examTopics().map(t => {
+    const p = d.quiz[t.id] || { b: 0, t: 0 }, pct = p.t ? Math.round(100 * p.b / p.t) : 0;
+    return `<div class="prog-row"><div class="row"><span>${esc(t.short)}</span><span class="muted">${p.t ? `${pct}% (${p.b}/${p.t})` : 'belum'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join('');
+  side.innerHTML = `<div class="score"><span>Sesi ini</span><b>${quiz.sesi.b}/${quiz.sesi.t}</b><span>benar</span></div>
+    <h3 style="font-size:15px;margin:16px 0 4px">Akurasi per topik</h3>${rows}
+    <p class="small muted">Dihitung dari semua jawaban di Latihan dan Ujian.</p>
+    <button class="btn ghost small" id="resetq">Atur ulang statistik latihan</button>`;
+  $('#resetq').onclick = () => { if (confirm('Hapus semua statistik latihan dan daftar soal yang salah?')) { d.quiz = {}; d.salah = []; store.save(); quiz.sesi = { b: 0, t: 0 }; renderQuizChrome(); } };
+}
+
+/* ---------- Ujian (campuran lintas topik + esai) ---------- */
+const UJ_RUBRIK = M.esai?.rubrik || { konsep: ['Ketepatan konsep', 'konsep benar menurut materi'], bukti: ['Data & bukti', 'data, angka, rumus, atau dasar hukum yang akurat'], contoh: ['Contoh konkret', 'contoh atau kasus yang relevan'], analisis: ['Analisis', 'menghubungkan dan menyimpulkan, bukan sekadar menyebut'], bahasa: ['Struktur & bahasa', 'runtut dan jelas'] };
+const ujian = { bab: null, n: 20, qs: null, i: 0, picked: null, ans: [], busy: false, status: '', statusErr: false, ctl: null, saved: false };
+const esai = { bab: null, i: 0, text: '', result: null, busy: false, ctl: null, status: '', statusErr: false, kunci: false };
+function buildUjian(n) {
+  const pool = [...app.bab.kuis, ...store.data.ai];
+  const byT = new Map(); shuffle(pool).forEach(q => { const k = q.t || '_'; if (!byT.has(k)) byT.set(k, []); byT.get(k).push(q); });
+  const picked = [];
+  examTopics().forEach(t => { const arr = byT.get(t.id); if (arr?.length && picked.length < n) picked.push(arr.shift()); });
+  const rest = shuffle([...byT.values()].flat());
+  while (picked.length < n && rest.length) picked.push(rest.shift());
+  return shuffle(picked).map(shuffleQ);
+}
+RENDER.ujian = function renderUjian() {
+  const v = $('#view-ujian'), b = app.bab, d = store.data;
+  if (ujian.bab !== b.id) Object.assign(ujian, { bab: b.id, qs: null, i: 0, picked: null, ans: [], status: '' });
+  if (esai.bab !== b.id) Object.assign(esai, { bab: b.id, i: 0, text: '', result: null, status: '', kunci: false });
+  const r = ujian, poolN = b.kuis.length + d.ai.length;
+  let h = '';
+  if (!r.qs) {
+    const studied = b.topik.filter(t => d.dipelajari[t.id]).length;
+    h += `<div class="card"><h3 style="margin:0 0 4px;font-size:18px">Ujian campuran ${esc(b.label)}</h3>
+      <p class="muted small" style="margin:0 0 12px">Soal diambil acak dari semua topik (${poolN} soal tersedia). Selama jumlahnya cukup, setiap topik terwakili minimal satu soal. Kamu sudah menandai ${studied}/${b.topik.length} topik sebagai dipelajari.</p>
+      <div class="row"><span class="small muted">Jumlah soal</span><div class="seg" role="group" aria-label="Jumlah soal">${[10, 20, 30].map(n => `<button data-n="${n}" aria-pressed="${r.n === n}">${n}</button>`).join('')}</div>
+      <span class="spacer"></span><button class="btn primary" id="u-start" ${poolN ? '' : 'disabled'}>Mulai ujian</button></div>
+      ${AI.on() ? `<div class="row" style="margin-top:12px"><button class="btn" id="u-startai" ${r.busy ? 'disabled' : ''}>Mulai + 5 soal lintas topik dari AI</button>${r.busy ? '<button class="btn" id="u-stop">Hentikan</button>' : ''}</div>` : ''}
+      ${r.status ? `<div class="ai-status ${r.statusErr ? 'err' : ''}">${esc(r.status)}</div>` : ''}
+      ${d.ujian.length ? `<div class="small muted" style="margin-top:12px">Riwayat skor</div><div class="hist">${d.ujian.slice(-8).map(x => `<span title="${new Date(x.d).toLocaleDateString('id-ID')}">${Math.round(100 * x.b / x.t)}% (${x.b}/${x.t})</span>`).join('')}</div>` : ''}</div>`;
+    const rows = examTopics().map(t => { const s = d.quiz[t.id]; return { t, p: s?.t ? s.b / s.t : null, s }; });
+    h += `<div class="card"><h3 style="margin:0 0 4px;font-size:18px">Kesiapan per topik</h3><p class="small muted" style="margin:0 0 6px">Dari jawaban di Latihan dan Ujian. Ketuk nama topik untuk membuka materinya.</p><div class="res-list">${rows.map(x => `<div class="r"><button class="linkbtn" data-goto="${esc(x.t.id)}">${esc(x.t.short)} ${d.dipelajari[x.t.id] ? '<span class="badge b-ok">dipelajari</span>' : ''}</button><div class="bar"><i style="width:${(x.p ?? 0) * 100}%"></i></div><span class="s">${x.p == null ? '—' : Math.round(x.p * 100) + '%'}</span></div>`).join('')}</div></div>`;
+  } else if (r.i >= r.qs.length) {
+    const right = r.ans.filter(x => x.ok).length, tot = r.ans.length;
+    if (!r.saved && tot) { d.ujian = [...d.ujian, { d: Date.now(), b: right, t: tot }].slice(-12); store.save(); r.saved = true; }
+    const per = {}; r.ans.forEach(x => { const k = x.t || ''; per[k] ||= { r: 0, n: 0 }; per[k].n++; if (x.ok) per[k].r++; });
+    const entries = Object.entries(per).sort((a, b2) => a[1].r / a[1].n - b2[1].r / b2[1].n);
+    const weak = entries.filter(([k, x]) => k && x.r / x.n < .67).length;
+    h += `<div class="card"><h3 style="margin:0 0 4px;font-size:20px">Hasil: ${right} dari ${tot} benar (${tot ? Math.round(right / tot * 100) : 0}%)</h3>
+      <p class="muted">${weak ? 'Topik yang perlu diulang ditandai di bawah. Ketuk untuk membuka materinya.' : 'Tidak ada topik yang lemah di sesi ini.'}</p>
+      <div class="res-list">${entries.map(([k, x]) => `<div class="r">${k && topicById(k) ? `<button class="linkbtn" data-goto="${esc(k)}">${esc(topicName(k))} ${x.r / x.n < .67 ? '<span class="badge b-warn">ulang</span>' : ''}</button>` : `<span>Lintas topik</span>`}<div class="bar"><i style="width:${x.r / x.n * 100}%"></i></div><span class="s">${x.r}/${x.n}</span></div>`).join('')}</div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="u-again">Ujian baru</button>${d.salah.length ? '<button class="btn" id="u-wrong">Latih soal yang salah</button>' : ''}</div></div>`;
+  } else {
+    const q = r.qs[r.i];
+    h += `<div class="card qcard"><div class="row small muted"><span>Soal ${r.i + 1} dari ${r.qs.length}</span><span class="badge b-acc">${esc(topicName(q.t))}</span>${q.ai ? '<span class="badge b-ai">Dibuat AI</span>' : ''}<span class="spacer"></span><button class="btn ghost small" id="u-quit">Akhiri</button></div>
+      <div class="bar" style="margin:8px 0 0"><i style="width:${r.i / r.qs.length * 100}%"></i></div>
+      ${q.pre || ''}<div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o, i) => { let cls = ''; if (r.picked !== null) { if (i === q.k) cls = 'right'; else if (i === r.picked) cls = 'wrong'; } return `<button class="opt ${cls}" data-eo="${i}" ${r.picked !== null ? 'disabled' : ''}><span class="l">${LETTERS[i]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>
+      ${r.picked !== null ? `<div class="expl" aria-live="polite"><b>${r.picked === q.k ? 'Benar.' : 'Kurang tepat. Jawaban: ' + LETTERS[q.k] + '.'}</b>${esc(q.p || '')}</div><div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn primary" id="u-next">${r.i + 1 >= r.qs.length ? 'Lihat hasil' : 'Berikutnya'}</button></div>` : ''}</div>`;
+  }
+  if (b.ujian.rantai.length) h += `<div class="card"><h3 style="margin:0 0 4px;font-size:18px">Peta keterkaitan antartopik</h3><p class="small muted" style="margin:0 0 10px">Soal lintas topik dan esai biasanya menguji rantai ini.</p><div class="chain">${b.ujian.rantai.map(c => `<div class="c"><b>${esc(c.t)}</b><p>${esc(c.d)}</p><div class="path">${c.ids.filter(id => topicById(id)).map((id, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<button data-goto="${esc(id)}">${esc(topicName(id))}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+  const E = esai, ES = b.ujian.esai;
+  if (ES.length) {
+    const cur = ES[E.i] || ES[0];
+    h += `<div class="card"><h3 style="margin:0 0 4px;font-size:18px">Latihan esai</h3>
+      <select class="select pick-select" id="pick-sel" aria-label="Pilih soal esai">${ES.map((s, i) => `<option value="${i}" ${E.i === i ? 'selected' : ''}>${i + 1}. ${esc(s.q.slice(0, 90))}</option>`).join('')}</select>
+      <div class="pick" style="margin:10px 0">${ES.map((s, i) => `<button data-pk="${i}" aria-pressed="${E.i === i}">${esc(s.q)}</button>`).join('')}</div>
+      ${cur.kunci?.length ? `<details class="more" ${E.kunci ? 'open' : ''} id="u-kunci"><summary>Poin kunci jawaban</summary><ul>${cur.kunci.map(k => `<li>${esc(k)}</li>`).join('')}</ul></details>` : ''}
+      <textarea class="textarea" id="essay" style="min-height:180px;margin-top:10px" placeholder="Tulis jawabanmu: konsep, bukti atau data, contoh, lalu kesimpulan…" ${E.busy ? 'disabled' : ''}>${esc(E.text)}</textarea>
+      <div class="row" style="margin-top:8px"><span class="small muted" id="e-count">${E.text.trim().split(/\s+/).filter(Boolean).length} kata</span><span class="spacer"></span>
+        ${AI.on() ? `${E.busy ? '<button class="btn" id="e-stop">Hentikan</button>' : ''}<button class="btn primary" id="e-grade" ${E.busy ? 'disabled' : ''}>${E.busy ? 'Menilai…' : 'Nilai jawabanku'}</button>` : ''}</div>
+      ${!AI.on() ? `<p class="small muted">Rubrik mandiri: ${Object.values(UJ_RUBRIK).map(l => l[0].toLowerCase()).join(', ')}.${cur.kunci?.length ? ' Bandingkan dengan poin kunci di atas.' : ''}</p>${AI_OFF}` : ''}
+      ${E.status ? `<div class="ai-status ${E.statusErr ? 'err' : ''}">${esc(E.status)}</div>` : ''}
+      ${E.result ? verdictHtml(E.result, UJ_RUBRIK, ['Kekuatan', 'Perlu diperbaiki', 'Saran', 'Contoh kalimat yang lebih kuat']) : ''}</div>`;
+  }
+  v.innerHTML = h;
+  v.querySelectorAll('[data-n]').forEach(x => x.onclick = () => { r.n = +x.dataset.n; RENDER.ujian(); });
+  const on = (id, fn) => { const el = $('#' + id); if (el) el.onclick = fn; };
+  on('u-start', () => { Object.assign(r, { qs: buildUjian(r.n), i: 0, picked: null, ans: [], status: '', saved: false }); RENDER.ujian(); window.scrollTo({ top: 0 }); });
+  on('u-stop', () => r.ctl?.abort());
+  on('u-startai', async () => {
+    r.busy = true; r.statusErr = false; r.status = 'Menyusun 5 soal lintas topik… biasanya 30–60 detik.'; r.ctl = new AbortController(); RENDER.ujian();
+    try {
+      const { good } = await genQuestions({ topik: 'semua', n: 5, lintas: true, signal: r.ctl.signal });
+      if (!good.length) throw { code: 'empty' };
+      const base = buildUjian(r.n);
+      Object.assign(r, { qs: shuffle([...base, ...good.map(shuffleQ)]), i: 0, picked: null, ans: [], status: '', saved: false });
+    } catch (err) { r.statusErr = err?.code !== 'cancelled'; r.status = aiErr(err); }
+    r.busy = false; r.ctl = null; if (app.tab === 'ujian') RENDER.ujian();
+  });
+  v.querySelectorAll('[data-eo]').forEach(x => x.onclick = () => {
+    if (r.picked !== null) return;
+    r.picked = +x.dataset.eo; const q = r.qs[r.i], ok = r.picked === q.k;
+    r.ans.push({ t: q.t, ok }); recordAnswer(q, ok); RENDER.ujian();
+  });
+  on('u-next', () => { r.i++; r.picked = null; RENDER.ujian(); });
+  on('u-quit', () => { r.qs = r.qs.slice(0, r.i + (r.picked !== null ? 1 : 0)); r.i = r.qs.length; r.picked = null; RENDER.ujian(); });
+  on('u-again', () => { Object.assign(r, { qs: null, i: 0, picked: null, ans: [], saved: false }); RENDER.ujian(); });
+  on('u-wrong', () => { quiz.src = 'bank'; quiz.onlyWrong = true; quiz.topik = 'semua'; quiz.from = app.topic; quiz.cur = null; quiz.queue = []; quiz.sesi = { b: 0, t: 0 }; setTab('latihan'); });
+  if (ES.length) {
+    bindPick(v, i => { E.i = +i; E.result = null; E.status = ''; E.kunci = false; RENDER.ujian(); });
+    const ta = $('#essay'); if (ta) ta.oninput = () => { E.text = ta.value; $('#e-count').textContent = E.text.trim().split(/\s+/).filter(Boolean).length + ' kata'; };
+    const kd = $('#u-kunci'); if (kd) kd.ontoggle = () => { E.kunci = kd.open; };
+    on('e-stop', () => E.ctl?.abort());
+    on('e-grade', async () => {
+      const cur = ES[E.i], words = E.text.trim().split(/\s+/).filter(Boolean).length;
+      if (words < 40) { E.status = 'Tulis minimal sekitar 40 kata agar penilaian bermakna.'; E.statusErr = true; RENDER.ujian(); return; }
+      E.busy = true; E.status = 'Menilai jawaban… biasanya 20–60 detik.'; E.statusErr = false; E.ctl = new AbortController(); RENDER.ujian();
+      const ctx = (cur.topik.length ? babContext(cur.topik, 4000) : babContext(null, 4000)) + (b.ujian.rantai.length ? '\nKeterkaitan: ' + b.ujian.rantai.map(c => c.t + ': ' + c.d).join(' | ') : '');
+      const prompt = `Kamu ${M.peran} yang menilai jawaban esai mahasiswa dengan jujur dan spesifik.
+Soal esai: "${cur.q}"
+${cur.kunci?.length ? 'Poin kunci yang diharapkan: ' + cur.kunci.join(' | ') + '\n' : ''}Rubrik 1–5: ${rubricSpec(UJ_RUBRIK)}.
+Bahan rujukan yang dianggap benar:
+${ctx}
+Jika jawaban memuat fakta keliru menurut bahan, sebutkan di "kelemahan". Jangan memuji berlebihan.
+Balas HANYA JSON: {"skor":0-100,"rubrik":{${rubricJSON(UJ_RUBRIK)}},"kekuatan":["..."],"kelemahan":["..."],"saran":["..."],"kalimat":"satu contoh kalimat tesis atau pembuka yang lebih kuat"}
+
+JAWABAN MAHASISWA:
+${E.text.slice(0, 6000)}`;
+      try { E.result = await AI.s.json(prompt, { cache: false, signal: E.ctl.signal }); E.status = ''; }
+      catch (err) { E.status = aiErr(err); E.statusErr = err?.code !== 'cancelled'; }
+      E.busy = false; E.ctl = null; if (app.tab === 'ujian') RENDER.ujian();
+    });
+  }
+};
+
+/* ---------- Pencarian ---------- */
+let INDEX = [], HITS = [];
+function buildIndex() {
+  const b = app.bab, idx = [];
+  const add = (kind, title, sub, text, go) => idx.push({ kind, title, sub, n: norm(title + ' ' + sub + ' ' + text), nt: norm(title), go });
+  b.topik.forEach(t => {
+    add('Topik', t.judul, t.lede || '', t.short, () => gotoTopic(t.id));
+    t.sections.forEach((s, i) => add('Materi', s.h || t.judul, t.short, strip(s.html), () => { gotoTopic(t.id); focusEl(`sec-${t.id}-${i}`); }));
+    (t.mis || []).forEach(m => add('Miskonsepsi', m[0], t.short, m[1], () => gotoTopic(t.id)));
+  });
+  for (const [id, c] of Object.entries(CALCS)) add('Kalkulator', c.nama, c.rumus || '', Object.values(c.vars || {}).map(v => v.n + ' ' + v.s).join(' ') + ' ' + (c.cari || ''), () => openCalc(id));
+  b.contoh.forEach((c, i) => add('Contoh soal', c.q, topicName(c.t), c.a + ' ' + (c.steps || []).join(' '), () => { csState.topik = 'semua'; csState.from = app.topic; setTab('contoh'); focusEl('cs-' + i); }));
+  b.kartu.forEach(c => add('Kartu', c.f, c.b, '', () => { kartu.topik = 'semua'; kartu.from = app.topic; kartu.onlyNew = false; kartu.order = null; setTab('kartu'); kartu.i = Math.max(0, kartu.order.ids.indexOf(c.id)); RENDER.kartu(); }));
+  b.lisan.forEach(x => add(LABEL.lisan, x.q, topicName(x.t), x.a, () => { lisanScope = 'semua'; lisanSt = freshChat(x.key); setTab('lisan'); }));
+  b.debat.forEach(x => add(LABEL.debat, x.m, topicName(x.t), [...x.pro, ...x.con].join(' '), () => { debatScope = 'semua'; debatSt = freshChat(x.key); setTab('debat'); }));
+  (b.kasus?.list || []).forEach((x, i) => add(LABEL.kasus, x.short, x.verdict || '', x.intro, () => { startKasus(i); setTab('kasus'); }));
+  return idx;
+}
+const qIn = $('#q'), res = $('#results');
+qIn.addEventListener('input', () => {
+  const terms = norm(qIn.value).split(/\s+/).filter(Boolean);
+  if (!terms.length) { res.hidden = true; return; }
+  HITS = INDEX.map(x => ({ x, s: terms.every(t => x.n.includes(t)) ? terms.reduce((a, t) => a + (x.nt.includes(t) ? 3 : 1), 0) : 0 })).filter(h => h.s).sort((a, b) => b.s - a.s).slice(0, 14).map(h => h.x);
+  res.innerHTML = HITS.length ? HITS.map((h, i) => `<button data-h="${i}"><div class="rt">${esc(h.title.length > 90 ? h.title.slice(0, 88) + '…' : h.title)}</div><div class="rk">${esc(h.kind)} · ${esc(h.sub.length > 70 ? h.sub.slice(0, 68) + '…' : h.sub)}</div></button>`).join('')
+    : `<div class="empty">Tidak ada hasil untuk "${esc(qIn.value)}". Coba kata lain${M.contohCari ? ', misalnya ' + esc(M.contohCari) : ''}.</div>`;
+  res.hidden = false;
+});
+res.addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const h = HITS[+b.dataset.h]; res.hidden = true; qIn.blur(); h.go(); });
+qIn.addEventListener('keydown', e => { if (e.key === 'Enter' && HITS[0] && !res.hidden) { res.hidden = true; HITS[0].go(); } if (e.key === 'Escape') { res.hidden = true; qIn.blur(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) res.hidden = true; });
+
+$('#bab').onchange = e => {
+  const nb = M.bab.find(x => x.id === e.target.value); if (!nb) return;
+  app.bab = nb; app.topic = nb.topik[0]?.id; kasusSt = pilahSt = debatSt = lisanSt = null;
+  INDEX = buildIndex(); renderHeader(); setTab('materi');
+};
+
+/* ---------- Mulai ---------- */
+store.loadLocal();
+renderHeader();
+INDEX = buildIndex();
+setTab(app.tab, { top: false });
+store.init();
+(async () => {
+  try { AI.s = window.claude?.use ? await claude.use('sample') : null; } catch { AI.s = null; }
+  if (AI.s && ['latihan', 'ujian', 'debat', 'lisan', 'materi'].includes(app.tab)) softRefresh();
+})();
+</script>
+</body>
+</html>
