@@ -1,0 +1,18 @@
+---
+import { projects, type Project } from '../data/projects';
+import { artifactPage } from '../lib/artifact';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { project: p.slug }, props: p }));
+}
+
+const p = Astro.props as Project;
+const html = artifactPage({
+  slug: p.slug,
+  title: `${p.name} by Asad Baqir Baozhi`,
+  description: p.summary.en,
+  langKey: p.langKey,
+  back: { label: { en: 'Back to Asad’s projects', id: 'Kembali ke proyek Asad' }, href: { en: '/#work', id: '/id/#work' } },
+});
+---
+<Fragment set:html={html} />

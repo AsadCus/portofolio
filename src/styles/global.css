@@ -1,0 +1,37 @@
+/* The palette is a carbon-copy form: indigo carbon ink on white, pink and yellow sheets. */
+:root {
+  --carbon: #1f2a86;
+  --ink: #1b1f3b;
+  --soft: #565c80;
+  --rule: #c9cfe8;
+  --white: #ffffff;
+  --blue: #e4e9fa;
+  --pink: #f8c8d6;
+  --yellow: #fbe58c;
+  --gutter: clamp(20px, 5vw, 64px);
+  --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --hand: 'Kalam', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--carbon); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--carbon); outline-offset: 3px; }
+h1, h2 { color: var(--carbon); font-stretch: 118%; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.05; }
+h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 10; background: var(--white); padding: 10px 14px; }
+.button { display: inline-block; padding: 0.8em 1.25em; border: 2px solid var(--carbon); font-weight: 650; line-height: 1.2; text-decoration: none; }
+.button.solid { background: var(--carbon); color: var(--white); }
+.button:hover { background: var(--yellow); color: var(--carbon); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

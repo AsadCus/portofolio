@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../data/i18n';
+import { jobs } from '../data/experience';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+{jobs.map((j) => (
+  <article class="job">
+    <header>
+      <h3>{j.title[lang]}</h3>
+      <p>{j.company}, {j.place[lang]}</p>
+      <p class="when">{j.period[lang]}</p>
+    </header>
+    <ul>{j.systems.map((s) => (<li><strong>{s.name[lang]}</strong><span>{s.detail[lang]}</span></li>))}</ul>
+  </article>
+))}
+<style>
+  .job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px clamp(28px, 5vw, 72px); margin-top: clamp(36px, 5vw, 64px); }
+  h3 { font-size: 1.25rem; }
+  .when { color: var(--soft); }
+  li + li { margin-top: 18px; }
+  strong { display: block; color: var(--carbon); font-weight: 700; }
+  span { display: block; max-width: 64ch; }
+  @media screen and (max-width: 760px) { .job { grid-template-columns: minmax(0, 1fr); } }
+  @media print { .job { margin-top: 12px; gap: 6px 24px; break-inside: avoid; } h3 { font-size: 1.05em; } li + li { margin-top: 5px; } span { max-width: none; } }
+</style>

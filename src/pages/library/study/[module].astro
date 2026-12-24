@@ -1,0 +1,18 @@
+---
+import { study, type Module } from '../../../data/library';
+import { studyPage } from '../../../lib/artifact';
+
+export function getStaticPaths() {
+  return study.map((m) => ({ params: { module: m.slug }, props: m }));
+}
+
+const m = Astro.props as Module;
+const html = studyPage({
+  slug: m.slug,
+  title: `${m.name}: Modul Belajar`,
+  description: m.about.id,
+  noindex: true,
+  back: { label: { en: 'Back to the library', id: 'Kembali ke perpustakaan' }, href: { en: '/library/', id: '/id/library/' } },
+});
+---
+<Fragment set:html={html} />

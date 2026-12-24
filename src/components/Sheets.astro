@@ -1,0 +1,88 @@
+---
+/* Three carbon copies, one per kind of client. Picking a tab brings that copy to the front. */
+import type { Lang, Text } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const sheets: { tone: string; tab: Text; title: Text; fields: [Text, Text][] }[] = [
+  {
+    tone: 'white', tab: { en: 'School', id: 'Sekolah' }, title: { en: 'Student record', id: 'Data siswa' },
+    fields: [
+      [{ en: 'Keeps', id: 'Mencatat' }, { en: 'students, grades, assessments', id: 'siswa, nilai, penilaian' }],
+      [{ en: 'Schedules', id: 'Menjadwalkan' }, { en: 'room bookings, consultations', id: 'booking ruangan, konsultasi' }],
+      [{ en: 'Tracks', id: 'Memantau' }, { en: 'attendance, equipment loans', id: 'absensi, peminjaman barang' }],
+    ],
+  },
+  {
+    tone: 'pink', tab: { en: 'Agency', id: 'Agensi' }, title: { en: 'Worker biodata', id: 'Biodata pekerja' },
+    fields: [
+      [{ en: 'Reads', id: 'Membaca' }, { en: 'scanned biodata and CVs', id: 'biodata dan CV hasil scan' }],
+      [{ en: 'Fills in', id: 'Mengisi' }, { en: 'each worker’s record', id: 'data tiap pekerja' }],
+      [{ en: 'Runs', id: 'Menjalankan' }, { en: 'sales and accounting', id: 'sales dan accounting' }],
+    ],
+  },
+  {
+    tone: 'yellow', tab: { en: 'Travel', id: 'Travel' }, title: { en: 'Trip booking', id: 'Booking perjalanan' },
+    fields: [
+      [{ en: 'Takes in', id: 'Menerima' }, { en: 'enquiries, health declarations', id: 'enquiry, health declaration' }],
+      [{ en: 'Tracks', id: 'Memantau' }, { en: 'participants and payments', id: 'peserta dan pembayaran' }],
+      [{ en: 'Arranges', id: 'Mengatur' }, { en: 'hotels, flights, who rooms with whom', id: 'hotel, pesawat, pembagian kamar' }],
+    ],
+  },
+];
+---
+<div class="stack" data-sheets>
+  <div class="tabs" role="tablist" aria-label={lang === 'id' ? 'Jenis sistem yang pernah dibuat' : 'Kinds of systems built'}>
+    {sheets.map((s, i) => (
+      <button type="button" role="tab" id={`tab-${i}`} aria-controls={`sheet-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class={s.tone}>{s.tab[lang]}</button>
+    ))}
+  </div>
+  <div class="pile">
+    {sheets.map((s, i) => (
+      <section role="tabpanel" id={`sheet-${i}`} aria-labelledby={`tab-${i}`} class:list={['sheet', s.tone]} data-depth={i} inert={i !== 0}>
+        <h2>{s.title[lang]}</h2>
+        <dl>
+          {s.fields.map(([label, value]) => (<div><dt>{label[lang]}</dt><dd>{value[lang]}</dd></div>))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sheets]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const sheets = [...root.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+    const show = (front: number) => {
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === front)); tab.tabIndex = i === front ? 0 : -1; });
+      sheets.forEach((sheet, i) => { sheet.dataset.depth = String((i - front + sheets.length) % sheets.length); sheet.inert = i !== front; });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i));
+      tab.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const next = (i + step + tabs.length) % tabs.length;
+        show(next);
+        tabs[next]?.focus();
+      });
+    });
+  }
+</script>
+<style>
+  .white { --sheet: var(--white); }
+  .pink { --sheet: var(--pink); }
+  .yellow { --sheet: var(--yellow); }
+  .tabs { display: flex; gap: 6px; padding-left: 20px; }
+  .tabs button { font: 600 1rem/1 var(--sans); color: var(--carbon); background: var(--sheet); border: 2px solid var(--carbon); border-bottom: 0; padding: 12px 16px 10px; cursor: pointer; }
+  .tabs button[aria-selected='true'] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .pile { display: grid; padding: 0 28px 28px 0; }
+  .sheet { grid-area: 1 / 1; background: var(--sheet); border: 2px solid var(--carbon); padding: 26px clamp(20px, 3vw, 34px) 34px; transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .sheet[data-depth='0'] { z-index: 3; }
+  .sheet[data-depth='1'] { z-index: 2; transform: translate(14px, 14px); }
+  .sheet[data-depth='2'] { z-index: 1; transform: translate(28px, 28px); }
+  .sheet h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+  dl { margin-top: 18px; }
+  dl div { padding-top: 14px; }
+  dt { font-size: 0.875rem; line-height: 1.3; color: var(--carbon); font-stretch: 88%; }
+  dd { font: 400 clamp(1.1rem, 1.7vw, 1.3rem)/1.5 var(--hand); color: var(--carbon); border-bottom: 1.5px dotted var(--carbon); padding-top: 2px; }
+</style>

@@ -1,0 +1,784 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nugas Tap-Tap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a school lending desk. Hero = the app on screen + a student card; demo = card reader, stock shelf, receipt printer. */
+:root {
+  --bg: #F2F6F7;
+  --surface: #FFFFFF;
+  --ink: #10262B;
+  --muted: #56707A;
+  --line: #D3E0E3;
+  --teal: #1B5C6A;          /* the app's own --main-color */
+  --teal-soft: #DCEBEE;
+  --teal-hi: #4C93A2;
+  --signal: #E8932B;        /* the app's orange "Ubah" button, used for the tap moment */
+  --ok: #2E8B57;
+  --bad: #C8423A;
+  --paper: #FFFDF8;         /* thermal receipt */
+  --paper-ink: #222;
+  --shadow: 0 1px 2px rgba(16,38,43,.06), 0 8px 24px rgba(16,38,43,.08);
+  --f-display: "Quicksand", "Nunito", ui-rounded, system-ui, sans-serif;
+  --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B181B; --surface: #122429; --ink: #E2EDEF; --muted: #8DA7AE; --line: #22404A;
+    --teal: #5FB3C2; --teal-soft: #173840; --teal-hi: #7CC4D1; --signal: #F2AA4E;
+    --ok: #5CC28A; --bad: #EF7A70; --paper: #F4F0E6; --paper-ink: #1d1d1d;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B181B; --surface: #122429; --ink: #E2EDEF; --muted: #8DA7AE; --line: #22404A;
+  --teal: #5FB3C2; --teal-soft: #173840; --teal-hi: #7CC4D1; --signal: #F2AA4E;
+  --ok: #5CC28A; --bad: #EF7A70; --paper: #F4F0E6; --paper-ink: #1d1d1d;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+
+/* language toggle */
+html:not([data-lang="id"]) .id { display: none !important; }
+html[data-lang="id"] .en { display: none !important; }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 16px/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: var(--teal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 .75rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.lede { color: var(--muted); max-width: 62ch; }
+section { padding-block: clamp(48px, 7vw, 88px); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 32px; }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 1.15rem var(--f-display); color: var(--ink); text-decoration: none; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(66deg, #1B5C6A, #4C93A2 50%, #6BAEBB); display: grid; place-items: center; }
+.brand-mark svg { width: 18px; height: 18px; }
+.nav { display: flex; gap: 18px; margin-left: auto; }
+.nav a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+.nav a:hover { color: var(--ink); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+.lang button { font: 500 .78rem var(--f-mono); border: 0; background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--teal); color: var(--surface); }
+@media (max-width: 760px) { .nav { display: none; } .lang { margin-left: auto; } }
+
+/* hero */
+.hero { padding-block: clamp(40px, 6vw, 72px) clamp(40px, 6vw, 64px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.01em; }
+.hero h1 span.tap { color: var(--teal); }
+.hero .copy { display: grid; gap: 20px; }
+.hero .lede { font-size: 1.12rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 .95rem var(--f-body); padding: 11px 18px; border-radius: 10px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--teal); color: var(--surface); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.spec { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.spec div { font: 400 .82rem var(--f-mono); color: var(--muted); }
+.spec b { color: var(--ink); font-weight: 500; }
+
+.hero-visual { display: grid; gap: 18px; min-width: 0; }
+.card-row { display: flex; align-items: center; gap: 18px; }
+.card-row p { color: var(--muted); font-size: .92rem; max-width: 30ch; }
+.frame { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.frame img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 640; max-width: 100%; }
+
+.idcard {
+  width: 230px; max-width: 60%; aspect-ratio: 85.6 / 54; border-radius: 12px; padding: 12px 14px;
+  background: linear-gradient(66deg, #1B5C6A 0%, #4C93A2 55%, #6BAEBB 100%);
+  color: #fff; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; column-gap: 10px;
+  box-shadow: 0 10px 30px rgba(10,40,48,.35); position: relative; overflow: hidden;
+}
+.idcard::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; border: 14px solid rgba(255,255,255,.12); }
+.idcard .k { grid-column: 1 / -1; font: 500 .58rem var(--f-mono); letter-spacing: .14em; opacity: .85; }
+.idcard img { grid-row: 2 / 4; width: 46px; height: 46px; border-radius: 8px; object-fit: cover; background: #fff; align-self: center; }
+.idcard .n { font: 700 1rem var(--f-display); align-self: end; }
+.idcard .no { font: 400 .72rem var(--f-mono); letter-spacing: .08em; opacity: .9; }
+.hero-visual .idcard { width: 200px; max-width: 52%; flex: none; }
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* demo */
+#demo { background: var(--surface); border-block: 1px solid var(--line); }
+.demo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+.panel { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.step { display: grid; gap: 10px; }
+.step-label { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: .95rem; }
+.step-label .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 500 .72rem var(--f-mono); background: var(--teal); color: var(--surface); flex: none; }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.item { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: grid; gap: 6px; font: inherit; }
+.item[aria-checked="true"] { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.item .top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .92rem; }
+.item .icode { font: 400 .72rem var(--f-mono); color: var(--muted); }
+.meter { height: 6px; border-radius: 3px; background: var(--teal-soft); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--teal); transition: width .5s ease; }
+.item .avail { font: 400 .74rem var(--f-mono); color: var(--muted); }
+.item .avail b { color: var(--ink); font-weight: 500; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); width: max-content; }
+.qty button { width: 38px; height: 38px; border: 0; background: transparent; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.qty output { min-width: 40px; text-align: center; font: 500 1rem var(--f-mono); }
+
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mini {
+  border: 0; cursor: pointer; padding: 8px; border-radius: 9px; text-align: left; color: #fff; font: inherit;
+  background: linear-gradient(66deg, #1B5C6A 0%, #4C93A2 60%, #6BAEBB 100%);
+  display: grid; gap: 6px; aspect-ratio: 85.6 / 54; align-content: space-between;
+  transition: transform .45s cubic-bezier(.3,.7,.2,1), box-shadow .2s;
+  box-shadow: 0 2px 6px rgba(10,40,48,.25);
+}
+.mini:hover:not(:disabled) { transform: translateY(-3px); }
+.mini:disabled { cursor: default; opacity: .55; }
+.mini.tapping { transform: translateY(-14px) scale(1.04); opacity: 1; box-shadow: 0 0 0 3px var(--signal), 0 10px 24px rgba(10,40,48,.35); }
+.mini .row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.mini img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; background: #fff; flex: none; }
+.mini .nm { font: 700 .78rem var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini .no { font: 400 .58rem var(--f-mono); letter-spacing: .04em; opacity: .9; }
+.reader { width: 92px; border-radius: 14px; background: var(--ink); color: var(--bg); padding: 12px 10px; display: grid; justify-items: center; gap: 8px; }
+.reader svg { width: 34px; height: 34px; }
+.led { width: 10px; height: 10px; border-radius: 50%; background: #3a4a4e; transition: background .2s, box-shadow .2s; }
+.led.on { background: var(--signal); box-shadow: 0 0 10px var(--signal); }
+.led.ok { background: #46c97f; box-shadow: 0 0 10px #46c97f; }
+.led.bad { background: #ef5a50; box-shadow: 0 0 10px #ef5a50; }
+.reader small { font: 500 .6rem var(--f-mono); letter-spacing: .1em; opacity: .7; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: .78rem; color: var(--muted); }
+.field .val { font: 500 1.05rem var(--f-mono); letter-spacing: .06em; border-bottom: 2px solid var(--line); padding: 4px 0; min-height: 2em; }
+.field .val .caret { display: inline-block; width: 2px; height: 1em; background: var(--signal); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.side { display: grid; gap: 16px; min-width: 0; }
+.receipt {
+  background: var(--paper); color: var(--paper-ink); font: 400 .82rem/1.55 var(--f-mono); padding: 18px 18px 26px;
+  border-radius: 6px 6px 0 0; position: relative; box-shadow: var(--shadow);
+  --zz: 9px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--zz)) 100%;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--zz)) 100%;
+}
+.receipt.print { animation: print .7s ease-out; }
+@keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.receipt .who { display: flex; gap: 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px dashed #bbb; margin-bottom: 10px; }
+.receipt .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid #ddd; }
+.receipt .who b { font: 700 1.05rem var(--f-display); display: block; }
+.receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+.receipt dt { color: #777; }
+.receipt dd { margin: 0; text-align: right; }
+.receipt .stamp { margin-top: 12px; text-align: center; letter-spacing: .2em; font-weight: 500; }
+.receipt.rejected .stamp { color: #b3261e; }
+.receipt .msg { color: #555; margin-top: 8px; font-size: .78rem; }
+.log { background: #0E1F23; color: #CFE3E7; border-radius: 10px; padding: 14px; font: 400 .74rem/1.6 var(--f-mono); max-height: 230px; overflow: auto; }
+.log div { white-space: pre-wrap; word-break: break-word; }
+.log .sql { color: #9fd3de; }
+.log .trg { color: #F2B866; }
+.log .note { color: #8aa3a8; }
+.loans { display: grid; gap: 8px; }
+.loan { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .88rem; }
+.loan img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.loan .what { min-width: 0; }
+.loan .what small { display: block; color: var(--muted); font: 400 .72rem var(--f-mono); }
+.loan button { font: 600 .78rem var(--f-body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.empty { color: var(--muted); font-size: .88rem; }
+.demo-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; margin-top: 18px; }
+.linkbtn { border: 0; background: none; color: var(--teal); font: 600 .85rem var(--f-body); cursor: pointer; padding: 0; }
+@media (max-width: 980px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .items { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .reader { grid-auto-flow: column; width: auto; justify-content: start; align-items: center; }
+}
+
+/* screens */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 7px 14px; font: 500 .86rem var(--f-body); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.screen { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 28px; align-items: start; }
+.screen .cap { display: grid; gap: 10px; padding-top: 8px; }
+.screen .cap .file { font: 400 .78rem var(--f-mono); color: var(--teal); }
+.screen .cap p { color: var(--muted); }
+@media (max-width: 860px) { .screen { grid-template-columns: minmax(0, 1fr); } }
+
+/* features */
+.feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.feat { background: var(--surface); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.feat svg { width: 26px; height: 26px; color: var(--teal); }
+.feat p { color: var(--muted); font-size: .94rem; }
+@media (max-width: 860px) { .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .feats { grid-template-columns: minmax(0, 1fr); } }
+
+/* schema */
+#hood { background: var(--surface); border-block: 1px solid var(--line); }
+.schema { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tbl { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); font: 400 .8rem/1.5 var(--f-mono); }
+.tbl h4 { margin: 0; padding: 8px 12px; background: var(--teal); color: var(--surface); font: 500 .82rem var(--f-mono); display: flex; justify-content: space-between; }
+.tbl h4 span { opacity: .8; font-weight: 400; }
+.tbl ul { list-style: none; margin: 0; padding: 8px 12px; display: grid; gap: 2px; }
+.tbl li { display: flex; justify-content: space-between; gap: 8px; }
+.tbl li em { font-style: normal; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag { font-size: .66rem; padding: 0 5px; border-radius: 4px; margin-right: 4px; }
+.tag.pk { background: var(--signal); color: #1d1d1d; }
+.tag.fk { background: var(--teal-soft); color: var(--teal); }
+@media (max-width: 860px) { .schema { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .schema { grid-template-columns: minmax(0, 1fr); } }
+.hood-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; margin-top: 40px; }
+@media (max-width: 900px) { .hood-grid { grid-template-columns: minmax(0, 1fr); } }
+.trg-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.trg-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.trg-row code { font: 500 .85rem var(--f-mono); color: var(--teal); }
+.trg-row small { display: block; font: 400 .72rem var(--f-mono); color: var(--muted); }
+.trg-row p { font-size: .92rem; }
+@media (max-width: 520px) { .trg-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.stack { display: grid; gap: 10px; align-content: start; }
+.stack div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); font-size: .92rem; }
+.stack div span:last-child { color: var(--muted); text-align: right; }
+
+/* story */
+.timeline { display: grid; gap: 0; position: relative; }
+.era { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 24px; padding-block: 22px; border-top: 1px solid var(--line); }
+.era .yr { font: 700 1.6rem var(--f-display); color: var(--teal); }
+.era .yr small { display: block; font: 500 .7rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.era ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--muted); max-width: 70ch; }
+.era ul b { color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .era { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+.era-lede { margin-top: 8px; max-width: 70ch; }
+.credits-head { display: grid; gap: 6px; margin-top: 48px; margin-bottom: 18px; }
+.credits-head p { color: var(--muted); }
+.credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.credit { display: grid; gap: 12px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.credit-card { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 10px; color: #fff; background: linear-gradient(66deg, #1B5C6A 0%, #4C93A2 60%, #6BAEBB 100%); }
+.credit-card img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #fff; flex: none; }
+.credit-card b { display: block; font: 700 1.05rem var(--f-display); }
+.credit-card .mono { font-size: .72rem; letter-spacing: .06em; opacity: .9; }
+.credit .role { font: 500 .7rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.credit p { color: var(--muted); font-size: .94rem; }
+@media (max-width: 760px) { .credits { grid-template-columns: minmax(0, 1fr); } }
+
+footer { padding-block: 28px 40px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9.5 9.5 0 0 1 0 13"/><path d="M15.5 2.5a14 14 0 0 1 0 19"/><circle cx="5" cy="12" r="1.6" fill="#fff" stroke="none"/></svg></span>
+      Nugas
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#demo"><span class="en">Demo</span><span class="id">Demo</span></a>
+      <a href="#screens"><span class="en">Screens</span><span class="id">Tampilan</span></a>
+      <a href="#features"><span class="en">Features</span><span class="id">Fitur</span></a>
+      <a href="#hood"><span class="en">Under the hood</span><span class="id">Di balik layar</span></a>
+      <a href="#story"><span class="en">2021 → 2026</span><span class="id">2021 → 2026</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-id" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow"><span class="en">School inventory · Uji Level 2021</span><span class="id">Inventaris sekolah · Uji Level 2021</span></p>
+        <h1>Nugas <span class="tap">Tap-Tap</span></h1>
+        <p class="lede">
+          <span class="en">A lending system for school equipment. A student taps their ID card on the reader, the laptop or projector is booked out, and a receipt with their photo pops up. The database keeps the stock count right on its own.</span>
+          <span class="id">Sistem peminjaman alat sekolah. Siswa cukup tap kartu pelajar di reader, laptop atau proyektor langsung tercatat dipinjam, dan resi dengan foto peminjam muncul. Database menghitung stok sendiri.</span>
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#demo"><span class="en">Try the tap</span><span class="id">Coba tap kartu</span> →</a>
+          <a class="btn btn-ghost" href="https://github.com/AsadCus/inventory-tap-tap" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="spec">
+          <div><b>PHP</b> native</div>
+          <div><b>MySQL</b> 8 / MariaDB</div>
+          <div><b>6</b> <span class="en">tables</span><span class="id">tabel</span></div>
+          <div><b>5</b> triggers</div>
+          <div><b>0</b> framework</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <img src="img/home.jpg" alt="Nugas dashboard: 33 items available, 6 on loan, 4 users, latest loans and user list" width="1440" height="640">
+        </div>
+        <div class="card-row">
+          <div class="idcard" aria-hidden="true">
+            <span class="k">NUGAS · KARTU PENGGUNA</span>
+            <img src="img/u-0000000001.jpg" alt="">
+            <span class="n">Asad</span>
+            <span class="no">0000000001</span>
+          </div>
+          <p><span class="en">Every borrower has a card like this. Tap one in the demo below.</span><span class="id">Setiap peminjam punya kartu seperti ini. Coba tap salah satunya di demo di bawah.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Live demo · runs in your browser</span><span class="id">Demo langsung · jalan di browser</span></p>
+        <h2><span class="en">Borrow something. Watch the triggers fire.</span><span class="id">Pinjam barang. Lihat trigger-nya bekerja.</span></h2>
+        <p class="lede">
+          <span class="en">Same items, people and rules as the real app. Pick an item, set a quantity, then tap a card. The log on the right replays what MySQL does at each step.</span>
+          <span class="id">Barang, pengguna, dan aturannya sama persis dengan aplikasi aslinya. Pilih barang, atur jumlah, lalu tap kartu. Log di kanan menampilkan ulang apa yang dikerjakan MySQL di tiap langkah.</span>
+        </p>
+      </div>
+
+      <div class="demo">
+        <div class="panel">
+          <div class="step">
+            <div class="step-label"><span class="n">1</span><span class="en">Pick an item</span><span class="id">Pilih barang</span></div>
+            <div class="items" id="items" role="radiogroup" aria-label="Items"></div>
+          </div>
+          <div class="step">
+            <div class="step-label"><span class="n">2</span><span class="en">How many?</span><span class="id">Berapa banyak?</span></div>
+            <div class="qty">
+              <button type="button" id="qty-minus" aria-label="Less">−</button>
+              <output id="qty">1</output>
+              <button type="button" id="qty-plus" aria-label="More">+</button>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label"><span class="n">3</span><span class="en">Tap a card on the reader</span><span class="id">Tap kartu ke reader</span></div>
+            <div class="desk">
+              <div class="cards" id="cards"></div>
+              <div class="reader" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9.5 9.5 0 0 1 0 13"/><path d="M15.5 2.5a14 14 0 0 1 0 19"/></svg>
+                <span class="led" id="led"></span>
+                <small>RFID</small>
+              </div>
+            </div>
+            <div class="field">
+              <label><span class="en">Kode Pengguna (typed by the reader, then Enter)</span><span class="id">Kode Pengguna (diketik oleh reader, lalu Enter)</span></label>
+              <div class="val mono" id="typed" aria-live="polite"><span class="caret"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div id="receipt-slot"></div>
+          <div class="log" id="log" aria-live="polite" aria-label="Database log"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3><span class="en">On loan</span><span class="id">Sedang dipinjam</span></h3>
+              <span class="mono" style="font-size:.75rem;color:var(--muted)">peminjaman</span>
+            </div>
+            <div class="loans" id="loans"></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-foot">
+        <span><span class="en">Tip: ask for more than is available to see the <code>pembatas</code> trigger cancel the loan.</span><span class="id">Tips: pinjam melebihi stok tersedia untuk melihat trigger <code>pembatas</code> membatalkan peminjaman.</span></span>
+        <button type="button" class="linkbtn" id="reset"><span class="en">Reset demo</span><span class="id">Ulang demo</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Real screenshots · local build</span><span class="id">Screenshot asli · build lokal</span></p>
+        <h2><span class="en">Every page in the app</span><span class="id">Semua halaman aplikasi</span></h2>
+      </div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Pages"></div>
+      <div class="screen">
+        <div class="frame">
+          <img id="shot-img" src="img/home.jpg" alt="" width="1440" height="640">
+        </div>
+        <div class="cap">
+          <span class="file" id="shot-file">home.php</span>
+          <h3 id="shot-title"></h3>
+          <p id="shot-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">What it does</span><span class="id">Apa yang bisa dilakukan</span></p>
+        <h2><span class="en">Built for a busy lab counter</span><span class="id">Dibuat untuk meja peminjaman yang ramai</span></h2>
+      </div>
+      <div class="feats">
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9.5 9.5 0 0 1 0 13"/><path d="M15.5 2.5a14 14 0 0 1 0 19"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/></svg>
+          <h3><span class="en">Borrow by card tap</span><span class="id">Pinjam dengan tap kartu</span></h3>
+          <p><span class="en">The RFID reader works like a keyboard: it types the card number and presses Enter. The form's submit button is hidden on purpose, so the tap itself submits the loan.</span><span class="id">Reader RFID bekerja seperti keyboard: mengetik nomor kartu lalu menekan Enter. Tombol submit sengaja disembunyikan, jadi tap kartu itulah yang mengirim peminjaman.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          <h3><span class="en">Instant receipt with photo</span><span class="id">Resi instan dengan foto</span></h3>
+          <p><span class="en">The loan is saved over AJAX and a receipt opens straight away with the borrower's photo, so staff can check the face matches the card.</span><span class="id">Peminjaman disimpan lewat AJAX dan resi langsung muncul dengan foto peminjam, jadi petugas bisa mencocokkan wajah dengan kartunya.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+          <h3><span class="en">Stock that counts itself</span><span class="id">Stok yang menghitung sendiri</span></h3>
+          <p><span class="en">Five MySQL triggers lower stock on loan, raise it on return, and cancel a loan that would push stock below zero. No PHP code has to remember to do it.</span><span class="id">Lima trigger MySQL mengurangi stok saat dipinjam, menambah saat dikembalikan, dan membatalkan peminjaman yang membuat stok minus. Kode PHP tidak perlu mengurusnya.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+          <h3><span class="en">Condition tracking</span><span class="id">Pencatatan kondisi</span></h3>
+          <p><span class="en">Each item is split into BAIK, RUSAK and DIPERBAIKI (good, broken, in repair). Only good units count as available to borrow.</span><span class="id">Setiap barang dipecah per kondisi: BAIK, RUSAK, DIPERBAIKI. Hanya unit yang BAIK yang dihitung tersedia untuk dipinjam.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/></svg>
+          <h3><span class="en">Students, teachers, rooms</span><span class="id">Murid, guru, ruangan</span></h3>
+          <p><span class="en">Borrowers are registered as Murid, Guru or Ruang with their card number and a photo upload. Staff accounts are managed separately.</span><span class="id">Peminjam didaftarkan sebagai Murid, Guru, atau Ruang lengkap dengan nomor kartu dan upload foto. Akun petugas dikelola terpisah.</span></p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13 9h5M13 13h5"/></svg>
+          <h3><span class="en">Full admin panel</span><span class="id">Panel admin lengkap</span></h3>
+          <p><span class="en">Add, edit and delete for items, inventory, loans, borrowers and staff, with a dashboard of totals and a collapsible sidebar.</span><span class="id">Tambah, ubah, dan hapus untuk barang, inventori, peminjaman, pengguna, dan pegawai, plus dashboard ringkasan dan sidebar yang bisa diciutkan.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hood">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Under the hood</span><span class="id">Di balik layar</span></p>
+        <h2><span class="en">Six tables, and the rules live in the database</span><span class="id">Enam tabel, aturannya hidup di database</span></h2>
+        <p class="lede"><span class="en">Schema of <code>db_ujilevel_starbhak_2021</code>.</span><span class="id">Skema <code>db_ujilevel_starbhak_2021</code>.</span></p>
+      </div>
+      <div class="schema" id="schema"></div>
+
+      <div class="hood-grid">
+        <div>
+          <h3 style="margin-bottom:14px">Triggers</h3>
+          <div class="trg-list" id="triggers"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:14px"><span class="en">Stack</span><span class="id">Teknologi</span></h3>
+          <div class="stack">
+            <div><span>PHP 8</span><span><span class="en">native, no framework</span><span class="id">native, tanpa framework</span></span></div>
+            <div><span>MySQL 8 / MariaDB</span><span><span class="en">InnoDB, foreign keys, triggers</span><span class="id">InnoDB, foreign key, trigger</span></span></div>
+            <div><span>jQuery AJAX</span><span><span class="en">loan submit + receipt</span><span class="id">kirim peminjaman + resi</span></span></div>
+            <div><span>HTML · CSS · JS</span><span><span class="en">hand-written UI</span><span class="id">UI ditulis manual</span></span></div>
+            <div><span>Line Awesome</span><span><span class="en">icons</span><span class="id">ikon</span></span></div>
+            <div><span><span class="en">USB RFID reader</span><span class="id">Reader RFID USB</span></span><span><span class="en">acts as a keyboard</span><span class="id">berperan sebagai keyboard</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="en">Then and now</span><span class="id">Dulu dan sekarang</span></p>
+        <h2><span class="en">Homework that got a second life</span><span class="id">Tugas sekolah yang hidup lagi</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="era">
+          <div class="yr">2021<small><span class="en">Made</span><span class="id">Dibuat</span></small></div>
+          <div>
+            <h3><span class="en">Built for Uji Level</span><span class="id">Dibuat untuk Uji Level</span></h3>
+            <p class="era-lede"><span class="en">Nugas started as a school assignment for the Uji Level exam. The name gives it away: <i>nugas</i> is slang for doing homework.</span><span class="id">Nugas lahir sebagai tugas sekolah untuk ujian Uji Level. Namanya sudah jujur dari awal: <i>nugas</i>, ya, ngerjain tugas.</span></p>
+            <ul>
+              <li><span class="en">Made with native PHP, MySQL (MariaDB on XAMPP), hand-written HTML and CSS, a pinch of jQuery, and a USB RFID reader.</span><span class="id">Dibuat pakai PHP native, MySQL (MariaDB di XAMPP), HTML dan CSS yang ditulis manual, sedikit jQuery, dan reader RFID USB.</span></li>
+              <li><span class="en">The rules live in the database: five triggers keep the stock right so the PHP never has to.</span><span class="id">Aturannya hidup di database: lima trigger menjaga stok tetap benar, jadi PHP-nya tinggal santai.</span></li>
+              <li><span class="en">The page titles read "Bukan Dashboard" and "Bukan Peminjaman" (Not a Dashboard, Not Loans), and most profile photos were memes. It was that kind of project.</span><span class="id">Judul halamannya "Bukan Dashboard" dan "Bukan Peminjaman", dan foto profilnya kebanyakan meme. Ya, proyeknya memang se-santai itu.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="era">
+          <div class="yr">2026<small><span class="en">Revisited</span><span class="id">Dibuka lagi</span></small></div>
+          <div>
+            <h3><span class="en">Dusted off, for old times' sake</span><span class="id">Dibersihin, buat kenang-kenangan</span></h3>
+            <p class="era-lede"><span class="en">Five years later I opened it again just to see if it still ran. It didn't, so I tidied it up.</span><span class="id">Lima tahun kemudian iseng dibuka lagi, cuma mau lihat masih jalan atau nggak. Ternyata nggak, jadi sekalian dirapihin.</span></p>
+            <ul>
+              <li><span class="en">Got it running on MySQL 8 and matched the database to what the code actually expects.</span><span class="id">Dibuat jalan lagi di MySQL 8, dan database-nya disamakan dengan yang dipakai kode.</span></li>
+              <li><span class="en">Fixed the trigger that quietly broke every inventory edit.</span><span class="id">Membetulkan trigger yang diam-diam bikin semua edit inventori gagal.</span></li>
+              <li><span class="en">Closed SQL injection with prepared statements and took the password out of git.</span><span class="id">Menutup celah SQL injection dengan prepared statement dan mengeluarkan password dari git.</span></li>
+              <li><span class="en">Built this page so the project has somewhere to live.</span><span class="id">Membuat halaman ini supaya proyeknya punya rumah.</span></li>
+              <li><span class="en">Still on the to-do list: XSS escaping and upload checks. Some homework never ends.</span><span class="id">Masih di daftar: escape XSS dan validasi upload. Namanya juga tugas, nggak pernah benar-benar selesai.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="credits-head">
+        <h3><span class="en">Credits</span><span class="id">Terima kasih</span></h3>
+        <p><span class="en">The people behind it, who are still in the database to this day.</span><span class="id">Orang-orang di baliknya, yang sampai sekarang masih tersimpan di database-nya.</span></p>
+      </div>
+      <div class="credits">
+        <div class="credit">
+          <div class="credit-card">
+            <img src="img/u-0000000002.jpg" alt="Joy">
+            <div><b>Joy</b><span class="mono">0000000002</span></div>
+          </div>
+          <span class="role"><span class="en">Friend · saved the tap feature</span><span class="id">Teman · penyelamat fitur tap</span></span>
+          <p><span class="en">I was stuck on the tap feature. Joy stepped in and heroically cracked it: tap the card and the data updates with no page refresh. The secret turned out to be AJAX.</span><span class="id">Waktu itu saya buntu di fitur tap. Joy turun tangan dan dengan heroiknya menyelesaikannya: tap kartu, data langsung ter-update tanpa refresh. Ternyata rahasianya AJAX.</span></p>
+        </div>
+        <div class="credit">
+          <div class="credit-card">
+            <img src="img/u-0000000003.jpg" alt="Zein">
+            <div><b>Zein</b><span class="mono">0000000003</span></div>
+          </div>
+          <span class="role"><span class="en">Friend</span><span class="id">Teman</span></span>
+          <p><span class="en">Didn't write a line of it, but was a close friend the whole way and always in my corner. Also still borrowing the first two laptops in the demo above.</span><span class="id">Nggak ikut ngoding, tapi teman dekat yang selalu suportif. Dan sampai sekarang masih minjam dua laptop pertama di demo atas.</span></p>
+        </div>
+        <div class="credit">
+          <div class="credit-card">
+            <img src="img/u-0009251346.jpg" alt="Pak Puguh">
+            <div><b>Pak Puguh</b><span class="mono">0009251346</span></div>
+          </div>
+          <span class="role"><span class="en">Teacher · set the challenge</span><span class="id">Guru · pemberi tantangan</span></span>
+          <p><span class="en">Challenged me to build this in the first place, then lent the RFID reader and the cards that make the tap possible.</span><span class="id">Yang menantang saya membuat proyek ini, lalu meminjamkan alat tap beserta kartunya.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="en">Built by Asad · school project, 2021 · revisited 2026</span><span class="id">Dibuat oleh Asad · proyek sekolah, 2021 · dibuka lagi 2026</span></span>
+    <a href="https://github.com/AsadCus/inventory-tap-tap" target="_blank" rel="noopener">github.com/AsadCus/inventory-tap-tap ↗</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ---------- language ----------
+  const root = document.documentElement;
+  let lang = 'en';
+  try { lang = localStorage.getItem('nugas-lang') || ((navigator.language || '').startsWith('id') ? 'id' : 'en'); } catch (e) {}
+  const t = (en, id) => (lang === 'id' ? id : en);
+  function setLang(l) {
+    lang = l; root.dataset.lang = l; root.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    try { localStorage.setItem('nugas-lang', l); } catch (e) {}
+    renderAll();
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  // ---------- data (from the real database) ----------
+  const USERS = [
+    { no: '0000000001', name: 'Asad', kat: 'Murid', img: 'img/u-0000000001.jpg' },
+    { no: '0000000002', name: 'Joy', kat: 'Murid', img: 'img/u-0000000002.jpg' },
+    { no: '0000000003', name: 'Zein', kat: 'Murid', img: 'img/u-0000000003.jpg' },
+    { no: '0009251346', name: 'Pak Puguh', kat: 'Guru', img: 'img/u-0009251346.jpg' },
+  ];
+  const START_ITEMS = [
+    { id: 'B01', name: 'Laptop Acer', stok: 12, tersedia: 7 },
+    { id: 'B02', name: 'Infocus In124', stok: 12, tersedia: 12 },
+    { id: 'B03', name: 'Epson EB-X100', stok: 10, tersedia: 10 },
+    { id: 'B04', name: 'Laptop Asus', stok: 10, tersedia: 10 },
+  ];
+  const today = new Date().toISOString().slice(0, 10);
+  let items, loans, log, seq, selected, qty, receipt, busy = false;
+
+  function fresh() {
+    items = START_ITEMS.map(i => ({ ...i }));
+    loans = []; log = []; seq = 1; selected = 'B01'; qty = 1; receipt = null;
+    // open in a working state: Zein already borrowed 2 Laptop Acer
+    commitLoan(USERS[2], items[0], 2, true);
+  }
+
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+  const pcode = n => 'P' + String(n).padStart(2, '0');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function addLog(kind, en, id) { log.push({ kind, en, id }); }
+
+  // mirrors server_action.php + the triggers mengurangi / pembatas / tambah
+  function commitLoan(user, item, n, silent) {
+    const code = pcode(seq++);
+    addLog('sql', `INSERT INTO peminjaman (${code}, ${user.no})`, `INSERT INTO peminjaman (${code}, ${user.no})`);
+    addLog('sql', `INSERT INTO detail_peminjaman (${code}, ${item.id}, ${n})`, `INSERT INTO detail_peminjaman (${code}, ${item.id}, ${n})`);
+    const before = item.tersedia;
+    item.tersedia -= n;
+    addLog('trg', `  ↳ mengurangi: ${item.id} available ${before} → ${item.tersedia}`, `  ↳ mengurangi: ${item.id} tersedia ${before} → ${item.tersedia}`);
+    if (item.tersedia < 0) {
+      addLog('trg', `  ↳ pembatas: available < 0, DELETE detail ${code}`, `  ↳ pembatas: tersedia < 0, DELETE detail ${code}`);
+      item.tersedia += n;
+      addLog('trg', `    ↳ tambah: ${item.id} available back to ${item.tersedia}`, `    ↳ tambah: ${item.id} tersedia kembali ${item.tersedia}`);
+      receipt = { ok: false, code, user, item, n };
+      return false;
+    }
+    loans.unshift({ code, user, item, n });
+    receipt = { ok: true, code, user, item, n };
+    if (!silent) addLog('note', '-- receipt sent back over AJAX', '-- resi dikirim balik lewat AJAX');
+    return true;
+  }
+
+  function returnLoan(code) {
+    const i = loans.findIndex(l => l.code === code);
+    if (i < 0) return;
+    const l = loans[i];
+    addLog('sql', `UPDATE peminjaman SET dikembalikan='SUDAH' WHERE ${code}`, `UPDATE peminjaman SET dikembalikan='SUDAH' WHERE ${code}`);
+    addLog('trg', `  ↳ hapus: DELETE detail ${code}`, `  ↳ hapus: DELETE detail ${code}`);
+    const before = l.item.tersedia;
+    l.item.tersedia += l.n;
+    addLog('trg', `    ↳ tambah: ${l.item.id} available ${before} → ${l.item.tersedia}`, `    ↳ tambah: ${l.item.id} tersedia ${before} → ${l.item.tersedia}`);
+    loans.splice(i, 1);
+    renderAll();
+  }
+
+  async function tap(user, btn) {
+    if (busy) return;
+    busy = true;
+    document.querySelectorAll('.mini').forEach(b => (b.disabled = true));
+    btn.classList.add('tapping');
+    const led = $('led'); led.className = 'led on';
+    const typed = $('typed');
+    for (let k = 1; k <= user.no.length; k++) {
+      typed.innerHTML = esc(user.no.slice(0, k)) + '<span class="caret"></span>';
+      await sleep(38);
+    }
+    typed.innerHTML = esc(user.no) + ' <span style="color:var(--signal)">↵</span>';
+    await sleep(260);
+    const item = items.find(i => i.id === selected);
+    const ok = commitLoan(user, item, qty, false);
+    led.className = 'led ' + (ok ? 'ok' : 'bad');
+    renderAll(true);
+    await sleep(700);
+    btn.classList.remove('tapping');
+    led.className = 'led';
+    typed.innerHTML = '<span class="caret"></span>';
+    busy = false;
+    document.querySelectorAll('.mini').forEach(b => (b.disabled = false));
+  }
+
+  // ---------- render ----------
+  function renderItems() {
+    $('items').innerHTML = items.map(i => `
+      <button type="button" class="item" role="radio" aria-checked="${i.id === selected}" data-id="${i.id}">
+        <span class="top"><span>${esc(i.name)}</span><span class="icode">${i.id}</span></span>
+        <span class="meter"><i style="width:${Math.max(0, i.tersedia) / i.stok * 100}%"></i></span>
+        <span class="avail"><b>${i.tersedia}</b>/${i.stok} ${t('available', 'tersedia')}</span>
+      </button>`).join('');
+    $('items').querySelectorAll('.item').forEach(b => b.addEventListener('click', () => { selected = b.dataset.id; renderItems(); }));
+  }
+  function renderCards() {
+    $('cards').innerHTML = USERS.map((u, k) => `
+      <button type="button" class="mini" data-k="${k}" aria-label="${t('Tap card of', 'Tap kartu')} ${esc(u.name)}" ${busy ? 'disabled' : ''}>
+        <span class="row"><img src="${u.img}" alt=""><span class="nm">${esc(u.name)}</span></span>
+        <span class="no">${u.no}</span>
+      </button>`).join('');
+    $('cards').querySelectorAll('.mini').forEach(b => b.addEventListener('click', () => tap(USERS[+b.dataset.k], b)));
+  }
+  function renderReceipt(animate) {
+    const r = receipt;
+    if (!r) { $('receipt-slot').innerHTML = ''; return; }
+    $('receipt-slot').innerHTML = `
+      <div class="receipt ${r.ok ? '' : 'rejected'} ${animate ? 'print' : ''}" role="status">
+        <div class="who"><img src="${r.user.img}" alt=""><div><b>${esc(r.user.name)}</b>${r.user.kat} · ${r.user.no}</div></div>
+        <dl>
+          <dt>ID Peminjaman</dt><dd>${r.code}</dd>
+          <dt>Nama Barang</dt><dd>${esc(r.item.name)}</dd>
+          <dt>Jumlah Pinjam</dt><dd>${r.n}</dd>
+          <dt>Tanggal Pinjam</dt><dd>${today}</dd>
+        </dl>
+        <div class="stamp">${r.ok ? t('— BORROWED —', '— DIPINJAM —') : t('— CANCELLED —', '— DIBATALKAN —')}</div>
+        ${r.ok ? '' : `<div class="msg">${t(`Only ${r.item.tersedia} available. The pembatas trigger removed the loan detail, and tambah put the stock back.`, `Hanya ${r.item.tersedia} tersedia. Trigger pembatas menghapus detail peminjaman, lalu tambah mengembalikan stoknya.`)}</div>`}
+      </div>`;
+  }
+  function renderLog() {
+    const el = $('log');
+    el.innerHTML = log.map(l => `<div class="${l.kind}">${esc(lang === 'id' ? l.id : l.en)}</div>`).join('');
+    el.scrollTop = el.scrollHeight;
+  }
+  function renderLoans() {
+    $('loans').innerHTML = loans.length ? loans.map(l => `
+      <div class="loan">
+        <img src="${l.user.img}" alt="">
+        <div class="what">${esc(l.user.name)} · ${l.n}× ${esc(l.item.name)}<small>${l.code} · ${today} · BELUM</small></div>
+        <button type="button" data-code="${l.code}">${t('Return', 'Kembalikan')}</button>
+      </div>`).join('') : `<p class="empty">${t('Nothing on loan. Tap a card to borrow.', 'Belum ada yang dipinjam. Tap kartu untuk meminjam.')}</p>`;
+    $('loans').querySelectorAll('button').forEach(b => b.addEventListener('click', () => returnLoan(b.dataset.code)));
+  }
+  function renderAll(animate) {
+    renderItems(); renderCards(); renderReceipt(animate); renderLog(); renderLoans(); renderShot(); renderSchema();
+    $('qty').textContent = qty;
+  }
+
+  $('qty-minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); $('qty').textContent = qty; });
+  $('qty-plus').addEventListener('click', () => { qty = Math.min(20, qty + 1); $('qty').textContent = qty; });
+  $('reset').addEventListener('click', () => { if (!busy) { fresh(); renderAll(); } });
+
+  // ---------- screens ----------
+  const SHOTS = [
+    { f: 'home.php', img: 'home', en: ['Dashboard', 'Totals at a glance: units available, units out on loan and registered users. Below are the latest loans and the borrower list with photos.'], id: ['Dashboard', 'Ringkasan sekilas: unit tersedia, unit yang sedang dipinjam, dan jumlah pengguna. Di bawahnya peminjaman terbaru dan daftar peminjam beserta foto.'] },
+    { f: 'barang.php', img: 'barang', en: ['Items', 'The item master with total stock and how many are free right now. Adding an item writes both the item and its first inventory row in one go.'], id: ['Barang', 'Data induk barang dengan total stok dan jumlah yang sedang tersedia. Menambah barang langsung mengisi tabel barang dan baris inventori pertamanya.'] },
+    { f: 'inventori.php', img: 'inventori', en: ['Inventory', 'One row per condition: BAIK, RUSAK or DIPERBAIKI. Editing a row recalculates availability through the inventori2 trigger.'], id: ['Inventori', 'Satu baris per kondisi: BAIK, RUSAK, atau DIPERBAIKI. Mengubah baris akan menghitung ulang ketersediaan lewat trigger inventori2.'] },
+    { f: 'peminjaman.php', img: 'peminjaman', en: ['Loans', 'Every loan with who, when and whether it came back, plus the item detail on the right. Marking a loan SUDAH returns the stock.'], id: ['Peminjaman', 'Semua peminjaman: siapa, kapan, dan sudah dikembalikan atau belum, plus detail barang di kanan. Menandai SUDAH akan mengembalikan stok.'] },
+    { f: 'peminjaman.php · Tambah', img: 'modal-tambah', en: ['Loan form', 'Kode Pengguna is filled by the card reader. The submit button is hidden, so the reader\'s Enter key sends the form.'], id: ['Form peminjaman', 'Kode Pengguna diisi oleh card reader. Tombol submit disembunyikan, jadi tombol Enter dari reader yang mengirim form.'] },
+    { f: 'server_action.php', img: 'modal-resi', en: ['Receipt', 'Returned over AJAX right after the tap. The borrower\'s photo is there so staff can check it matches the person at the counter.'], id: ['Resi', 'Dikirim lewat AJAX tepat setelah tap. Ada foto peminjam supaya petugas bisa mencocokkan dengan orang di depan meja.'] },
+    { f: 'pengguna.php', img: 'pengguna', en: ['Borrowers', 'Students, teachers and rooms, each with a card number and photo. The photo is uploaded on registration and reused on every receipt.'], id: ['Pengguna', 'Murid, guru, dan ruangan, masing-masing dengan nomor kartu dan foto. Foto diupload saat pendaftaran dan dipakai di setiap resi.'] },
+    { f: 'pegawai.php', img: 'pegawai', en: ['Staff', 'Accounts for the people running the counter, kept separate from borrowers.'], id: ['Pegawai', 'Akun untuk petugas yang menjaga meja peminjaman, terpisah dari data peminjam.'] },
+  ];
+  let shot = 0;
+  function renderShot() {
+    $('tabs').innerHTML = SHOTS.map((s, k) => `<button type="button" class="tab" role="tab" id="tab-${k}" aria-selected="${k === shot}" data-k="${k}">${esc(s[lang][0])}</button>`).join('');
+    $('tabs').querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { shot = +b.dataset.k; renderShot(); }));
+    const s = SHOTS[shot];
+    $('shot-img').src = 'img/' + s.img + '.jpg';
+    $('shot-img').alt = s[lang][0] + ' — ' + s[lang][1];
+    $('shot-file').textContent = s.f;
+    $('shot-title').textContent = s[lang][0];
+    $('shot-text').textContent = s[lang][1];
+  }
+
+  // ---------- schema ----------
+  const SCHEMA = [
+    ['barang', 'items', 'barang', [['id_barang', 'varchar(3)', 'pk'], ['nama_barang', 'varchar(30)'], ['stok', 'int'], ['tersedia', 'int']]],
+    ['inventori', 'stock by condition', 'stok per kondisi', [['id_inventori', 'int auto', 'pk'], ['id_barang', '→ barang', 'fk'], ['jenis_barang', 'varchar(20)'], ['jumlah_barang', 'int'], ['kondisi', 'BAIK|RUSAK|DIPERBAIKI']]],
+    ['peminjaman', 'loans', 'peminjaman', [['id_peminjaman', 'varchar(3)', 'pk'], ['no_pengguna', 'card no.'], ['tgl_pinjam', 'date = today'], ['dikembalikan', "'BELUM'|'SUDAH'"]]],
+    ['detail_peminjaman', 'loan lines', 'rincian', [['id_peminjaman', '→ peminjaman', 'pk'], ['id_barang', '→ barang', 'pk'], ['jumlah_dipinjam', 'int']]],
+    ['pengguna', 'borrowers', 'peminjam', [['no_pengguna', 'varchar(10)', 'pk'], ['nama_pengguna', 'varchar(20)'], ['kategori', 'Murid|Guru|Ruang'], ['fileActualExt', 'photo ext']]],
+    ['pegawai', 'staff', 'petugas', [['id_pegawai', 'varchar(3)', 'pk'], ['nama_pegawai', 'varchar(20)']]],
+  ];
+  function renderSchema() {
+    $('schema').innerHTML = SCHEMA.map(([name, en, id, cols]) => `
+      <div class="tbl"><h4>${name}<span>${lang === 'id' ? id : en}</span></h4><ul>
+        ${cols.map(([c, ty, k]) => `<li><span>${k ? `<span class="tag ${k}">${k.toUpperCase()}</span>` : ''}${c}</span><em>${esc(ty)}</em></li>`).join('')}
+      </ul></div>`).join('');
+    const TRG = [
+      ['mengurangi', 'AFTER INSERT detail', 'Lowers barang.tersedia by the amount borrowed.', 'Mengurangi barang.tersedia sebanyak jumlah yang dipinjam.'],
+      ['pembatas', 'AFTER INSERT detail', 'If availability went below zero, deletes the loan line again.', 'Jika tersedia jadi minus, detail peminjaman dihapus lagi.'],
+      ['tambah', 'AFTER DELETE detail', 'Adds the amount back to barang.tersedia.', 'Menambahkan kembali jumlahnya ke barang.tersedia.'],
+      ['hapus', 'AFTER UPDATE peminjaman', "When a loan is set to SUDAH, deletes its lines, which fires tambah.", 'Saat peminjaman diubah jadi SUDAH, rinciannya dihapus, yang memicu tambah.'],
+      ['inventori2', 'AFTER UPDATE inventori', 'Sets availability to the total of BAIK units.', 'Mengatur ketersediaan sesuai total unit BAIK.'],
+    ];
+    $('triggers').innerHTML = TRG.map(([n, w, en, id]) => `<div class="trg-row"><div><code>${n}</code><small>${w}</small></div><p>${lang === 'id' ? id : en}</p></div>`).join('');
+  }
+
+  fresh();
+  setLang(lang);
+})();
+</script>
+
+</body></html>
