@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biodata Reader</title>
-<meta name="claude:search" content="Project page for Biodata Reader, a web app that turns Word, Excel, PDF and scanned biodata forms into clean records. Visitors edit a sample form and watch the answers being found, then compare the 2025 test version with the rebuilt one and follow what happens to an uploaded file. Pen blue with yellow highlighter, in English and Indonesian. A portfolio case study.">
+<meta name="claude:search" content="Project page for Biodata Reader, a web app that turns Word, Excel, PDF and scanned biodata forms into clean records. Visitors edit a sample form and watch the answers being found, then follow what happens to an uploaded file. Pen blue with yellow highlighter, in English and Indonesian. A portfolio case study.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Public+Sans:wght@400;500;650;800&display=swap">
@@ -34,36 +34,29 @@ header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px so
 dl div{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{font-weight:650;overflow-wrap:anywhere}dd.none{font-weight:400;color:var(--soft)}dd.warn{color:var(--warn)}
 .hint{font-size:.95rem}
 @media(max-width:1000px){.hero .w{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}.ed textarea{min-height:16em}}
-.fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-bottom:36px}.fig b{font-size:clamp(5rem,13vw,9.5rem);line-height:.86;font-weight:800;letter-spacing:-.05em;background:linear-gradient(var(--mark),var(--mark)) 0 78%/100% 38% no-repeat}.fig p{font-size:clamp(1.1rem,2vw,1.4rem);max-width:30ch;line-height:1.35}
-.cmp{display:grid}.cmp>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:6px clamp(16px,3vw,40px);padding:16px 0;border-top:1px solid var(--line)}.cmp>.hd{border:0;padding-top:0;font-weight:650;color:var(--soft)}.cmp .old{color:var(--soft)}.cmp .new{font-weight:500}.cmp small{display:none}
-@media(max-width:700px){.cmp>div{grid-template-columns:minmax(0,1fr)}.cmp>.hd{display:none}.cmp small{display:block;font-size:.85rem;font-weight:650;color:var(--soft)}}
 #file{background:#ffe45c;color:#17202b}#file .top p{color:#4a4320}
 .pick.dark button{border-color:#17202b80}.pick.dark [aria-pressed=true]{background:#17202b;border-color:#17202b;color:#fff}
 .steps{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.steps li{background:#fff;border-radius:6px;padding:20px;display:grid;gap:8px;align-content:start}.steps .at{font-size:.92rem;font-weight:650;color:#1b46c2}.steps li.srv{background:#17202b;color:#fff}.steps li.srv .at{color:#ffe45c}
 @media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:1.5px solid var(--line);border-radius:6px;background:none;min-height:44px;padding:0 14px;font-weight:500}.tabs [aria-selected=true]{background:var(--pen);border-color:var(--pen);color:#fff}
-.shot img{border:1px solid var(--line);border-radius:6px}.cap{margin-top:14px;max-width:70ch;color:var(--soft)}
-footer{background:var(--pen);color:#fff;padding-block:28px}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}footer a{overflow-wrap:anywhere}
+.shot img{border:1px solid var(--line);border-radius:6px}.brand,nav.in a{display:inline-flex;align-items:center;min-height:44px}@media(max-width:620px){.shot a{display:block;overflow-x:auto;border:1px solid var(--line);border-radius:6px}.shot img{width:960px;max-width:none;border:0;border-radius:0}}.cap{margin-top:14px;max-width:70ch;color:var(--soft)}
+footer{background:var(--pen);color:#fff;padding-block:28px}footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}footer a{overflow-wrap:anywhere;padding-block:10px}footer .w{align-items:center}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="brand" href="#top">Biodata Reader</a><nav class="in" aria-label="Sections"><a href="#before"><span class="en">Then and now</span><span class="id">Dulu dan sekarang</span></a><a href="#file"><span class="en">Your file</span><span class="id">File kamu</span></a><a href="#screens"><span class="en">Screens</span><span class="id">Tampilan</span></a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="id">ID</button></div></div></header>
+<header><div class="w"><a class="brand" href="#top">Biodata Reader</a><nav class="in" aria-label="Sections"><a href="#file"><span class="en">Your file</span><span class="id">File kamu</span></a><a href="#screens"><span class="en">Screens</span><span class="id">Tampilan</span></a></nav><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="id">ID</button></div></div></header>
 <main id="top">
 <section class="hero"><div class="w">
  <div class="say"><h1>Biodata Reader</h1>
   <p><span class="en">Agencies for domestic workers get biodata as Word files, spreadsheets, PDFs and scans, then type it all in again. This app reads the form and saves the answers as a record.</span><span class="id">Agensi pekerja rumah tangga menerima biodata dalam bentuk Word, Excel, PDF, dan hasil scan, lalu mengetik ulang semuanya. Aplikasi ini membaca formulirnya dan menyimpan jawabannya sebagai data.</span></p>
   <p><span class="en">Type in the form and watch the record change. Yellow marks what was found.</span><span class="id">Ubah isi formulirnya dan lihat datanya ikut berubah. Yang ditemukan ditandai kuning.</span></p>
   <div class="cta"><a class="btn solid" href="https://demo-scan-word-pdf.nterco.id" target="_blank" rel="noopener"><span class="en">Try the real app</span><span class="id">Coba aplikasinya</span></a><a class="btn" href="https://github.com/AsadCus/demo-scan-word-pdf" target="_blank" rel="noopener">GitHub</a></div></div>
- <div class="tool"><div class="pick" id="forms" role="group" aria-label="Sample forms"></div>
+ <div class="tool" id="try"><div class="pick" id="forms" role="group" aria-label="Sample forms"></div>
   <div class="pair"><div class="sheet"><label for="txt"><span class="en">The form (made up)</span><span class="id">Formulir (karangan)</span></label><div class="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="txt" spellcheck="false" autocomplete="off"></textarea></div></div>
    <div class="sheet"><h2><span class="en">The record</span><span class="id">Hasilnya</span></h2><dl id="rec" aria-live="polite"></dl></div></div>
   <p class="hint" id="hint"></p></div>
 </div></section>
-
-<section id="before"><div class="w"><div class="top"><h2><span class="en">A quick test, then done properly</span><span class="id">Awalnya cuma tes, lalu dibenahi</span></h2><p><span class="en">Asad wrote the first version in ten days in September 2025, to see if it could be done. In December 2026 it was rebuilt with Claude Code.</span><span class="id">Asad menulis versi pertamanya dalam sepuluh hari di September 2025, untuk melihat apakah idenya bisa jalan. Pada Desember 2026 aplikasinya dibangun ulang dengan Claude Code.</span></p></div>
- <div class="fig"><b>85</b><p><span class="en">answers the first version left blank are now read, from the same 16 test uploads.</span><span class="id">jawaban yang dulu kosong sekarang terbaca, dari 16 upload percobaan yang sama.</span></p></div>
- <div class="cmp" id="cmp"></div></div></section>
 
 <section id="file"><div class="w"><div class="top"><h2><span class="en">What happens to your file</span><span class="id">Apa yang terjadi pada filemu</span></h2><p><span class="en">These forms hold health details, so the app keeps as little as it can.</span><span class="id">Formulir ini memuat data kesehatan, jadi aplikasinya menyimpan sesedikit mungkin.</span></p></div>
  <div class="pick dark" id="kinds" role="group" aria-label="File type"></div><ol class="steps" id="steps"></ol></div></section>
@@ -96,12 +89,6 @@ function read(){const text=box.value,{out,marks}=parse(text);let h='',p=0;for(co
 function forms(){$('forms').innerHTML=FORMS.map((x,i)=>`<button type="button" id="f${i}" data-i="${i}" aria-pressed="${i===f}">${t(...x[0])}</button>`).join('');$('hint').textContent=t(...FORMS[f][2])}
 $('forms').onclick=e=>{const b=e.target.closest('button');if(b){f=+b.dataset.i;box.value=FORMS[f][1];forms();read();$('f'+f).focus()}};box.oninput=()=>{read();window.claude?.hot?.snapshot?.(()=>({f,text:box.value}))};
 
-const CMP=[[['Excel files','File Excel'],['No answers were read from them.','Tidak ada jawaban yang terbaca.'],['Read like any other form.','Dibaca seperti formulir lain.']],
-[['Scans','Hasil scan'],['Needed a program on one Windows PC, so it could not work online.','Butuh program di satu PC Windows, jadi tidak bisa jalan online.'],['Read in the visitor’s own browser. The sample scan takes about seven seconds.','Dibaca di browser pengunjung. Contoh scan-nya selesai dalam sekitar tujuh detik.']],
-[['A lone X beside an illness','Satu X di samping nama penyakit'],['Counted as “yes”.','Dihitung sebagai “ya”.'],['Shown as unclear, to be checked against the form.','Ditandai tidak jelas, supaya dicek ke formulirnya.']],
-[['Who sees a record','Siapa yang melihat data'],['Everyone. There were no accounts.','Semua orang. Belum ada akun.'],['Only the visitor who uploaded it.','Hanya pengunjung yang meng-upload.']]];
-function cmp(){const o=t('September 2025','September 2025'),n=t('Now','Sekarang');$('cmp').innerHTML=`<div class="hd"><span></span><span>${o}</span><span>${n}</span></div>`+CMP.map(x=>`<div><h3>${t(...x[0])}</h3><p class="old"><small>${o}</small>${t(...x[1])}</p><p class="new"><small>${n}</small>${t(...x[2])}</p></div>`).join('')}
-
 const YOU=['On your device','Di perangkatmu'],SRV=['On the server','Di server'];const END=[[SRV,['Answers are saved, encrypted','Jawaban disimpan terenkripsi'],['The photo goes to a private folder. Other visitors cannot open either.','Fotonya masuk folder privat. Pengunjung lain tidak bisa membuka keduanya.']],[SRV,['Deleted after 24 hours','Dihapus setelah 24 jam'],['Or right away, when you leave the demo.','Atau langsung, saat kamu keluar dari demo.']]];
 const KINDS=[[['Word, Excel or PDF','Word, Excel, atau PDF'],[[YOU,['You choose a file','Kamu memilih file'],['Up to 10 MB. It is sent to the server.','Maksimal 10 MB. File dikirim ke server.']],[SRV,['The form is read','Formulirnya dibaca'],['The file is thrown away as soon as the answers are out.','Filenya langsung dibuang setelah jawabannya diambil.']],...END]],
 [['A scan or photo','Scan atau foto'],[[YOU,['You choose a scan','Kamu memilih hasil scan'],['It is never uploaded.','File ini tidak pernah di-upload.']],[YOU,['Your browser reads the page','Browser membaca halamannya'],['Only the text it recognises is sent on.','Yang dikirim cuma teks yang dikenali.']],[SRV,['Answers are saved, encrypted','Jawaban disimpan terenkripsi'],['Without a photo, and tick boxes usually need a check against the form.','Tanpa foto, dan kotak centang biasanya perlu dicek ke formulirnya.']],END[1]]]];let k=0;
@@ -111,7 +98,7 @@ $('kinds').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;k
 const SH=[['record',['Record','Data'],['A record made from a Word file, with the photo taken from the form.','Data yang dibuat dari file Word, lengkap dengan foto dari formulirnya.']],['scan',['Reading a scan','Membaca scan'],['The browser is reading page 1 of a scanned form.','Browser sedang membaca halaman 1 dari formulir hasil scan.']],['health',['Health and food','Kesehatan dan makanan'],['Ticked boxes become words. Longer parts of the form are kept as text.','Kotak yang dicentang menjadi kata. Bagian formulir yang panjang disimpan sebagai teks.']],['list',['All records','Semua data'],['Your own uploads, followed by three made-up examples.','Upload milikmu sendiri, lalu tiga contoh karangan.']]];let s=0;
 function shots(){$('tabs').innerHTML=SH.map((x,i)=>`<button type="button" role="tab" id="s${i}" aria-controls="panel" aria-selected="${i===s}" tabindex="${i===s?0:-1}">${t(...x[1])}</button>`).join('');const x=SH[s];$('si').src=$('sl').href=`img/${x[0]}.jpg`;$('si').alt=t(...x[1]);$('sc').textContent=t(...x[2]);$('panel').setAttribute('aria-labelledby','s'+s)}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){s=+b.id.slice(1);shots();$('s'+s).focus({preventScroll:true})}};$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();s=(s+d+SH.length)%SH.length;shots();$('s'+s).focus({preventScroll:true})}};
-function set(l){lang=l;root.lang=l;root.dataset.lang=l;for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);try{localStorage.setItem('biodata-lang',l)}catch(e){}forms();read();cmp();kinds();shots()}
+function set(l){lang=l;root.lang=l;root.dataset.lang=l;for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);try{localStorage.setItem('biodata-lang',l)}catch(e){}forms();read();kinds();shots()}
 for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>set(b.dataset.l);
 const start=d=>{f=FORMS[d?.f]?d.f:0;box.value=typeof d?.text==='string'?d.text:FORMS[f][1];set(lang)};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data)}
 </script>

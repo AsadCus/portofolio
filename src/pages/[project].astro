@@ -7,12 +7,14 @@ export function getStaticPaths() {
 }
 
 const p = Astro.props as Project;
+const next = projects[(projects.findIndex((x) => x.slug === p.slug) + 1) % projects.length]!;
 const html = artifactPage({
   slug: p.slug,
   title: `${p.name} by Asad Baqir Baozhi`,
   description: p.summary.en,
   langKey: p.langKey,
   back: { label: { en: 'Back to Asad’s projects', id: 'Kembali ke proyek Asad' }, href: { en: '/projects/', id: '/id/projects/' } },
+  next: { name: next.name, slug: next.slug },
 });
 ---
 <Fragment set:html={html} />
