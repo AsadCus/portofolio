@@ -3,14 +3,14 @@ import type { Text } from './i18n';
 export const profile = {
   name: 'Asad Baqir Baozhi',
   role: { en: 'Full-stack software engineer', id: 'Full-stack software engineer' },
-  place: { en: 'Depok, Indonesia', id: 'Depok, Indonesia' },
+  place: { en: 'Indonesia', id: 'Indonesia' },
   email: 'asadbaqirbaozhi@gmail.com',
   github: 'https://github.com/AsadCus',
   linkedin: 'https://www.linkedin.com/in/asad-baqir-587467258',
   headline: { en: 'I turn unclear things into even less clear things', id: 'Saya ubah yang tidak jelas, jadi semakin tidak jelas' },
   intro: {
-    en: 'I’m Asad Baqir Baozhi, a full-stack software engineer in Depok, Indonesia. For 3+ years I’ve built, deployed and looked after the systems that schools and agencies run their day on. I’m also studying Electromedical Engineering (D4) at the Faculty of Health, Universitas MH Thamrin.',
-    id: 'Saya Asad Baqir Baozhi, full-stack software engineer di Depok. Selama 3+ tahun saya membangun, men-deploy, dan merawat sistem yang dipakai sekolah dan agensi setiap hari. Saat ini saya juga kuliah D4 Teknik Elektromedik di Fakultas Kesehatan, Universitas MH Thamrin.',
+    en: 'I’m Asad Baqir Baozhi, a full-stack software engineer in Indonesia. For 3+ years I’ve built, deployed and looked after the systems that schools and agencies run their day on. I’m also studying Electromedical Engineering (D4) at the Faculty of Health, Universitas MH Thamrin.',
+    id: 'Saya Asad Baqir Baozhi, full-stack software engineer di Indonesia. Selama 3+ tahun saya membangun, men-deploy, dan merawat sistem yang dipakai sekolah dan agensi setiap hari. Saat ini saya juga kuliah D4 Teknik Elektromedik di Fakultas Kesehatan, Universitas MH Thamrin.',
   },
   summary: {
     en: 'Software engineer with 3+ years of experience building, deploying and maintaining systems end to end: frontend, backend, database, server and CI/CD. Used to working independently in a remote team across countries. Strong in system and device integration, and in automating documents and data. Currently also studying Electromedical Engineering (D4).',
@@ -29,10 +29,10 @@ export const skills: { label: Text; items: Text }[] = [
 
 export const education: { title: string; detail: Text }[] = [
   { title: 'Universitas MH Thamrin', detail: { en: 'Applied bachelor’s (D4) in Electromedical Engineering, Faculty of Health, 2026 to present', id: 'D4 Teknik Elektromedik, Fakultas Kesehatan, 2026 – sekarang' } },
-  { title: 'SMK Taruna Bhakti, Depok', detail: { en: 'Vocational high school, Software Engineering, graduated 2023', id: 'Rekayasa Perangkat Lunak, lulus 2023' } },
+  { title: 'SMK Taruna Bhakti', detail: { en: 'Vocational high school, Software Engineering, graduated 2023', id: 'Rekayasa Perangkat Lunak, lulus 2023' } },
 ];
 
 export const others: Text[] = [
   { en: 'Languages: Indonesian (native), English (intermediate)', id: 'Bahasa: Indonesia (native), Inggris (intermediate)' },
-  { en: 'Local football and futsal coach for under-9s in Depok, 2024 to present', id: 'Pelatih sepak bola dan futsal lokal U-9 di Depok, 2024 – sekarang' },
+  { en: 'Local football and futsal coach for under-9s, 2024 to present', id: 'Pelatih sepak bola dan futsal lokal U-9, 2024 – sekarang' },
 ];

@@ -25,7 +25,7 @@ export const jobs: Job[] = [
   {
     title: { en: 'Junior Software Engineer', id: 'Junior Software Engineer' },
     company: 'PT Spero Mahakarya Nusantara',
-    place: { en: 'Depok', id: 'Depok' },
+    place: { en: 'Indonesia', id: 'Indonesia' },
     period: { en: 'June 2023 to September 2024', id: 'Juni 2023 – September 2024' },
     systems: [
       { name: { en: 'Logistics fleet superapps', id: 'Superapps armada logistik' }, detail: { en: 'Owned the Laravel Lumen REST API and its documentation, in a team of four, for a subsidiary of a state-owned company.', id: 'Bertanggung jawab atas REST API Laravel Lumen dan dokumentasinya, dalam tim 4 orang, untuk anak perusahaan BUMN.' } },
