@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource/kalam/latin-400.css';
 import '../styles/global.css';
 import { path, ui, type Lang } from '../data/i18n';
@@ -31,7 +31,8 @@ const url = (l: Lang) => new URL(path(l, route), Astro.site).href;
   </head>
   <body>
     <a class="skip" href="#main">{ui.skip[lang]}</a>
-    <header class="site wrap">
+    <header class="site">
+      <div class="wrap">
       <a class="name" href={path(lang)}>{profile.name}</a>
       <nav aria-label={lang === 'id' ? 'Utama' : 'Main'}>
         <a href={path(lang, '/projects/')} aria-current={route === '/projects/' ? 'page' : undefined}>{ui.work[lang]}</a>
@@ -40,6 +41,7 @@ const url = (l: Lang) => new URL(path(l, route), Astro.site).href;
         <a href="#contact">{ui.contact[lang]}</a>
       </nav>
       <a class="lang" href={path(other, route)} hreflang={other} lang={other}>{other === 'id' ? 'Bahasa Indonesia' : 'English'}</a>
+      </div>
     </header>
     <main id="main"><slot /></main>
     <footer id="contact">
@@ -56,20 +58,24 @@ const url = (l: Lang) => new URL(path(l, route), Astro.site).href;
   </body>
 </html>
 <style>
-  .site { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding-block: 22px; }
-  .site a { text-decoration: none; }
-  .site a:hover, .site [aria-current] { text-decoration: underline; }
-  .name { font-weight: 750; font-stretch: 108%; margin-right: auto; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-  .lang { color: var(--soft); }
+  .site { position: sticky; top: 0; z-index: 5; background: var(--white); border-bottom: 2px solid var(--carbon); }
+  .site .wrap { display: flex; align-items: center; gap: 0 28px; padding-block: 8px; }
+  .site a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+  .site a:hover, .site [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .name { font-weight: 700; margin-right: auto; }
+  nav { display: flex; gap: 0 28px; }
+  .site .lang { color: var(--soft); }
+  /* On phones the name scrolls away and only the row of links stays, so the menu takes 48px of the screen. */
   @media (max-width: 760px) {
-    nav { order: 3; width: 100%; gap: 4px 16px; font-size: 0.9375rem; }
+    .site { top: -52px; }
+    .site .wrap { flex-wrap: wrap; padding-block: 4px 0; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 0 6px; font-size: clamp(0.8125rem, 4vw, 0.9375rem); }
   }
-  footer { background: var(--carbon); color: var(--white); padding-block: clamp(56px, 8vw, 104px); }
-  footer h2 { color: inherit; max-width: 18ch; }
-  footer a { color: inherit; }
+  footer { background: var(--carbon); color: var(--white); padding-block: clamp(48px, 7vw, 88px); }
+  footer h2 { color: inherit; max-width: 22ch; }
+  footer a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
   footer :focus-visible { outline-color: var(--yellow); }
-  footer .mail { display: inline-block; margin-top: 28px; font-size: clamp(1.1rem, 2.6vw, 1.75rem); overflow-wrap: anywhere; color: var(--yellow); }
-  footer ul { display: flex; gap: 28px; margin-top: 28px; }
+  footer .mail { margin-top: 20px; font-size: clamp(1.0625rem, 2.4vw, 1.5rem); overflow-wrap: anywhere; color: var(--yellow); }
+  footer ul { display: flex; gap: 28px; margin-top: 12px; }
   @media print { .site, footer, .skip { display: none; } }
 </style>
