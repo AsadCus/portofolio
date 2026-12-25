@@ -1,0 +1,77 @@
+name: deploy
+
+# Every push to main builds the site and sends it to asad.nterco.id.
+# By hand: Actions > deploy > Run workflow. Off until the repository variable DEPLOY_ENABLED is "true".
+#
+# Settings > Environments > production (deployment branch: main only), secrets:
+#   SSH_HOST, SSH_PORT, SSH_USER, SSH_PRIVATE_KEY, SSH_KNOWN_HOSTS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs npm packages, so it never sees the SSH key.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist
+      - name: Send the site
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          test -s dist/index.html && test -s dist/id/index.html
+          KEY="$RUNNER_TEMP/key"
+          HOSTS="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$KEY"' EXIT
+          install -m 600 /dev/null "$KEY"
+          # Secrets pasted on Windows carry CRLF line endings, which OpenSSH cannot read.
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > "$KEY"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > "$HOSTS"
+          SSH="ssh -i $KEY -p $SSH_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOSTS"
+          # New files first, old ones removed last, so a visitor never gets a page without its styles.
+          rsync -rltz --chmod=D755,F644 --delay-updates --delete-after --exclude=/.well-known --stats \
+            -e "$SSH" dist/ "$SSH_USER@$SSH_HOST:domains/asad.nterco.id/public_html/"
+      - name: Compare the live page
+        run: |
+          sleep 5
+          curl -fsS https://asad.nterco.id/ | cmp - dist/index.html \
+            || echo "::warning::The live homepage differs from this build. Check it by hand."
