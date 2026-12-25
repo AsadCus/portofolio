@@ -101,3 +101,16 @@ export const study: Module[] = [
     source: { artifact: 'b09646fc-e3d3-4273-a9a7-4ee42385b6a9', version: '1791081731-f64c' },
   },
 ];
+
+/** Shelves on the Library page. A module that isn't listed here lands on the last shelf, so a newly synced one always shows up. */
+const shelves: { title: Text; slugs: string[] }[] = [
+  { title: { en: 'Devices and electrical', id: 'Alat dan listrik' }, slugs: ['rangkaian-alkes', 'cpet', 'elektronika-diskrit', 'instalasi-listrik'] },
+  { title: { en: 'Health', id: 'Kesehatan' }, slugs: ['kimia-klinik', 'k3'] },
+  { title: { en: 'Physics and maths', id: 'Fisika dan matematika' }, slugs: ['fisika-kedokteran', 'matematika-teknik'] },
+  { title: { en: 'General courses', id: 'Mata kuliah umum' }, slugs: ['pendidikan-agama', 'pendidikan-pancasila'] },
+];
+const shelved = new Set(shelves.flatMap((s) => s.slugs));
+export const studyShelves = shelves.map((shelf, i) => ({
+  title: shelf.title,
+  modules: study.filter((m) => shelf.slugs.includes(m.slug) || (i === shelves.length - 1 && !shelved.has(m.slug))),
+}));

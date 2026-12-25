@@ -13,12 +13,10 @@ const intro = {
 <Base lang={lang} route="/projects/" title={lang === 'id' ? 'Proyek Asad Baqir Baozhi' : 'Projects by Asad Baqir Baozhi'} description={intro[lang]}>
   <div class="wrap page">
     <h1>{ui.work[lang]}</h1>
-    <p class="intro">{intro[lang]}</p>
+    <p class="lede">{intro[lang]}</p>
     <ProjectList lang={lang} projects={projects} heading="h2" />
   </div>
 </Base>
 <style>
-  .page { padding-block: clamp(32px, 6vw, 80px) clamp(72px, 10vw, 140px); }
-  h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; }
-  .intro { margin-top: 20px; max-width: 56ch; font-size: 1.1875rem; }
+  .page { padding-block: clamp(36px, 6vw, 80px) var(--space); }
 </style>
