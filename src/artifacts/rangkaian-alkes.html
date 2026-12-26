@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rangkaian Alkes: Modul Belajar</title>
+<title>Menggambar Teknik: Modul Belajar</title>
+<meta name="claude:search" content="Modul belajar interaktif mata kuliah Menggambar Teknik: 34 rangkaian elektronika sederhana di alat kesehatan, lengkap dengan skema, fungsi komponen, kalkulator, kuis, kartu hafalan, studi kasus, dan ujian. Berbahasa Indonesia, tampilan bertab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -1641,16 +1642,880 @@ const BAB_1 = {
   ujian: UJIAN,
 };
 
+
+/* =========================================================================
+   MODUL 2 & 3 (Menggambar Teknik): rangkaian presentasi kelas + rangkaian lain
+   ========================================================================= */
+
+/* ----- Simbol tambahan ----- */
+const RX = {
+  pnpR: (bx, by) => `<circle cx="${bx - 22}" cy="${by}" r="19" class="w"/><path class="w" d="M${bx} ${by}h-16M${bx - 16} ${by - 13}v26M${bx - 32} ${by - 28}V${by - 17}M${bx - 16} ${by + 6}L${bx - 32} ${by + 17}V${by + 28}"/>` + RK.arr(bx - 32, by - 17, bx - 17, by - 7),
+  coil: (x, y) => `<path class="w" d="M${x} ${y}v14M${x - 18} ${y + 14}h36v32h-36zM${x - 18} ${y + 46}l36-32M${x} ${y + 46}v14"/>`,
+  swV: (x, y) => `<path class="w" d="M${x} ${y}v16M${x} ${y + 44}l-13-25M${x} ${y + 44}v16"/><circle cx="${x}" cy="${y + 16}" r="2.5" class="fc"/><circle cx="${x}" cy="${y + 44}" r="2.5" class="fc"/>`,
+  ncH: (x, y) => `<path class="w" d="M${x} ${y}h18M${x + 46} ${y}h14M${x + 18} ${y}l30-5M${x + 46} ${y}v-8"/><circle cx="${x + 18}" cy="${y}" r="2.5" class="fc"/>`,
+  bat: (x, y) => `<path class="w" d="M${x} ${y}v26M${x - 14} ${y + 26}h28M${x - 7} ${y + 34}h14M${x} ${y + 34}v26"/><text x="${x + 10}" y="${y + 20}">+</text>`,
+  ac: (x, y) => `<path class="w" d="M${x} ${y}v14M${x} ${y + 46}v14M${x - 8} ${y + 30}q4-9 8 0t8 0"/><circle cx="${x}" cy="${y + 30}" r="16" class="w"/>`,
+  lamp: (x, y) => `<path class="w" d="M${x} ${y}v14M${x} ${y + 46}v14M${x - 11} ${y + 19}l22 22M${x + 11} ${y + 19}l-22 22"/><circle cx="${x}" cy="${y + 30}" r="16" class="w"/>`,
+  nmos: (x, y) => `<path class="w" d="M${x} ${y}h12M${x + 12} ${y - 13}v26M${x + 18} ${y - 16}v32M${x + 18} ${y - 11}h14V${y - 28}M${x + 18} ${y + 11}h14M${x + 32} ${y}V${y + 28}"/>` + RK.arr(x + 32, y, x + 19, y),
+  triac: (x, y) => `<path class="w" d="M${x} ${y}v18M${x - 17} ${y + 18}h34M${x - 17} ${y + 42}h34M${x} ${y + 42}v18M${x - 16} ${y + 18}h15l-7.500 24zM${x + 1} ${y + 42}h15l-7.500-24z"/>`,
+  led: (x, y) => RK.dV(x, y) + RK.arr(x + 12, y + 14, x + 26, y + 4, 'w acc') + RK.arr(x + 12, y + 25, x + 26, y + 15, 'w acc'),
+  dRot: (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path class="w" style="fill:var(--surface-2)" d="M-8 -8v16l15-8z"/><path class="w" d="M7 -8v16"/></g>`,
+  dash: d => `<path class="w dash" d="${d}"/>`,
+  c: (x, y, s, k = '') => `<text x="${x}" y="${y}" text-anchor="middle"${k ? ` class="${k}"` : ''}>${s}</text>`,
+};
+
+const DX = {
+  tombol: () => RK.svg('0 0 440 170',
+    RK.term(20, 50) + RK.t(8, 36, '+5 V') + RK.w('M24 50H34') + RK.sw(34, 50) + RK.t(44, 28, 'Tombol') + RK.w('M94 50H190M120 50V60') + RK.dot(120, 50) +
+    RK.rV(120, 60) + RK.gnd(120, 120) + RK.t(138, 94, 'R2 10 kΩ') + RK.term(194, 50) + RK.t(174, 36, 'ke PD2', 'a') + RK.t(60, 160, 'Pull-down', 'm') +
+    RK.term(310, 16) + RK.t(322, 20, '+5 V') + RK.w('M310 20V26') + RK.rV(310, 26) + RK.t(328, 60, 'R1 10 kΩ') + RK.w('M310 86V110H376') + RK.term(380, 110) + RK.t(350, 132, 'ke RESET', 'a') + RK.t(270, 160, 'Pull-up', 'm'),
+    'Kiri: tombol ke +5 V dengan resistor pull-down R2 ke ground menuju PD2. Kanan: resistor pull-up R1 dari +5 V ke pin RESET'),
+  pompa: () => RK.svg('0 0 400 215',
+    RK.box(8, 122, 96, 46, 'ATmega328P', 'pin PD3') + RK.w('M104 145H110') + RK.rH(110, 145) + RK.t(112, 128, 'R3 1 kΩ') + RK.w('M170 145H178') + RK.npn(178, 145) +
+    RK.gnd(210, 173) + RK.t(236, 144, 'Q1 2N2222') + RK.term(210, 14) + RK.t(222, 18, '+V') + RK.w('M210 18V30') + RK.motor(210, 30) + RK.w('M210 90V117') +
+    RK.w('M210 26H280V40') + RK.dVup(280, 40) + RK.w('M280 80V102H210') + RK.dot(210, 26) + RK.dot(210, 102) + RK.t(298, 64, 'D1 1N4007') + RK.t(120, 64, 'Pompa DC'),
+    'Pin PD3 ke R3 1 kΩ ke basis 2N2222, motor pompa di kolektor dengan dioda 1N4007 paralel terbalik'),
+  adc: () => RK.svg('0 0 470 215',
+    RK.box(8, 62, 92, 56, 'MPX4250', 'sensor') + RK.t(30, 50, '+5 V', 'm') + RK.t(26, 136, 'manset ↑', 'm') + RK.arr(100, 90, 158, 90, 'w acc') + RK.t(112, 80, 'Vout', 'a') +
+    RK.box(158, 30, 112, 126, 'ATmega328P', 'ADC0, PB0–5') + RK.arr(270, 62, 344, 62) + RK.t(284, 52, 'RS, E') + RK.arr(270, 118, 344, 118) + RK.t(284, 108, 'D4–D7') +
+    RK.box(344, 36, 118, 104, 'LCD 16×2', 'LM016L') + RK.w('M403 140V164') + RK.box(362, 164, 82, 32, 'RV1 1 kΩ') + RK.t(270, 184, 'kontras (VEE)', 'm'),
+    'MPX4250 ke ADC0 ATmega328P, lalu LCD 16x2 lewat RS, E, dan D4 sampai D7; RV1 mengatur kontras'),
+  relai: () => RK.svg('0 0 450 290',
+    RK.w('M40 30V100M40 30H310V50') + RX.bat(40, 100) + RK.t(56, 146, 'BAT2 5 V') + RK.w('M40 160V262H310V188') + RK.dot(120, 30) +
+    RK.w('M120 30V50') + RX.swV(120, 50) + RK.t(62, 74, 'Tombol') + RK.w('M120 110V160H140') + RK.rH(140, 160) + RK.t(160, 144, 'R5') + RK.w('M200 160H278') + RK.npn(278, 160) + RK.t(336, 164, 'Q5 BC547') +
+    RX.coil(310, 50) + RK.w('M310 110V132M310 40H240V60') + RK.dVup(240, 60) + RK.w('M240 100V120H310') + RK.dot(310, 40) + RK.dot(310, 120) + RK.t(176, 74, 'D4') + RK.t(176, 90, '1N4007') +
+    RX.dash('M330 80H386') + RX.swV(394, 50) + RK.t(338, 44, 'RL2 5 V') + RK.t(404, 84, 'kontak', 'm'),
+    'Baterai 5 V, tombol, resistor basis R5, transistor BC547, kumparan relai dengan dioda 1N4007, dan kontak relai'),
+  tabung: () => RK.svg('0 0 500 275',
+    RK.box(6, 34, 102, 60, 'Panel kontrol', 'kVp · mA · s') + RK.arr(108, 46, 148, 46) + RK.box(148, 20, 112, 50, 'Trafo HT', '+ penyearah') + RK.w('M108 80H126V125') + RK.arr(126, 125, 148, 125) + RK.box(148, 100, 112, 50, 'Trafo filamen', 'arus filamen') +
+    `<rect x="318" y="44" width="132" height="84" rx="38" class="w acc"/>` + RK.w('M260 32H468V86H420') + RK.w('M260 58H290V76H340M260 125H300V96H340M340 76l8 5l-8 5l8 5l-8 5') + RK.w('M420 86H408M412 66L396 106') +
+    RK.t(446, 26, '+') + RK.t(268, 52, '−') + RK.arr(354, 86, 394, 86, 'w acc') + RK.t(362, 78, 'e⁻', 'a') + RK.t(306, 144, 'Katoda', 'm') + RK.t(456, 112, 'Anoda', 'm') +
+    RK.arr(394, 108, 394, 150, 'w acc') + RK.arr(384, 108, 374, 150, 'w acc') + RK.arr(402, 108, 414, 150, 'w acc') + RK.t(424, 146, 'sinar-X', 'a') +
+    RK.w('M350 158H438') + RK.t(256, 164, 'filter, kolimator', 'm') + `<ellipse cx="394" cy="194" rx="56" ry="20" class="w"/>` + RX.c(394, 198, 'pasien') + RK.w('M330 232H458M330 242H458') + RK.t(210, 234, 'grid, lalu detektor', 'm') + RK.t(330, 264, 'ke komputer / film', 'm'),
+    'Panel kontrol mengatur trafo tegangan tinggi dan trafo filamen; elektron bergerak dari katoda ke anoda; sinar-X melewati filter, kolimator, pasien, grid, dan detektor'),
+  ujt: () => RK.svg('0 0 450 385',
+    RK.term(20, 24) + RK.t(6, 12, '+9 V') + RK.w('M24 24H330V34M80 24V30') + RK.dot(80, 24) + RK.rV(80, 30) + RK.t(98, 64, 'RT1 680 kΩ') + RK.rV(80, 95) + RK.w('M80 90V95') + RK.diag(80, 95) + RK.t(112, 116, 'RV1 1 MΩ') +
+    RK.w('M80 155V175M80 165H200') + RK.dot(80, 165) + RK.t(120, 158, 'E', 'a') + RK.cV(80, 175) + RK.gnd(80, 235) + RK.t(98, 210, 'CT 1 µF') +
+    RX.pnpR(232, 193) + RK.t(122, 192, 'Q1 BC557') + RK.w('M232 193H330M262 193V221') + RK.dot(262, 193) + RK.w('M200 221V249H230') + RK.npn(230, 249) + RK.t(172, 286, 'Q2 BC547') +
+    RK.rV(330, 34) + RK.t(348, 68, 'RA 1,2 kΩ') + RK.w('M330 94V200') + RK.dot(330, 193) + RK.t(338, 188, 'G = 5,4 V', 'a') + RK.rV(330, 200) + RK.w('M330 260V264') + RK.gnd(330, 264) + RK.t(348, 226, 'RB 1,8 kΩ') +
+    RK.w('M262 277V304M262 294H400') + RK.dot(262, 294) + RK.rV(262, 304) + RK.gnd(262, 364) + RK.t(280, 340, 'RK 100 Ω') + RK.term(404, 294) + RK.t(382, 316, 'K (pulsa)', 'a'),
+    'Osilator relaksasi: RT1 dan RV1 mengisi CT, Q1 BC557 dan Q2 BC547 sebagai UJT ekuivalen, RA dan RB menetapkan tegangan gerbang, RK membentuk pulsa'),
+  darl: () => RK.svg('0 -64 470 348',
+    RK.term(20, 200) + RK.t(8, 186, 'K', 'a') + RK.w('M24 200H34') + RK.dH(34, 200) + RK.t(26, 230, 'D1 1N4148') + RK.w('M74 200H110M110 200V150H120') + RK.dot(110, 200) + RK.t(96, 186, 'S', 'a') + RK.cV(110, 200) + RK.gnd(110, 260) + RK.t(128, 240, 'CS 0,22 µF') +
+    RK.rH(120, 150) + RK.t(118, 132, 'RS 220 kΩ') + RK.w('M180 150H190') + RK.npn(190, 150) + RK.t(188, 116, 'Q3') + RK.w('M222 178V200H258') + RK.npn(258, 200) + RK.t(306, 204, 'Q4 (BC547)') + RK.gnd(290, 228) +
+    RK.w('M222 122V108H290M290 70V172') + RK.dot(290, 108) + RK.term(200, -44) + RK.t(186, -52, '+9 V') + RK.w('M204 -44H390V6') + RK.dot(290, -44) + RK.rV(290, -44) + RK.t(224, -8, 'RL 400 Ω') + RK.w('M290 16V30') + RX.led(290, 30) + RK.t(240, 54, 'D2') +
+    RK.box(362, 6, 56, 44, 'BUZ1') + RK.w('M390 50V92H290') + RK.dot(290, 92) + RK.t(300, 126, 'C', 'a'),
+    'Pulsa K lewat D1 mengisi CS, RS mengalirkan arus basis ke Darlington Q3 Q4 yang menyalakan LED dan buzzer'),
+  blower: () => RK.svg('0 0 420 300',
+    RK.w('M40 30V110M40 30H300V56M40 170V262H300V208') + RX.bat(40, 110) + RK.t(56, 156, 'V1 12 V') + RK.dot(140, 30) + RK.w('M140 30V40') + RK.rV(140, 40) + RK.t(158, 74, 'R1 10 kΩ') + RK.w('M140 100V150') + RK.rV(140, 150) + RK.t(66, 206, 'RV1 10 kΩ') + RK.w('M140 210V262') + RK.dot(140, 262) + RK.gnd(140, 262) +
+    RK.arr(184, 180, 151, 180) + RK.w('M184 180H190') + RK.rH(190, 180) + RK.t(196, 164, 'R2 5 kΩ') + RK.w('M250 180H268') + RK.npn(268, 180) + RK.t(326, 184, 'Q1 2N2222') +
+    RK.motor(300, 56) + RK.t(326, 92, 'Blower') + RK.w('M300 116V152M300 46H236V66') + RK.dVup(236, 66) + RK.w('M236 106V130H300') + RK.dot(300, 46) + RK.dot(300, 130) + RK.t(246, 120, 'D1', 'm'),
+    'Sumber 12 V, pembagi R1 dan potensiometer RV1, R2 ke basis 2N2222, blower di kolektor dengan dioda 1N4007'),
+  heater: () => RK.svg('0 0 470 235',
+    RK.term(52, 40) + RK.t(62, 38, '+5 V') + RK.w('M52 44V80') + RK.box(14, 80, 76, 48, 'LM35', 'suhu') + RK.gnd(52, 128) + RK.arr(90, 104, 140, 104, 'w acc') + RK.t(98, 94, 'Vout', 'a') + RK.box(140, 50, 96, 118, 'Arduino Uno', 'A0 → D13') +
+    RK.w('M236 72H280V80') + RX.coil(280, 80) + RK.gnd(280, 140) + RK.t(242, 64, 'D13') + RX.dash('M300 110H334') + RX.swV(346, 80) + RK.t(262, 184, 'Relai RL1 5 V') + RK.w('M346 80V34H440V70') + RX.ac(440, 70) + RK.t(388, 104, 'AC') + RK.w('M346 140V204H362') + RK.box(362, 188, 60, 32, 'Heater') + RK.w('M422 204H440V130'),
+    'LM35 ke pin A0 Arduino, pin 13 langsung ke kumparan relai, kontak relai memutus dan menyambung heater ke sumber AC'),
+  relaiFix: () => RK.svg('0 0 400 215',
+    RK.term(18, 150) + RK.t(6, 136, 'Pin 13') + RK.w('M22 150H50') + RK.rH(50, 150) + RK.t(58, 134, 'Rb 1 kΩ') + RK.w('M110 150H128') + RK.npn(128, 150) + RK.gnd(160, 178) + RK.t(188, 154, '2N2222') +
+    RK.term(160, 14) + RK.t(172, 18, '+5 V') + RK.w('M160 18V48') + RX.coil(160, 48) + RK.w('M160 108V122M160 36H230V56') + RK.dVup(230, 56) + RK.w('M230 96V116H160') + RK.dot(160, 36) + RK.dot(160, 116) + RK.t(248, 82, '1N4007') + RK.t(98, 82, 'Relai') +
+    RX.dash('M180 66H222M242 66H330') + RX.swV(340, 40) + RK.t(300, 122, 'kontak ke heater', 'm'),
+    'Perbaikan: pin 13 ke Rb 1 kΩ ke basis 2N2222, kumparan relai di kolektor dengan dioda 1N4007'),
+  psu: () => RK.svg('0 0 490 215',
+    RX.ac(24, 60) + RK.t(4, 48, '220 V') + RK.w('M24 60H66M24 120H66') + RK.lV(66, 60) + RK.w('M80 62V118M86 62V118') + RK.lV(100, 60, 4, false) + RK.w('M100 60V30H190V45M100 120V152H190V135') +
+    RK.w('M190 45L235 90L190 135L145 90Z') + RX.dRot(212.5, 67.5, 45) + RX.dRot(212.5, 112.5, -45) + RX.dRot(167.5, 67.5, -45) + RX.dRot(167.5, 112.5, 45) + RK.w('M145 90H126V176') + RK.gnd(126, 176) +
+    RK.w('M235 90H312') + RK.dot(272, 90) + RK.cV(272, 90) + RK.gnd(272, 150) + RK.t(246, 78, 'C1') + RK.box(312, 68, 70, 44, '7805') + RK.w('M347 112V150') + RK.gnd(347, 150) + RK.w('M382 90H450') + RK.dot(420, 90) + RK.cV(420, 90) + RK.gnd(420, 150) + RK.t(436, 124, 'C2') + RK.term(454, 90) + RK.t(436, 74, '+5 V', 'a') + RK.t(62, 200, 'Trafo', 'm') + RK.t(166, 20, 'Dioda jembatan', 'm'),
+    'Catu daya linear: trafo, penyearah jembatan empat dioda, kapasitor perata C1, regulator 7805, kapasitor C2'),
+  dor: () => RK.svg('0 0 400 175',
+    RK.box(8, 24, 100, 44, 'Adaptor', '12 V') + RK.box(8, 108, 100, 44, 'Baterai', '11,1 V') + RK.w('M108 46H140M180 46H220V130H180M140 130H108M220 88H278') + RK.dH(140, 46) + RK.dH(140, 130) + RK.t(150, 28, 'D1') + RK.t(150, 112, 'D2') + RK.dot(220, 88) + RK.box(278, 64, 110, 48, 'Beban alat', 'tidak padam'),
+    'Adaptor dan baterai masing-masing lewat dioda ke satu titik beban'),
+  astabil: () => RK.svg('0 0 430 290',
+    RK.term(30, 20) + RK.t(8, 10, '+Vcc') + RK.w('M34 20H262V80M218 20V80M90 20V30') + RK.dot(90, 20) + RK.dot(218, 20) + RK.rV(90, 30) + RK.t(42, 64, 'RA') + RK.w('M90 90V112M90 104H184') + RK.dot(90, 104) + RK.rV(90, 112) + RK.t(42, 146, 'RB') +
+    `<rect x="184" y="80" width="112" height="126" rx="6" class="w"/>` + RX.c(244, 150, '555', 'a') + RK.w('M90 172V190M90 180H184M150 180V142H184') + RK.dot(90, 180) + RK.dot(150, 180) + RK.cV(90, 190) + RK.gnd(90, 250) + RK.t(108, 226, 'C') +
+    RK.t(190, 108, '7') + RK.t(190, 146, '6') + RK.t(190, 184, '2') + RK.t(214, 96, '8') + RK.t(258, 96, '4') + RK.t(280, 146, '3') + RK.t(236, 202, '1') + RK.gnd(240, 206) + RK.w('M296 142H350') + RK.term(354, 142) + RK.t(330, 128, 'OUT', 'a') + RK.t(306, 182, 'ke LED, buzzer,', 'm') + RK.t(306, 198, 'atau transistor', 'm'),
+    'IC 555 mode astabil: RA dari Vcc ke pin 7, RB dari pin 7 ke pin 6 dan 2, C ke ground, keluaran di pin 3'),
+  mono: () => RK.svg('0 0 430 300',
+    RK.term(20, 20) + RK.t(6, 10, '+Vcc') + RK.w('M24 20H262V80M218 20V80M60 20V30M130 20V30') + RK.dot(60, 20) + RK.dot(130, 20) + RK.dot(218, 20) + RK.rV(60, 30) + RK.t(28, 64, 'R') + RK.w('M60 90V190M60 104H184M156 104V142H184') + RK.dot(60, 104) + RK.dot(156, 104) + RK.cV(60, 190) + RK.gnd(60, 250) + RK.t(78, 226, 'C') +
+    RK.rV(130, 30) + RK.t(148, 64, '10 kΩ') + RK.w('M130 90V200M130 180H184') + RK.dot(130, 180) + RX.swV(130, 200) + RK.gnd(130, 260) + RK.t(142, 236, 'Tombol mulai') +
+    `<rect x="184" y="80" width="112" height="126" rx="6" class="w"/>` + RX.c(244, 150, '555', 'a') + RK.t(190, 108, '7') + RK.t(190, 146, '6') + RK.t(190, 184, '2') + RK.t(214, 96, '8') + RK.t(258, 96, '4') + RK.t(280, 146, '3') + RK.t(236, 202, '1') + RK.gnd(262, 206) + RK.w('M296 142H350') + RK.term(354, 142) + RK.t(330, 128, 'OUT', 'a') + RK.t(306, 182, 'HIGH selama 1,1RC', 'm'),
+    'IC 555 mode monostabil: R dan C di pin 7 dan 6, tombol pemicu di pin 2 dengan pull-up, keluaran di pin 3'),
+  hb: () => RK.svg('0 0 380 262',
+    RK.term(190, 16) + RK.t(202, 12, '+V') + RK.w('M190 20V26M90 40V26H290V40M90 100V150M290 100V150M90 210V228H290V210M190 228V234') + RK.dot(190, 26) + RK.dot(190, 228) + RK.gnd(190, 234) +
+    RX.swV(90, 40) + RX.swV(90, 150) + RX.swV(290, 40) + RX.swV(290, 150) + RK.t(38, 74, 'Q1') + RK.t(38, 184, 'Q2') + RK.t(304, 74, 'Q3') + RK.t(304, 184, 'Q4') + RK.w('M90 125H172M208 125H290') + RK.dot(90, 125) + RK.dot(290, 125) + `<circle cx="190" cy="125" r="18" class="w"/>` + RX.c(190, 130, 'M', 'a') +
+    RK.arr(110, 108, 160, 108, 'w acc') + RK.arr(222, 108, 270, 108, 'w acc') + RK.t(116, 98, 'Q1 + Q4 ON', 'a'),
+    'H-bridge: empat saklar Q1 sampai Q4 dengan motor di tengah; Q1 dan Q4 ON mengalirkan arus dari kiri ke kanan'),
+  pwm: () => RK.svg('0 0 420 255',
+    RK.term(180, 14) + RK.t(192, 18, '+24 V') + RK.rV(180, 20) + RK.t(198, 54, 'R seri') + RK.w('M180 18V20M180 80V84') + RX.led(180, 84) + RK.t(214, 108, 'deret LED') + RK.w('M180 124V132') + RX.nmos(148, 160) + RK.gnd(180, 188) + RK.t(196, 164, 'MOSFET-N') +
+    RK.term(16, 160) + RK.t(4, 146, 'PWM', 'a') + RK.w('M20 160H30') + RK.rH(30, 160) + RK.t(48, 144, 'Rg') + RK.w('M90 160H148M116 160V170') + RK.dot(116, 160) + RK.rV(116, 170) + RK.gnd(116, 230) + RK.t(56, 206, '10 kΩ') +
+    RK.a('M290 60h10v-30h12v30h28v-30h12v30h28') + RK.t(290, 80, 'duty 30%: redup', 'm') + RK.a('M290 140h4v-30h28v30h12v-30h28v30h12') + RK.t(290, 160, 'duty 70%: terang', 'm'),
+    'Pin PWM lewat Rg ke gate MOSFET kanal N yang memutus dan menyambung arus deret LED; bentuk gelombang duty 30 dan 70 persen'),
+  opto: () => RK.svg('0 0 480 235',
+    RK.term(14, 56) + RK.t(4, 42, 'Pin MCU') + RK.w('M18 56H28') + RK.rH(28, 56) + RK.t(38, 84, '220 Ω') + RK.w('M88 56H130V62M130 102V160') + RX.led(130, 62) + RK.gnd(130, 160) + RX.dash('M108 36H226V136H108Z') + RK.t(120, 30, 'Optotriac', 'm') +
+    RX.triac(198, 56) + RK.w('M198 56V20H262') + RK.rH(262, 20) + RK.t(268, 44, '330 Ω') + RK.w('M322 20H400M370 20V60') + RK.dot(370, 20) + RX.triac(370, 60) + RK.w('M198 116V150H342L356 104') + RK.t(392, 94, 'TRIAC') + RK.w('M370 120V190H450') + RK.term(454, 190) + RK.t(446, 212, 'N') +
+    RK.box(400, 4, 50, 32, 'Heater') + RK.w('M450 20H458') + RK.term(462, 20) + RK.t(458, 48, 'L') + RK.t(8, 224, 'Sisi tegangan rendah', 'm') + RK.t(250, 224, 'Sisi 220 V AC', 'm'),
+    'Pin mikrokontroler menyalakan LED optotriac; optotriac memicu gate TRIAC yang menghubungkan heater ke 220 V AC'),
+  aman: () => RK.svg('0 0 480 130',
+    RK.term(12, 50) + RK.t(6, 34, 'L') + RK.w('M16 50H30') + RK.box(30, 36, 62, 28, 'Sekering') + RK.w('M92 50H104') + RX.ncH(104, 50) + RX.c(136, 82, 'Termostat') + RX.c(136, 98, 'pengaman (NC)', 'm') + RK.w('M164 50H190') + RK.sw(190, 50) + RX.c(222, 82, 'Relai / SSR') + RX.c(222, 98, 'dari MCU', 'm') + RK.w('M250 50H280') + RK.box(280, 34, 84, 32, 'Heater') + RK.w('M364 50H440') + RK.term(444, 50) + RK.t(440, 34, 'N'),
+    'Sekering, termostat pengaman, kontak relai atau SSR, dan heater terhubung seri dari L ke N'),
+  tetes: () => RK.svg('0 0 480 235',
+    RK.term(60, 14) + RK.t(72, 18, '+5 V') + RK.w('M60 18V26') + RK.rV(60, 26) + RK.t(14, 60, 'R1') + RK.w('M60 86V96') + RX.led(60, 96) + RK.gnd(60, 136) + RK.t(6, 122, 'IR') + RX.dash('M104 66H150V172H104Z') + `<path class="w acc" d="M127 92c-12 16-12 26 0 26s12-10 0-26z"/>` + RK.t(94, 190, 'ruang tetes', 'm') + RK.arr(90, 144, 172, 144, 'w acc') +
+    RK.npn(178, 120) + RK.gnd(210, 148) + RK.t(160, 180, 'Fototransistor') + RK.term(210, 14) + RK.t(222, 18, '+5 V') + RK.w('M210 18V24') + RK.rV(210, 24) + RK.t(228, 58, 'R2') + RK.w('M210 84V92M210 90H300') + RK.dot(210, 90) + RK.opamp(300, 108, '', true) + RK.w('M300 126H280V150') + RK.t(256, 168, 'Vref') + RK.w('M370 108H420') + RK.term(424, 108) + RK.t(388, 94, 'ke MCU', 'a') + RK.a('M380 150h12v-20h10v20h26v-20h10v20h14') + RK.t(380, 170, 'satu pulsa = satu tetes', 'm').replace('x="380"', 'x="340"'),
+    'LED inframerah dan fototransistor di kedua sisi ruang tetes; kolektor dibandingkan dengan Vref oleh komparator menjadi pulsa untuk mikrokontroler'),
+  panggil: () => RK.svg('0 0 480 215',
+    RK.term(14, 60) + RK.t(4, 44, '+24 V') + RK.w('M18 60H30') + RX.ncH(30, 60) + RX.c(62, 90, 'S2 Batal') + RX.c(62, 106, '(NC)', 'm') + RK.w('M90 60H130M118 60V130H130') + RK.dot(118, 60) + RK.sw(130, 60) + RX.c(160, 36, 'S1 Panggil (NO)') + RK.sw(130, 130) + RX.c(160, 156, 'kontak K1 (NO)') + RK.w('M190 60H430V80M190 130H212V60M250 60V80M310 60V90M370 60V80') + RK.dot(212, 60) + RK.dot(250, 60) + RK.dot(310, 60) + RK.dot(370, 60) +
+    RX.coil(250, 80) + RK.gnd(250, 140) + RK.t(222, 178, 'Relai K1') + RK.dVup(310, 90) + RK.w('M310 130V140') + RK.gnd(310, 140) + RX.lamp(370, 80) + RK.gnd(370, 140) + RK.t(350, 178, 'Lampu') + RK.box(404, 80, 54, 36, 'Buzzer') + RK.w('M430 116V140') + RK.gnd(430, 140),
+    'Tombol batal NC seri dengan tombol panggil NO; kontak relai K1 paralel dengan tombol panggil; kumparan relai, lampu, dan buzzer paralel ke ground'),
+};
+/* Simbol kecil untuk tabel */
+const SY = (b, l) => `<svg class="dg" style="width:92px;margin:0" viewBox="0 0 80 64" role="img" aria-label="${esc(l)}">${b}</svg>`;
+
+/* ----- Modul 2: rangkaian dari presentasi kelas ----- */
+const luar = s => `<div class="note info"><b class="nt">Tambahan dari luar slide</b>${s}</div>`;
+const kor = s => `<div class="note koreksi"><b class="nt">Catatan koreksi</b>${s}</div>`;
+
+const T_G4 = {
+  id: 'g4', judul: 'Tensimeter digital berbasis ATmega328P', short: 'Tensimeter (Kel. 4)', badge: 'Kelompok 4 · Slide 1–9',
+  lede: 'Alat ukur tekanan darah otomatis: pompa menggembungkan manset, sensor membaca tekanan, mikrokontroler menghitung hasil, LCD menampilkannya.',
+  stats: [
+    { big: '3', lbl: 'angka yang ditampilkan: sistolik, diastolik, dan denyut nadi (BPM)', src: 'Slide 2' },
+    { big: '205/136', lbl: 'hasil SYS/DIA di simulasi Proteus, pulse 76 BPM', src: 'Slide 4' },
+  ],
+  sections: [
+    { h: 'Pengertian dan fungsi', html: `<p><b>Tensimeter digital</b> adalah alat elektronik yang mengukur tekanan darah secara otomatis. Hasilnya langsung berupa angka, lebih mudah dipakai dan minim kesalahan baca dibanding tensimeter manual (air raksa atau aneroid). Alat ini bisa dipakai sendiri di rumah untuk memantau hipertensi dan hipotensi.</p>` },
+    { h: 'Prinsip kerja: metode osilometrik', html: flow([
+      ['Pompa', '<p>Manset digembungkan oleh pompa hingga menekan arteri.</p>'],
+      ['Pelepasan', '<p>Tekanan manset diturunkan secara bertahap.</p>'],
+      ['Sensor', '<p>Sensor tekanan membaca getaran (osilasi) denyut darah.</p>'],
+      ['Hitung', '<p>Mikrokontroler mengolah sinyal menjadi SYS, DIA, dan BPM.</p>'],
+    ]) },
+    { h: 'Rangkaian 16 — Tombol pull-down dan reset pull-up', html: rkSec({
+      apa: 'Pin input mikrokontroler yang dibiarkan tidak terhubung akan <b>mengambang</b>: nilainya bisa terbaca HIGH atau LOW secara acak. Resistor <b>pull-down</b> atau <b>pull-up</b> memberi pin itu keadaan diam yang pasti.',
+      dg: DX.tombol(), cap: 'R2 menahan PD2 di LOW, R1 menahan RESET di HIGH.',
+      cara: `<ul><li>Tombol dilepas: PD2 terhubung ke ground lewat R2, terbaca LOW.</li><li>Tombol ditekan: PD2 mendapat +5 V, terbaca HIGH, lalu pengukuran dimulai.</li><li>RESET aktif saat LOW. R1 menjaganya HIGH agar mikrokontroler tidak me-reset sendiri.</li></ul>`,
+      rumus: [['I = V / R = 5 V / 10 kΩ = 0,5 mA', 'Arus yang terbuang di R2 saat tombol ditekan, jadi 10 kΩ cukup hemat']],
+      komp: [['Tombol (button)', 'Memulai pengukuran.'], ['R2 (10 kΩ)', 'Pull-down: menjaga logika LOW saat tombol tidak ditekan.'], ['R1 (10 kΩ)', 'Pull-up pin RESET agar mikrokontroler stabil.']],
+      alkes: ['<b>Tensimeter digital</b>: tombol start.', '<b>Semua alkes bertombol</b>, misalnya infusion pump, nebulizer, dan patient monitor (tambahan, bukan dari slide).'],
+    }) },
+    { h: 'Rangkaian 17 — Driver pompa 2N2222', html: rkSec({
+      apa: 'Pin mikrokontroler hanya kuat memberi arus kecil, sedangkan motor pompa butuh arus jauh lebih besar. Karena itu <b>transistor 2N2222</b> dipasang sebagai saklar: sinyal kecil dari PD3 mengendalikan arus motor.',
+      dg: DX.pompa(), cap: 'Digambar ulang dari skema Proteus slide 4.',
+      cara: `<ol><li>PD3 HIGH: arus basis mengalir lewat R3, Q1 ON, motor memompa manset.</li><li>Tekanan target tercapai: PD3 LOW, Q1 OFF, motor berhenti.</li><li>Saat motor mati, kumparannya membangkitkan tegangan balik. D1 memberi jalan bagi arus itu sehingga Q1 aman.</li></ol>`,
+      rumus: [['I<sub>B</sub> = (5 − 0,7) / 1 kΩ = 4,3 mA', 'Arus basis saat PD3 HIGH']],
+      komp: [['Motor DC', 'Pompa: menggembungkan manset hingga menekan arteri.'], ['Q1 2N2222', 'Saklar motor yang dikendalikan mikrokontroler.'], ['R3 (1 kΩ)', 'Membatasi arus basis.'], ['D1 1N4007', 'Meredam lonjakan tegangan balik saat motor mati agar transistor aman.']],
+      alkes: ['<b>Tensimeter lengan atas dan pergelangan</b>.', '<b>Patient monitor</b>: modul tekanan darah non-invasif (NIBP).'],
+      calc: [['rb', 'Resistor basis transistor']],
+    }) },
+    { h: 'Rangkaian 18 — Sensor MPX4250, ADC, dan LCD', html: rkSec({
+      apa: '<b>MPX4250</b> mengubah tekanan udara manset menjadi tegangan analog. <b>ADC</b> di dalam ATmega328P mengubah tegangan itu menjadi angka, lalu hasil hitungannya dikirim ke <b>LCD 16×2</b>.',
+      dg: DX.adc(), cap: 'Sensor masuk ke PC0/ADC0. LCD dipakai dalam mode 4 bit (hanya D4–D7).',
+      cara: `<ul><li>Tekanan naik, Vout sensor naik. ADC membaca Vout dan program mengubahnya ke mmHg.</li><li>Pin RS memilih perintah atau karakter, pin E memberi tanda data siap dibaca, RW di-ground-kan karena LCD hanya ditulisi.</li><li>RV1 mengatur tegangan VEE, yaitu kontras layar.</li></ul>`,
+      rumus: [['V<sub>out</sub> ≈ 0,204 V + 18,8 mV/kPa × P', 'Nilai tipikal datasheet MPX4250D pada catu 5,1 V; 1 kPa = 7,5 mmHg']],
+      komp: [['ATmega328P (U1)', 'Otak sistem: membaca sensor, mengatur pompa, menghitung SYS, DIA, dan BPM, lalu mengirim ke LCD.'], ['MPX4250', 'Sensor tekanan: mengubah tekanan udara manset menjadi tegangan analog.'], ['LCD LM016L', 'Menampilkan hasil ukur 16×2 karakter.'], ['RV1 (potensiometer)', 'Mengatur kontras layar.']],
+      alkes: ['<b>Tensimeter</b> lengan atas dan pergelangan.', '<b>Patient monitor</b> di ICU, IGD, dan ruang operasi.', '<b>Ambulans, klinik, dan puskesmas</b>.', '<b>Telemedicine dan IoT</b>: data dikirim ke dokter atau aplikasi.'],
+      note: kor(`<p><b>Rentang sensor terlalu lebar.</b> Slide memakai MPX4250. Menurut <a style="color:inherit" href="https://www.st.com.cn/resource/en/datasheet/mpx4250dp.pdf">datasheet</a>, rentangnya 0–250 kPa (sekitar 1.875 mmHg), padahal manset hanya butuh sekitar 300 mmHg (40 kPa). Dengan ADC 10 bit 5 V, satu langkah setara ± 1,95 mmHg, terlalu kasar untuk membaca osilasi denyut yang kecil. Alat nyata memakai sensor berentang lebih sempit plus penguat dan filter.</p><p><b>Tidak ada katup.</b> Slide 3 menyebut tekanan diturunkan bertahap, tetapi skemanya tidak punya katup pembuang udara. Rangkaian lengkapnya butuh katup dengan driver sendiri (lihat rangkaian 12 di Modul 1).</p><p><b>Angka 205/136 bukan hasil osilasi nyata.</b> Di gambar, sensor menunjukkan 250,0 (kPa) dan motor sedang diam, jadi angka itu keluaran program simulasi, bukan pengukuran manset.</p>`) + luar(`<p>Slide 7 memasukkan smartwatch sebagai pemakai. Kebanyakan smartwatch memperkirakan tekanan darah dengan sensor optik tanpa manset, jadi rangkaiannya berbeda. Hanya model bermanset yang memakai pompa dan sensor tekanan.</p>`),
+      calc: [['mpx', 'Tekanan ke tegangan MPX4250'], ['adc', 'Resolusi dan kode ADC']],
+    }) },
+    { h: 'Urutan kerja lengkap', html: flow([
+      ['Tombol ditekan', '<p>Pin input ATmega328P mendapat logika HIGH, pengukuran dimulai.</p>'],
+      ['Pompa menyala', '<p>Mikrokontroler mengaktifkan 2N2222 lewat R3, motor DC memompa manset.</p>'],
+      ['Tekanan dibaca', '<p>MPX4250 mengirim tegangan analog, ADC mengubahnya menjadi nilai tekanan (mmHg).</p>'],
+      ['Pompa mati', '<p>Setelah tekanan target tercapai motor berhenti, tekanan turun, dan osilasi nadi terdeteksi.</p>'],
+      ['Hasil tampil', '<p>SYS, DIA, dan BPM dihitung lalu ditampilkan pada LCD.</p>'],
+    ]) },
+    { h: 'Klasifikasi tekanan darah dewasa', html: `<div class="scroll"><table><thead><tr><th>Kategori</th><th>Sistolik (mmHg)</th><th></th><th>Diastolik (mmHg)</th></tr></thead><tbody><tr><td>Normal</td><td>&lt; 120</td><td>dan</td><td>&lt; 80</td></tr><tr><td>Meningkat</td><td>120–129</td><td>dan</td><td>&lt; 80</td></tr><tr><td>Hipertensi tahap 1</td><td>130–139</td><td>atau</td><td>80–89</td></tr><tr><td>Hipertensi tahap 2</td><td>≥ 140</td><td>atau</td><td>≥ 90</td></tr></tbody></table></div>` + kor(`<p>Tabel di slide 8 tidak menulis kata "dan" atau "atau", padahal itu menentukan. Contoh: 135/75 sudah termasuk hipertensi tahap 1 karena cukup salah satu yang terpenuhi. Batasnya sesuai <a style="color:inherit" href="https://newsroom.heart.org/news/new-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk">pedoman AHA/ACC 2025</a>, yang kategorinya sama dengan 2017.</p>`) },
+    { h: 'Kesimpulan dan pengembangan', html: `<p>Rangkaian terdiri dari mikrokontroler, sensor tekanan, pompa, dan LCD. Alat ini masih bisa dikembangkan dengan penyimpanan data, buzzer, atau konektivitas nirkabel.</p>` },
+  ],
+  mis: [['Motor pompa bisa langsung dihubungkan ke pin ATmega328P.', 'Arus motor melebihi kemampuan pin. Pin hanya memberi arus basis, transistor yang mengalirkan arus motor.'], ['Resistor pull-down membatasi arus motor.', 'Pull-down hanya memastikan pin input terbaca LOW saat tombol dilepas.']],
+  rel: ['g8', 'gband'],
+};
+
+const T_G5 = {
+  id: 'g5', judul: 'X-ray dan rangkaian transistor sebagai saklar', short: 'X-ray (Kel. 5)', badge: 'Kelompok 5 · Slide 1–18',
+  lede: 'Alat rontgen memancarkan sinar-X untuk menghasilkan gambar bagian dalam tubuh. Rangkaian Proteus yang ditampilkan adalah transistor BC547 yang menggerakkan relai.',
+  stats: [
+    { big: '± 99%', lbl: 'energi elektron yang berubah menjadi panas di anoda', src: 'Slide 6' },
+    { big: '10–150 keV', lbl: 'energi foton diagnostik', src: 'Slide 14' },
+  ],
+  sections: [
+    { h: 'Pengertian dan fungsi', html: `<p>Alat X-ray (mesin rontgen) memancarkan radiasi elektromagnetik berenergi tinggi untuk menembus jaringan tubuh dan menghasilkan gambar bagian dalamnya. Fungsinya:</p><ul><li><b>Tulang:</b> patah, retak, dislokasi sendi, gangguan pertumbuhan.</li><li><b>Dada dan paru:</b> infeksi seperti pneumonia, penumpukan cairan, pembesaran organ.</li><li><b>Gigi:</b> lubang di bawah permukaan, akar gigi, struktur rahang.</li><li><b>Panduan tindakan:</b> fluoroscopy atau C-arm secara real-time untuk memasang kateter, implan, atau instrumen bedah.</li></ul>` },
+    { h: 'Rangkaian 19 — Transistor BC547 sebagai saklar relai', html: rkSec({
+      apa: 'Inilah rangkaian di slide 9. Tombol memberi arus basis kecil ke <b>BC547</b>, transistor ON, lalu kumparan <b>relai</b> menarik kontaknya. Kontak relai terpisah secara listrik dari sisi kendali, jadi sisi bertegangan rendah bisa mengendalikan beban besar.',
+      dg: DX.relai(), cap: 'Digambar ulang dari slide 9. Alat ukur (amperemeter dan voltmeter) tidak digambar.',
+      cara: `<ol><li>Tombol ditekan: arus mengalir dari BAT2 lewat R5 ke basis Q5.</li><li>Q5 ON: arus kolektor mengalir lewat kumparan RL2, kontak relai berpindah.</li><li>Tombol dilepas: Q5 OFF. Arus kumparan berputar lewat D4 sampai habis, sehingga Q5 tidak terkena lonjakan tegangan.</li></ol>`,
+      rumus: [['I<sub>B</sub> = (V<sub>BAT</sub> − 0,7) / R5', 'Arus basis'], ['I<sub>C</sub> maks ≈ β × I<sub>B</sub>', 'Harus lebih besar dari arus kumparan relai']],
+      komp: [['BAT2 (5 V)', 'Sumber tegangan sisi kendali.'], ['Tombol', 'Perintah ON/OFF.'], ['R5', 'Membatasi arus basis.'], ['Q5 BC547', 'Transistor NPN sebagai saklar.'], ['RL2 (relai 5 V)', 'Saklar elektromekanik: kumparan menggerakkan kontak yang terisolasi.'], ['D4 1N4007', 'Dioda flyback: menyalurkan arus kumparan saat Q5 OFF.'], ['Amperemeter dan voltmeter', 'Mengukur arus basis (µA), arus kolektor dan emitor (mA), serta tegangan kolektor-emitor.']],
+      alkes: ['<b>Mesin rontgen</b>: sisi kendali bertegangan rendah mengaktifkan rangkaian daya (prinsipnya saja).', '<b>Inkubator bayi</b>: relai heater (rangkaian 24).', '<b>Autoclave, dental unit, suction pump</b>: menyalakan heater atau motor AC.'],
+      note: kor(`<p><b>Nilai R5.</b> Di gambar tertulis <b>10000k</b>, yaitu 10 MΩ. Arus basisnya hanya (5 − 0,7) / 10 MΩ = 0,43 µA. Dengan β = 200, arus kolektor paling besar 0,086 mA, jauh di bawah kebutuhan relai 5 V (<a style="color:inherit" href="https://www.sparkfun.com/relay-spdt-sealed.html">contoh: 56 Ω, sekitar 90 mA</a>). Relai tidak akan bekerja. Nilai yang masuk akal sekitar 1 kΩ, dengan transistor yang arus kolektornya longgar seperti 2N2222.</p><p><b>Hubungan dengan X-ray.</b> Judul di gambar adalah "Analysing-Transistor as a switch Example". Ini contoh umum transistor sebagai saklar, bukan rangkaian mesin rontgen, dan slide tidak menjelaskan komponennya. Penjelasan komponen di atas ditambahkan dari teori dasar.</p>`),
+      calc: [['rb', 'Resistor basis transistor']],
+    }) },
+    { h: 'Rangkaian 20 — Rangkaian daya tabung sinar-X', html: rkSec({
+      apa: 'Tabung butuh dua suplai: <b>tegangan tinggi</b> antara anoda dan katoda untuk mempercepat elektron, dan <b>arus filamen</b> untuk memanaskan katoda. Panel kontrol mengatur keduanya.',
+      dg: DX.tabung(), cap: 'Diagram disusun dari daftar komponen slide 10–12. Trafo filamen dan penyearah ditambahkan dari teori dasar.',
+      cara: `<ol><li><b>Emisi elektron:</b> filamen katoda dipanaskan hingga melepaskan awan elektron.</li><li><b>Percepatan:</b> tegangan tinggi menarik elektron menuju target anoda (umumnya tungsten).</li><li><b>Sinar-X terbentuk:</b> elektron yang diperlambat target menghasilkan foton lewat bremsstrahlung dan radiasi karakteristik. Sekitar 99% energinya menjadi panas.</li></ol>`,
+      rumus: [['mAs = mA × s', 'Menentukan jumlah foton'], ['E<sub>foton maks</sub> (keV) = kVp', 'Menentukan energi dan daya tembus']],
+      komp: [['Tabung sinar-X', 'Tempat pembangkitan sinar-X, berisi katoda dan anoda dalam ruang hampa.'], ['Katoda', 'Filamen pemancar elektron, dengan focusing cup yang mengarahkan elektron ke anoda.'], ['Anoda', 'Target tumbukan elektron; juga menghantarkan listrik dan membuang panas.'], ['Rotor dan envelope', 'Rotor memutar target agar panas tidak menumpuk di satu titik; envelope menjaga ruang tetap hampa.'], ['Rumah tabung', 'Melindungi tabung dan menahan radiasi selain berkas utama.'], ['Generator / trafo HT', 'Menyediakan tegangan tinggi.'], ['Filter', 'Menyaring sinar-X berenergi rendah sebelum mencapai pasien.'], ['Kolimator', 'Mengatur ukuran dan bentuk lapangan sinar.'], ['Panel kontrol', 'Tempat operator mengatur kV dan mA.'], ['Detektor / kaset + intensifying screen', 'Menangkap sinar-X dan mengubahnya menjadi gambar. Screen mengubah sinar-X menjadi cahaya tampak agar film lebih cepat menghitam.'], ['Grid anti-hambur', 'Mengurangi radiasi hambur yang mengaburkan gambar.'], ['Meja pasien dan tiang', 'Menopang pasien dan tabung agar posisi tepat.'], ['AEC', 'Menyesuaikan dosis otomatis menurut ketebalan tubuh agar intensitas gambar konsisten.']],
+      alkes: ['<b>Rontgen umum, dental, mammografi</b>.', '<b>Fluoroscopy dan C-arm</b>.', '<b>CT scan</b>: menyusun gambar dari atenuasi berkas.'],
+      calc: [['mas', 'mAs dan panas anoda'], ['trafo', 'Trafo step-up']],
+    }) },
+    { h: 'Interaksi dengan tubuh', html: `<div class="scroll"><table><thead><tr><th>Bagian</th><th>Penyerapan</th><th>Tampak di gambar</th></tr></thead><tbody><tr><td>Tulang, kontras barium/iodium</td><td>Banyak</td><td>Terang / putih</td></tr><tr><td>Otot, organ padat, cairan</td><td>Menengah</td><td>Abu-abu</td></tr><tr><td>Rongga udara (paru, saluran cerna)</td><td>Paling sedikit</td><td>Gelap / hitam</td></tr></tbody></table></div><div class="sides"><div class="side"><h4>Efek fotolistrik</h4><p>Foton diserap seluruhnya dan melepaskan elektron atom. Memberi informasi diagnostik dan menghasilkan area terang, misalnya tulang.</p></div><div class="side"><h4>Hamburan Compton</h4><p>Foton memberi sebagian energinya ke elektron luar lalu berbelok. Tidak menambah informasi yang berguna, malah mengaburkan gambar.</p></div></div><p>Selisih antara sinar yang diserap dan yang diteruskan disebut <b>absorpsi diferensial</b>. Dari sinilah gambar terbentuk.</p>` },
+    { h: 'Deteksi dan pengaturan kualitas gambar', html: `<p>Detektor digital (flat panel) mengubah foton menjadi sinyal listrik per piksel, lalu komputer menyusunnya menjadi radiograf.</p><div class="two"><div class="mini"><b>kVp</b><p>Tegangan puncak tabung. Menentukan energi, daya tembus, dan kontras.</p></div><div class="mini"><b>mA dan waktu (mAs)</b><p>Menentukan jumlah foton, memengaruhi kecerahan dan noise.</p></div></div><p>kVp lebih rendah dengan mAs lebih tinggi menghasilkan penetrasi lebih kecil, hamburan lebih sedikit, dan kontras lebih tinggi.</p>` },
+  ],
+  mis: [['Semakin banyak sinar yang menembus, semakin putih gambarnya.', 'Terbalik: area yang banyak diteruskan tampak gelap, area yang banyak menyerap tampak putih.'], ['Rangkaian transistor dan relai itulah yang menghasilkan sinar-X.', 'Rangkaian itu hanya saklar kendali. Sinar-X dihasilkan tabung yang diberi tegangan tinggi dan arus filamen.']],
+  rel: ['g8', 'gband'],
+};
+
+const T_G7 = {
+  id: 'g7', judul: 'Pacer irama kayuh sepeda ergometer CPET', short: 'Pacer CPET (Kel. 7)', badge: 'Kelompok 7 · Slide 1–15',
+  lede: 'Pemandu irama berupa kedipan LED dan bunyi buzzer agar pasien mengayuh dengan irama tetap. Intinya osilator relaksasi UJT dan saklar Darlington.',
+  stats: [
+    { big: '60 rpm', lbl: '= 1 putaran tiap detik = 1 Hz, irama yang biasa diminta', src: 'Slide 4' },
+    { big: '59,3 rpm', lbl: 'hasil simulasi pada RV1 = 50%', src: 'Slide 11' },
+    { big: 'η = 0,6', lbl: 'dari RB / (RA + RB) = 1,8 / 3', src: 'Slide 8' },
+  ],
+  sections: [
+    { h: 'CPET dan alasan perlunya pacer', html: `<p><b>Cardiopulmonary Exercise Test (CPET)</b> menilai kerja jantung, paru, dan otot bersamaan saat pasien diberi beban latihan yang dinaikkan bertahap. Peralatannya:</p><ul><li><b>Ergometer</b>: sepeda statis atau treadmill pemberi beban</li><li><b>Analisis gas napas</b>: mengukur O₂ dan CO₂ lewat masker</li><li><b>EKG dan tensimeter</b>: irama jantung dan tekanan darah</li><li><b>Pulse oximeter</b>: saturasi oksigen (SpO₂)</li></ul><p>Ergometer bekerja pada irama sekitar 40–70 rpm dan pasien biasanya diminta menjaga 60 rpm. Jika irama naik turun, beban ikut berubah dan hasil pengukuran kurang akurat.</p><p class="small muted">Sumber di slide: Radtke dkk. (2019), European Respiratory Review, 28(154).</p>` },
+    { h: 'Diagram blok', html: flow([
+      ['Catu daya', '<p>Baterai 9 V.</p>'],
+      ['Osilator relaksasi', '<p>RT1, RV1, CT, dan UJT ekuivalen. Menghasilkan gelombang gigi gergaji dan menentukan irama.</p>'],
+      ['Pembentuk pulsa', '<p>D1, CS, RS. Memperpanjang pulsa sangat singkat menjadi sekitar 0,1 detik agar kedipan terlihat.</p>'],
+      ['Saklar Darlington', '<p>Q3 dan Q4.</p>'],
+      ['Indikator', '<p>LED dan buzzer, aktif satu kali tiap periode.</p>'],
+    ]) },
+    { h: 'Rangkaian 21 — Osilator relaksasi UJT', html: rkSec({
+      apa: '<b>Osilator relaksasi</b> bekerja dengan mengisi kapasitor pelan-pelan lalu mengosongkannya dengan cepat, berulang terus. Pemicunya <b>UJT</b>. Karena UJT 2N2646 tidak tersedia di Proteus, dipakai <b>rangkaian ekuivalen</b> dua transistor: PNP BC557 dan NPN BC547.',
+      dg: DX.ujt(), cap: 'Digambar ulang dari skema slide 6.',
+      cara: `<ol><li><b>Pengisian:</b> CT terisi lewat RT1 dan RV1, tegangannya naik perlahan.</li><li><b>Pemicuan:</b> saat tegangan CT mencapai V<sub>P</sub> ≈ 6 V (V<sub>G</sub> 5,4 V + 0,6 V basis-emitor), Q1 dan Q2 mulai menghantar dan saling menguatkan.</li><li><b>Pengosongan:</b> muatan CT dibuang lewat RK, muncul pulsa sempit di titik K. Setelah tegangan turun ke V<sub>V</sub>, siklus berulang.</li></ol>`,
+      rumus: [['T ≈ R<sub>T</sub> · C<sub>T</sub> · ln[(V<sub>BB</sub> − V<sub>V</sub>) / (V<sub>BB</sub> − V<sub>P</sub>)]', 'R<sub>T</sub> = RT1 + RV1; V<sub>BB</sub> = 9 V. R<sub>T</sub> makin besar, irama makin lambat'], ['η = RB / (RA + RB), V<sub>P</sub> ≈ η·V<sub>BB</sub> + 0,6 V', 'Tegangan puncak pemicu'], ['rpm = 60 / T', 'Satu kedipan = satu putaran']],
+      komp: [['BAT1 (9 V)', 'Sumber tegangan seluruh rangkaian.'], ['RT1 (680 kΩ)', 'Jalur pengisian kapasitor, membatasi irama tercepat.'], ['RV1 (1 MΩ)', 'Pengatur irama (rpm).'], ['CT (1 µF)', 'Kapasitor timing yang diisi dan dikosongkan berulang.'], ['Q1 PNP BC557', 'Bagian UJT ekuivalen (sebagai emitor).'], ['Q2 NPN BC547', 'Bagian UJT ekuivalen (sebagai basis-1).'], ['RA (1,2 kΩ), RB (1,8 kΩ)', 'Pembagi tegangan gerbang, menetapkan η = 0,6.'], ['RK (100 Ω)', 'Jalur pengosongan CT.']],
+      alkes: ['<b>Sepeda ergometer CPET</b>: pemandu irama.', '<b>Simulator detak jantung</b> untuk menguji monitor EKG.', '<b>Stimulator saraf TENS</b>.', '<b>Timer dan metronom</b> latihan rehabilitasi.'],
+      note: '<div class="note info"><b class="nt">Batasan (dari slide 12)</b><p>Pada alat modern fungsi ini umumnya dijalankan mikrokontroler. Rangkaian ini versi analog sederhana untuk menunjukkan prinsipnya.</p></div>',
+      calc: [['ujt', 'Periode dan rpm osilator UJT']],
+    }) },
+    { h: 'Rangkaian 22 — Pembentuk pulsa dan saklar Darlington', html: rkSec({
+      apa: 'Pulsa di titik K terlalu singkat untuk dilihat mata. Pulsa itu disimpan dulu di CS, lalu dilepas pelan ke <b>pasangan Darlington</b>, yaitu dua transistor yang penguatannya dikalikan sehingga arus basis yang sangat kecil pun cukup.',
+      dg: DX.darl(), cap: 'LED dengan RL dan buzzer terpasang paralel antara +9 V dan titik C.',
+      cara: `<ol><li>D1 mengisi CS dengan cepat saat ada pulsa, lalu mencegah muatannya kembali ke K.</li><li>CS melepas muatan lewat RS ke basis Q3.</li><li>Darlington ON sekitar 0,1 detik: LED menyala dan buzzer berbunyi.</li></ol>`,
+      rumus: [['β<sub>total</sub> ≈ β<sub>3</sub> × β<sub>4</sub>', 'Penguatan arus Darlington'], ['I<sub>LED</sub> = (9 − 3,12) / 400 ≈ 14,7 mA', '3,12 V adalah tegangan anoda LED hasil simulasi']],
+      komp: [['D1 1N4148', 'Meneruskan pulsa ke CS dan mencegah arus balik.'], ['CS (0,22 µF)', 'Menyimpan pulsa agar lebih panjang.'], ['RS (220 kΩ)', 'Mengatur lama pulsa dan arus basis Darlington.'], ['Q3, Q4 BC547', 'Pasangan Darlington sebagai saklar LED dan buzzer.'], ['RL (400 Ω)', 'Membatasi arus LED.'], ['D2 LED merah', 'Penanda irama berupa cahaya.'], ['BUZ1 (5 V, 1 kΩ)', 'Penanda irama berupa bunyi.']],
+      alkes: ['<b>Infusion pump dan syringe pump</b>: alarm.', '<b>Patient monitor</b>: alarm.', '<b>Pulse oximeter</b>: bunyi beep denyut.', '<b>Inkubator bayi</b>: alarm suhu.'],
+      note: kor(`<p><b>Buzzer 5 V pada catu 9 V.</b> Saat Darlington ON, titik C sekitar 0,9 V, jadi buzzer menerima sekitar 8 V. Di Proteus tetap berjalan, tetapi pada rakitan nyata perlu resistor seri sekitar 620 Ω, dari (9 − 0,9 − 5) V / 5 mA, atau buzzer 9–12 V.</p>`),
+    }) },
+    { h: 'Hasil simulasi', html: `<div class="scroll"><table><thead><tr><th>Posisi RV1</th><th>R<sub>T</sub></th><th>Periode simulasi</th><th>Irama</th><th>Periode hitungan*</th></tr></thead><tbody><tr><td>0%</td><td>1,68 MΩ</td><td>1,438 s</td><td>41,7 rpm</td><td>1,446 s</td></tr><tr><td>50%</td><td>1,18 MΩ</td><td>1,012 s</td><td>59,3 rpm</td><td>1,016 s</td></tr><tr><td>60%</td><td>1,08 MΩ</td><td>0,910 s</td><td>65,9 rpm</td><td>0,930 s</td></tr><tr><td>100%</td><td>680 kΩ</td><td>0,583 s</td><td>102,9 rpm</td><td>0,585 s</td></tr></tbody></table></div><p class="small muted">*Dihitung ulang dengan V<sub>P</sub> = 5,85 V dan V<sub>V</sub> = 1,55 V hasil simulasi, ln(7,45 / 3,15) = 0,861.</p><ul><li>V<sub>P</sub> terukur 5,85 V (hitungan 6,0 V), V<sub>G</sub> = 5,40 V sama dengan 0,6 × 9 V.</li><li>RV1 = 50% paling dekat dengan target 60 rpm.</li></ul>` + kor(`<p>Slide 11 menulis rentang 41,7–102,9 rpm "sudah mencakup 40–70 rpm". Yang tercakup sebenarnya mulai <b>41,7 rpm</b>, jadi 40 rpm belum tercapai. Untuk 40 rpm (T = 1,5 s) dibutuhkan R<sub>T</sub> ≈ 1,74 MΩ. Cukup ganti RT1 menjadi 750 kΩ: rentangnya menjadi sekitar 39,8–92,9 rpm.</p>`) },
+    { h: 'Kesimpulan dan saran', html: `<ul><li>LED dan buzzer aktif satu kali tiap ketukan, irama diatur dengan RV1.</li><li>Tiap blok punya tugas sendiri: osilator menentukan irama, pembentuk pulsa memperpanjang pulsa, Darlington menjadi saklar indikator.</li><li><b>Pengembangan:</b> merakit dengan UJT asli 2N2646 atau PUT 2N6027; memakai mikrokontroler dengan sensor putaran pedal; menambah LED beda warna saat irama terlalu cepat atau lambat.</li></ul>` },
+  ],
+  mis: [['RV1 diputar ke hambatan lebih besar membuat irama lebih cepat.', 'Hambatan besar membuat CT lebih lama terisi, jadi irama lebih lambat.'], ['Persentase RV1 di tabel sama dengan persentase hambatannya.', 'Pada simulasi ini justru terbalik: 0% berarti hambatan maksimum (1 MΩ).']],
+  rel: ['gband'],
+};
+
+const T_G8 = {
+  id: 'g8', judul: 'Inkubator bayi: blower dan heater', short: 'Inkubator (Kel. 8)', badge: 'Kelompok 8 · Slide 1–11',
+  lede: 'Inkubator bayi menjaga suhu tubuh bayi tetap stabil. Ada dua rangkaian: pengatur kecepatan blower dengan transistor, dan pengendali heater dengan LM35, Arduino, dan relai.',
+  stats: [
+    { big: '10 mV/°C', lbl: 'kepekaan sensor LM35', src: 'Datasheet LM35 (tambahan)' },
+    { big: '34,0 °C', lbl: 'suhu LM35 di gambar simulasi', src: 'Slide 6' },
+  ],
+  sections: [
+    { h: 'Pengertian dan manfaat', html: `<p><b>Inkubator bayi</b> adalah kotak transparan yang menciptakan lingkungan aman, hangat, dan terkendali. Fungsi utamanya menjaga dan menstabilkan suhu tubuh bayi, menggantikan peran rahim ibu dalam mendukung pertumbuhan bayi.</p><p>Bayi yang membutuhkannya antara lain: lahir prematur, berat badan lahir rendah (BBLR), gangguan pernapasan atau infeksi (sepsis), bayi kuning (hiperbilirubinemia), IUGR, atau pascaoperasi.</p>` + luar(`<p>Untuk bayi kuning, yang mengobati adalah <b>fototerapi</b> (cahaya biru). Inkubator menjaga suhunya selama terapi.</p>`) },
+    { h: 'Rangkaian 23 — Pengatur blower dengan potensiometer', html: rkSec({
+      apa: 'Blower menyebarkan panas secara merata di dalam ruang inkubator. Potensiometer RV1 mengatur tegangan ke basis transistor, sehingga arus blower bisa diatur.',
+      dg: DX.blower(), cap: 'Digambar ulang dari slide 6 bagian kiri.',
+      cara: `<p>Alur di slide 10: sumber daya → R1 → RV1 → R2 → transistor → blower.</p><ul><li>R1 dan RV1 membagi 12 V. Geser RV1 ke atas, tegangan basis naik, arus kolektor naik, blower lebih cepat.</li><li>Geser ke bawah sampai tegangan basis di bawah sekitar 0,7 V: transistor OFF, blower berhenti.</li></ul>`,
+      rumus: [['V<sub>wiper maks</sub> = 12 × 10k / (10k + 10k) = 6 V', 'RV1 di posisi paling atas, tanpa beban'], ['I<sub>B</sub> maks = (6 − 0,7) / (5k + 5k) = 0,53 mA', '5k pertama adalah R1 paralel RV1, 5k kedua R2']],
+      komp: [['V1 (12 V)', 'Sumber tegangan rangkaian blower.'], ['R1 (10 kΩ), R2 (5 kΩ)', 'Mengatur dan membatasi arus.'], ['RV1 (10 kΩ)', 'Pengatur tegangan yang masuk ke transistor.'], ['D1 1N4007', 'Melindungi rangkaian dari tegangan balik motor.'], ['Q1 2N2222', 'Mengontrol arus blower.'], ['Blower / fan', 'Mendistribusikan panas secara merata.']],
+      alkes: ['<b>Inkubator bayi</b>: sirkulasi udara hangat.', '<b>Ventilator</b>: blower aliran udara.', '<b>Centrifuge</b>: kecepatan motor (alat nyata memakai pengendali yang lebih presisi).'],
+      note: kor(`<p>Slide 7 menulis Q1 mengontrol arus "menuju <b>buzzer</b>". Di skemanya tidak ada buzzer: Q1 menggerakkan <b>blower</b>.</p>`) + luar(`<p>Dengan β = 100, arus kolektor paling besar sekitar 53 mA. Kipas 12 V sering butuh lebih dari itu, dan transistor yang bekerja di daerah aktif membuang panas. Cara yang lebih efisien adalah PWM (rangkaian 30 di Modul 3).</p>`),
+      calc: [['rb', 'Resistor basis transistor']],
+    }) },
+    { h: 'Rangkaian 24 — Pengendali heater LM35, Arduino, relai', html: rkSec({
+      apa: 'Kendali suhu <b>umpan balik</b>: LM35 mengukur suhu, Arduino membandingkannya dengan target, relai menyambung atau memutus heater. Heater memakai tegangan AC, jadi relai sekaligus memisahkan sisi Arduino dari sisi AC.',
+      dg: DX.heater(), cap: 'Digambar ulang dari slide 6 bagian kanan: Vout LM35 ke A0, relai dari pin 13.',
+      cara: `<ol><li>LM35 menghasilkan 10 mV untuk tiap °C. Pada 34 °C keluarannya 0,34 V.</li><li>Arduino membaca A0 dan membandingkannya dengan suhu target.</li><li>Suhu di bawah target: relai ON, heater menyala. Suhu tercapai: relai OFF.</li></ol>`,
+      rumus: [['V = 10 mV/°C × T', 'Keluaran LM35'], ['T = kode × (5 / 1024) / 0,01', 'Rumus di program Arduino, resolusinya ≈ 0,49 °C per langkah']],
+      komp: [['LM35', 'Sensor suhu inkubator.'], ['Arduino', 'Pusat pengendali yang membaca suhu dan mengatur kerja relai.'], ['Relai (5 V)', 'Menyambung dan memutus listrik ke heater.'], ['Heater', 'Menghasilkan panas.'], ['Sumber AC', 'Tenaga untuk heater.']],
+      alkes: ['<b>Inkubator bayi dan infant warmer</b>.', '<b>Autoclave dan alat sterilisasi</b>.', '<b>Hematology analyzer</b>: pengatur suhu reagen.', '<b>Blood warmer, water bath, inkubator laboratorium</b> (tambahan).'],
+      note: kor(`<p><b>Relai langsung dari pin 13.</b> Pin Arduino Uno dirancang untuk sekitar 20 mA, batas mutlaknya <a style="color:inherit" href="https://www.gammon.com.au/forum/threads/12737.html">40 mA</a>. Relai 5 V bisa menarik sekitar 90 mA, jadi pin bisa rusak. Skema slide juga tidak memasang dioda di kumparan relai. Perbaikannya:</p><div class="fig">${DX.relaiFix()}<div class="cap">Rb 1 kΩ memberi I<sub>B</sub> = 4,3 mA, cukup untuk relai 90 mA pada β ≥ 21.</div></div><p><b>Fungsi LM35.</b> Slide menulis LM35 "untuk mengatur suhu". LM35 hanya mengukur, yang mengatur adalah Arduino lewat relai dan heater. Karena itu alur "remote/input → Arduino" di slide 10 seharusnya "LM35 → Arduino → relai → heater".</p>`) + luar(`<p>Inkubator nyata wajib punya pengaman suhu yang terpisah dari pengendali utama (rangkaian 32 di Modul 3).</p>`),
+      calc: [['lm35', 'LM35 ke kode ADC'], ['rb', 'Resistor basis transistor']],
+    }) },
+    { h: 'Alat lain yang disebut slide', html: `<p>Slide 9 menyebut infusion dan syringe pump, spirometer dan ventilator, centrifuge, defibrillator dan ECG, hematology analyzer, autoclave, serta pulse oximeter dan heart rate monitor.</p>` + luar(`<p>Kesamaannya ada di <b>blok</b>, bukan seluruh rangkaian: driver transistor dengan dioda (pump, ventilator, centrifuge), kendali suhu dengan relai (autoclave, analyzer), dan sensor yang dibaca mikrokontroler (semuanya).</p>`) },
+  ],
+  mis: [['LM35 mengatur suhu inkubator.', 'LM35 hanya mengukur. Keputusan dibuat Arduino, dieksekusi relai dan heater.'], ['Relai 5 V aman dihubungkan langsung ke pin Arduino karena tegangannya sama.', 'Yang jadi masalah arusnya. Kumparan relai butuh lebih dari kemampuan pin, jadi perlu transistor dan dioda flyback.']],
+  rel: ['g4', 'gband'],
+};
+
+const T_GBAND = {
+  id: 'gband', judul: 'Perbandingan empat rangkaian presentasi', short: 'Perbandingan', badge: 'Rangkuman',
+  lede: 'Keempat kelompok ternyata memakai satu ide yang sama: sinyal kecil mengendalikan beban besar lewat transistor.',
+  sections: [
+    { h: 'Tabel perbandingan', html: `<div class="scroll"><table><thead><tr><th></th><th>Kel. 4 Tensimeter</th><th>Kel. 5 X-ray</th><th>Kel. 7 Pacer CPET</th><th>Kel. 8 Inkubator</th></tr></thead><tbody>
+      <tr><td><b>Otak / pengendali</b></td><td>ATmega328P</td><td>Tombol manual</td><td>Osilator UJT (analog)</td><td>RV1 dan Arduino</td></tr>
+      <tr><td><b>Masukan</b></td><td>Tombol, MPX4250</td><td>Tombol</td><td>RV1</td><td>RV1, LM35</td></tr>
+      <tr><td><b>Transistor</b></td><td>2N2222</td><td>BC547</td><td>BC547 Darlington, BC557</td><td>2N2222</td></tr>
+      <tr><td><b>Beban</b></td><td>Motor pompa</td><td>Relai</td><td>LED dan buzzer</td><td>Blower, heater (relai)</td></tr>
+      <tr><td><b>Dioda</b></td><td>1N4007 (flyback)</td><td>1N4007 (flyback)</td><td>1N4148 (penahan arus balik)</td><td>1N4007 (flyback)</td></tr>
+      <tr><td><b>Keluaran</b></td><td>Angka di LCD</td><td>Kontak relai</td><td>Kedipan dan bunyi</td><td>Aliran udara dan panas</td></tr></tbody></table></div>` },
+    { h: 'Pola yang sama: driver beban', html: `<div class="trio"><div class="mini"><b>Resistor basis</b><span class="u">R3 · R5 · RS · R2</span><p>Selalu ada di antara sinyal kendali dan basis. Tanpa ini arus basis berlebihan.</p></div><div class="mini"><b>Transistor</b><span class="u">saklar sisi bawah</span><p>Emitor ke ground, beban di antara +V dan kolektor.</p></div><div class="mini"><b>Dioda flyback</b><span class="u">hanya beban berkumparan</span><p>Dipasang pada motor, blower, dan relai. LED dan buzzer kecil tidak membutuhkannya.</p></div></div>` },
+    { h: 'Cara menjawab pertanyaan tentang rangkaian apa pun', html: flow([
+      ['Cari sumber dan ground', '<p>Dari mana arus masuk dan ke mana kembali.</p>'],
+      ['Cari beban', '<p>Motor, LED, relai, heater. Itulah tujuan rangkaian.</p>'],
+      ['Cari yang mengendalikan beban', '<p>Transistor, relai, atau IC, lalu apa yang memberi sinyal ke sana.</p>'],
+      ['Cek pelindungnya', '<p>Resistor pembatas, dioda flyback, sekering, pull-down.</p>'],
+      ['Sebut alkesnya', '<p>Alat mana yang punya beban atau sensor sejenis.</p>'],
+    ]) },
+  ],
+  diskusi: ['Jika blower inkubator diganti kendali dari Arduino, komponen mana dari rangkaian Kelompok 4 yang bisa langsung dipakai?', 'Mengapa pacer CPET tidak memerlukan dioda flyback, sedangkan tiga rangkaian lain memerlukannya?'],
+  rel: ['g4', 'g5', 'g7', 'g8'],
+};
+
+/* ----- Modul 3: rangkaian lain (di luar presentasi) ----- */
+const LUAR3 = '<div class="note info"><b class="nt">Bukan dari slide</b><p>Topik ini disusun dari teori elektronika umum, tidak dari presentasi kelas. Angka pada contoh hanya untuk latihan.</p></div>';
+const simbol = [
+  ['Resistor (gaya ANSI)', 'R', SY(RK.rH(10, 32), 'resistor zigzag'), 'Membatasi arus, membagi tegangan'],
+  ['Resistor (gaya IEC)', 'R', SY(RK.w('M10 32h14M24 24h32v16h-32zM56 32h14'), 'resistor kotak'), 'Sama saja; dipakai Proteus'],
+  ['Potensiometer', 'RV', SY(RK.w('M10 40h14M24 32h32v16h-32zM56 40h14') + RK.arr(40, 10, 40, 31), 'potensiometer'), 'Resistor yang bisa diatur'],
+  ['Kapasitor', 'C', SY(RK.cH(10, 32), 'kapasitor'), 'Menyimpan muatan, meratakan, pewaktu'],
+  ['Dioda', 'D', SY(RK.dH(20, 32), 'dioda'), 'Arus satu arah, dari segitiga ke garis'],
+  ['LED', 'D', SY(RK.dH(20, 36) + RK.arr(38, 24, 48, 12, 'w acc') + RK.arr(48, 24, 58, 12, 'w acc'), 'LED'), 'Dioda pemancar cahaya'],
+  ['Transistor NPN', 'Q', SY(RK.npn(18, 32), 'transistor NPN'), 'Panah emitor keluar'],
+  ['Transistor PNP', 'Q', SY(RX.pnpR(62, 32), 'transistor PNP'), 'Panah emitor masuk'],
+  ['MOSFET kanal N', 'Q', SY(RX.nmos(18, 32), 'MOSFET kanal N'), 'Saklar yang dikendalikan tegangan gate'],
+  ['Relai (kumparan)', 'K / RL', SY(RX.coil(40, 2), 'kumparan relai'), 'Kumparan penggerak kontak'],
+  ['Saklar / kontak NO', 'S / SW', SY(RK.sw(10, 32), 'saklar normally open'), 'Terbuka saat diam'],
+  ['Kontak NC', 'S / SW', SY(RX.ncH(10, 32), 'kontak normally closed'), 'Tertutup saat diam'],
+  ['Motor', 'M', SY(RK.motor(40, 2), 'motor'), 'Pompa, blower, penggerak'],
+  ['Lampu', 'H / LP', SY(RX.lamp(40, 2), 'lampu'), 'Indikator'],
+  ['Baterai / sumber DC', 'BAT', SY(RX.bat(40, 2), 'baterai'), 'Garis panjang = kutub positif'],
+  ['Sumber AC', 'V', SY(RX.ac(40, 2), 'sumber AC'), 'Jala-jala 220 V, 50 Hz'],
+  ['Ground', 'GND', SY(RK.gnd(40, 20), 'ground'), 'Titik acuan 0 V'],
+];
+
+const X_SIMBOL = {
+  id: 'xsimbol', judul: 'Simbol dan aturan menggambar skema', short: 'Simbol & aturan gambar', badge: 'Tambahan',
+  lede: 'Dasar mata kuliahnya: membaca simbol dan menggambar skema yang rapi, supaya semua rangkaian di modul ini bisa kamu baca dan gambar ulang.',
+  sections: [
+    { h: 'Simbol yang dipakai di modul ini', html: LUAR3 + `<div class="scroll"><table><thead><tr><th>Simbol</th><th>Nama</th><th>Kode</th><th>Ingat</th></tr></thead><tbody>${simbol.map(s => `<tr><td>${s[2]}</td><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[3]}</td></tr>`).join('')}</tbody></table></div><p>Kode yang sering muncul lagi: <b>U</b> untuk IC (U1 = ATmega328P, LM35), <b>BUZ</b> untuk buzzer, <b>LCD</b> untuk layar. Kode bisa sedikit berbeda antar standar dan software.</p>` },
+    { h: 'Dua gaya simbol resistor', html: `<p>Skema Kelompok 7 memakai resistor <b>zigzag</b> (kebiasaan Amerika, ANSI/IEEE), sedangkan tangkapan layar Proteus di Kelompok 4, 5, dan 8 memakai <b>kotak</b> (IEC). Keduanya benar. Yang salah adalah mencampur dua gaya dalam satu gambar.</p>` },
+    { h: 'Aturan menggambar skema', html: flow([
+      ['Arah baca', '<p>Sinyal mengalir dari kiri (masukan) ke kanan (keluaran).</p>'],
+      ['Posisi tegangan', '<p>+V di atas, ground di bawah. Arus terbaca dari atas ke bawah.</p>'],
+      ['Garis', '<p>Hanya horizontal dan vertikal, sesedikit mungkin persilangan.</p>'],
+      ['Titik sambungan', '<p>Ada titik berarti tersambung. Dua garis bersilangan tanpa titik berarti <b>tidak</b> tersambung.</p>'],
+      ['Label', '<p>Tiap komponen punya kode unik dan nilai, misalnya R3 1 kΩ. Tulis di sisi yang sama secara konsisten.</p>'],
+      ['Kepala gambar (etiket)', '<p>Judul, nama dan NIM, tanggal, nomor gambar, dan skala bila perlu. Skema rangkaian umumnya tidak berskala.</p>'],
+    ]) },
+    { h: 'Jenis gambar', html: `<div class="trio"><div class="mini"><b>Diagram blok</b><p>Hanya fungsi dan alurnya. Contoh: diagram blok pacer CPET.</p></div><div class="mini"><b>Skema (schematic)</b><p>Semua komponen dan sambungan listrik dengan simbol. Letaknya tidak sama dengan letak fisik.</p></div><div class="mini"><b>Diagram pengawatan / PCB</b><p>Letak dan jalur kabel sebenarnya, untuk perakitan.</p></div></div>` },
+  ],
+  mis: [['Dua garis yang bersilangan pasti tersambung.', 'Tersambung hanya jika ada titik sambungan.'], ['Letak komponen di skema sama dengan letaknya di papan rangkaian.', 'Skema menunjukkan hubungan listrik, bukan posisi fisik.']],
+  rel: ['xdaya', 'xcari'],
+};
+
+const X_DAYA = {
+  id: 'xdaya', judul: 'Catu daya dan baterai cadangan', short: 'Catu daya', badge: '2 rangkaian',
+  lede: 'Hampir semua alkes punya dua rangkaian ini: pengubah listrik PLN menjadi DC stabil, dan pemindah ke baterai saat listrik padam.',
+  sections: [
+    { h: 'Rangkaian 25 — Catu daya linear 5 V', html: LUAR3 + rkSec({
+      apa: 'Rangkaian ini mengubah 220 V AC menjadi 5 V DC yang stabil untuk mikrokontroler dan sensor. Tahapannya: turunkan, searahkan, ratakan, stabilkan.',
+      dg: DX.psu(), cap: 'Garis ground dari jembatan bersilangan dengan kabel sekunder tanpa titik, jadi tidak tersambung.',
+      cara: `<ol><li><b>Trafo</b> menurunkan 220 V menjadi misalnya 9 V AC, sekaligus mengisolasi pasien dan pengguna dari jala-jala.</li><li><b>Jembatan 4 dioda</b> menyearahkan kedua setengah gelombang. Selalu ada dua dioda yang menghantar.</li><li><b>C1</b> meratakan tegangan, sisa naik-turunnya disebut <i>ripple</i> (100 Hz untuk PLN 50 Hz).</li><li><b>7805</b> menjaga keluaran tetap 5 V selama masukannya cukup tinggi, umumnya minimal sekitar 7 V.</li></ol>`,
+      rumus: [['V<sub>puncak</sub> = V<sub>rms</sub> × √2 − 2 × 0,7', 'Tegangan di C1 tanpa beban'], ['V<sub>ripple</sub> ≈ I / (2 · f · C)', 'f = 50 Hz, penyearah gelombang penuh'], ['P<sub>7805</sub> = (V<sub>masuk</sub> − 5) × I', 'Daya yang terbuang sebagai panas']],
+      komp: [['Trafo step-down', 'Menurunkan tegangan dan mengisolasi.'], ['Jembatan dioda (4 × 1N4007)', 'Mengubah AC menjadi DC berdenyut.'], ['C1 (elektrolit besar, mis. 2200 µF)', 'Meratakan tegangan.'], ['IC 7805', 'Regulator: menahan keluaran di 5 V.'], ['C2 (100 nF)', 'Meredam gangguan cepat, dipasang dekat regulator.']],
+      alkes: ['<b>Hampir semua alkes yang dicolok ke PLN</b>, misalnya nebulizer, analyzer, dan inkubator. Alat modern sering memakai versi switching (SMPS) yang lebih kecil dan efisien.'],
+      calc: [['psu', 'Catu daya: puncak, ripple, panas']],
+    }) },
+    { h: 'Rangkaian 26 — Pemindah baterai dengan dioda (diode-OR)', html: rkSec({
+      apa: 'Dua sumber digabung lewat dioda. Sumber dengan tegangan lebih tinggi otomatis memberi arus, jadi saat adaptor dicabut baterai langsung mengambil alih tanpa jeda.',
+      dg: DX.dor(), cap: 'Adaptor 12 V lebih tinggi dari baterai, jadi D2 tidak menghantar selama adaptor terpasang.',
+      cara: `<ul><li>Adaptor terpasang: titik gabung ≈ 12 − 0,7 = 11,3 V. D2 mati karena anodanya hanya 11,1 V.</li><li>Listrik padam: D1 mati, D2 menghantar, titik gabung ≈ 11,1 − 0,7 = 10,4 V.</li></ul>`,
+      rumus: [['V<sub>beban</sub> = maks(V<sub>adaptor</sub>, V<sub>baterai</sub>) − V<sub>D</sub>', 'V<sub>D</sub> ≈ 0,7 V silikon, lebih kecil pada Schottky']],
+      komp: [['D1', 'Menyalurkan arus adaptor dan mencegah baterai mengalir balik ke adaptor.'], ['D2', 'Menyalurkan arus baterai dan mencegah adaptor mengisi baterai tanpa kendali.'], ['Baterai', 'Sumber cadangan. Pengisiannya butuh rangkaian charger sendiri.']],
+      alkes: ['<b>Infusion pump dan syringe pump</b>.', '<b>Patient monitor transport</b>.', '<b>Ventilator portabel dan defibrillator</b>.', 'Alat nyata sering memakai MOSFET (<i>ideal diode</i>) agar rugi tegangan lebih kecil.'],
+    }) },
+  ],
+  mis: [['Setelah penyearah jembatan, tegangan sudah rata.', 'Masih berdenyut. Kapasitor perata dan regulator yang membuatnya stabil.'], ['7805 bisa menghasilkan 5 V dari masukan 5 V.', 'Regulator linear butuh selisih tegangan, umumnya masukan minimal sekitar 7 V.']],
+  rel: ['xsimbol', 'xpanas'],
+};
+
+const X_WAKTU = {
+  id: 'xwaktu', judul: 'Pewaktu IC 555', short: 'Timer 555', badge: '2 rangkaian',
+  lede: 'IC 555 adalah cara paling umum membuat pulsa berulang atau tunda waktu. Cocok dibandingkan dengan osilator UJT kelompokmu.',
+  sections: [
+    { h: 'Rangkaian 27 — 555 astabil (pulsa berulang)', html: LUAR3 + rkSec({
+      apa: 'Mode <b>astabil</b> tidak punya keadaan diam. Keluarannya HIGH dan LOW bergantian terus, seperti pacer CPET.',
+      dg: DX.astabil(), cap: 'Pin 8 dan 4 ke Vcc, pin 1 ke ground. Pin 5 biasanya diberi 10 nF ke ground (tidak digambar).',
+      cara: `<ul><li>C terisi lewat RA + RB sampai ⅔ Vcc: OUT HIGH.</li><li>Pada ⅔ Vcc, pin 7 terhubung ke ground. C kosong lewat RB sampai ⅓ Vcc: OUT LOW. Lalu berulang.</li><li>Karena ambangnya berupa pecahan Vcc, frekuensi hampir tidak terpengaruh tegangan catu.</li></ul>`,
+      rumus: [['f = 1,44 / ((RA + 2RB) · C)', 'Frekuensi'], ['t<sub>HIGH</sub> = 0,693 (RA + RB) C, t<sub>LOW</sub> = 0,693 · RB · C', 'Lama HIGH selalu lebih panjang dari LOW']],
+      komp: [['IC 555', 'Membandingkan tegangan C dengan ⅓ dan ⅔ Vcc, lalu membalik keluaran.'], ['RA', 'Jalur pengisian dari Vcc; tidak boleh nol karena pin 7 akan menghubungsingkat Vcc.'], ['RB', 'Jalur pengisian sekaligus pengosongan.'], ['C', 'Kapasitor timing.'], ['Transistor di OUT (opsional)', 'Bila beban lebih besar dari kemampuan 555.']],
+      alkes: ['<b>TENS sederhana</b>: pembangkit pulsa.', '<b>Alarm bunyi putus-putus</b> pada alat bantu.', '<b>Metronom dan pemandu irama</b>: pengganti osilator UJT.'],
+      calc: [['astabil', '555 astabil']],
+    }) },
+    { h: 'Rangkaian 28 — 555 monostabil (tunda waktu)', html: rkSec({
+      apa: 'Mode <b>monostabil</b> punya satu keadaan diam (LOW). Satu tekanan tombol menghasilkan satu pulsa HIGH dengan lama tertentu, lalu kembali diam.',
+      dg: DX.mono(), cap: 'Garis pin 2 menyilang garis pin 7 tanpa titik: tidak tersambung.',
+      cara: `<ol><li>Tombol ditekan sebentar: pin 2 turun di bawah ⅓ Vcc, OUT menjadi HIGH.</li><li>C terisi lewat R sampai ⅔ Vcc.</li><li>OUT kembali LOW, C dikosongkan, menunggu pemicu berikutnya.</li></ol><p>Tombol harus dilepas sebelum waktunya habis. Jika terus ditekan, OUT tetap HIGH.</p>`,
+      rumus: [['t = 1,1 · R · C', 'Lama keluaran HIGH']],
+      komp: [['IC 555', 'Pengatur waktu.'], ['R dan C', 'Menentukan lama pulsa.'], ['Pull-up 10 kΩ', 'Menjaga pin 2 HIGH saat tombol dilepas.'], ['Tombol', 'Pemicu.']],
+      alkes: ['<b>Nebulizer dan alat terapi sederhana</b>: mati otomatis setelah waktu habis.', '<b>Lampu UV sterilisasi</b>: pembatas waktu.', '<b>Dental curing light</b>: lama penyinaran. Alat modern memakai mikrokontroler.'],
+      calc: [['mono', '555 monostabil']],
+    }) },
+    { h: 'UJT, 555, atau mikrokontroler?', html: `<div class="scroll"><table><thead><tr><th></th><th>Osilator UJT</th><th>555</th><th>Mikrokontroler</th></tr></thead><tbody><tr><td><b>Komponen</b></td><td>Banyak, UJT sulit dicari</td><td>1 IC + 3 komponen</td><td>1 chip + program</td></tr><tr><td><b>Bentuk keluaran</b></td><td>Pulsa sempit, perlu diperpanjang</td><td>Persegi, siap pakai</td><td>Bebas</td></tr><tr><td><b>Ketepatan</b></td><td>Tergantung UJT dan RC</td><td>Tergantung RC</td><td>Tergantung kristal, paling tepat</td></tr></tbody></table></div>` },
+  ],
+  mis: [['555 astabil butuh tombol untuk mulai setiap pulsa.', 'Astabil berjalan sendiri. Yang butuh pemicu adalah monostabil.'], ['Duty cycle 555 astabil standar bisa di bawah 50%.', 'Pengisian lewat RA + RB selalu lebih lama dari pengosongan lewat RB, jadi selalu di atas 50% tanpa komponen tambahan.']],
+  rel: ['xgerak', 'xcari'],
+};
+
+const X_GERAK = {
+  id: 'xgerak', judul: 'Pengendali motor dan cahaya', short: 'H-bridge & PWM', badge: '2 rangkaian',
+  lede: 'Lanjutan dari transistor sebagai saklar: membalik arah motor dengan H-bridge, dan mengatur kecepatan atau kecerahan dengan PWM.',
+  sections: [
+    { h: 'Rangkaian 29 — H-bridge', html: LUAR3 + rkSec({
+      apa: '<b>H-bridge</b> memakai empat saklar elektronik berbentuk huruf H dengan motor di tengahnya. Dengan memilih pasangan saklar yang ON, arah arus motor bisa dibalik.',
+      dg: DX.hb(), cap: 'Q1–Q4 adalah transistor atau MOSFET, digambar sebagai saklar agar mudah dibaca. Tiap saklar punya dioda flyback.',
+      cara: `<div class="scroll"><table><thead><tr><th>ON</th><th>Hasil</th></tr></thead><tbody><tr><td>Q1 + Q4</td><td>Motor maju</td></tr><tr><td>Q3 + Q2</td><td>Motor mundur</td></tr><tr><td>Q2 + Q4</td><td>Rem (kedua ujung motor ke ground)</td></tr><tr><td>Q1 + Q2 atau Q3 + Q4</td><td><b>Dilarang:</b> +V hubung singkat ke ground</td></tr></tbody></table></div>`,
+      komp: [['Q1, Q3', 'Saklar sisi atas, menghubungkan motor ke +V.'], ['Q2, Q4', 'Saklar sisi bawah, menghubungkan motor ke ground.'], ['4 dioda flyback', 'Jalan arus kumparan saat saklar berpindah.'], ['Driver / jeda (dead time)', 'Mencegah saklar atas dan bawah di sisi yang sama ON bersamaan.']],
+      alkes: ['<b>Syringe pump dan infusion pump</b>: motor maju dan mundur (motor stepper memakai dua H-bridge).', '<b>Tempat tidur pasien elektrik</b>: naik dan turun.', '<b>Defibrillator bifasik</b>: membalik arah arus kejut, dengan saklar tegangan tinggi.'],
+    }) },
+    { h: 'Rangkaian 30 — PWM dengan MOSFET', html: rkSec({
+      apa: '<b>PWM</b> (Pulse Width Modulation) menyalakan dan mematikan beban sangat cepat. Yang diatur adalah persentase waktu ON (<b>duty cycle</b>), sehingga daya rata-rata berubah tanpa banyak panas terbuang di transistor.',
+      dg: DX.pwm(), cap: 'Untuk motor atau blower, ganti LED dan R dengan motor, lalu tambahkan dioda flyback.',
+      cara: `<ul><li>Gate HIGH: MOSFET ON, LED menyala penuh. Gate LOW: MOSFET OFF.</li><li>Mata melihat rata-ratanya, jadi duty 30% tampak redup dan 70% tampak terang.</li><li>Resistor 10 kΩ menahan gate di LOW saat mikrokontroler baru menyala.</li></ul>`,
+      rumus: [['V<sub>rata-rata</sub> = D × V', 'D = duty cycle, 0 sampai 1'], ['P<sub>MOSFET</sub> = I² × R<sub>DS(on)</sub>', 'Panas saat ON, jauh lebih kecil daripada mode linear']],
+      komp: [['MOSFET kanal N (tipe logic-level)', 'Saklar cepat yang dikendalikan tegangan, hampir tanpa arus gate.'], ['Rg', 'Membatasi arus sesaat saat gate diisi.'], ['Resistor 10 kΩ gate ke ground', 'Pull-down.'], ['R seri', 'Membatasi arus LED.']],
+      alkes: ['<b>Fototerapi bayi LED biru</b>: mengatur intensitas.', '<b>Lampu operasi dan lampu periksa LED</b>: peredup.', '<b>Blower inkubator dan CPAP</b>: mengatur kecepatan.'],
+      calc: [['pwm', 'PWM dan panas MOSFET']],
+    }) },
+  ],
+  mis: [['PWM menurunkan tegangan puncak ke beban.', 'Tegangan puncaknya tetap. Yang berubah adalah lama ON, sehingga rata-ratanya turun.'], ['Semua kombinasi saklar H-bridge aman.', 'Dua saklar di sisi yang sama tidak boleh ON bersamaan karena menghubungsingkat catu daya.']],
+  rel: ['xwaktu', 'xpanas'],
+};
+
+const X_PANAS = {
+  id: 'xpanas', judul: 'Kendali heater 220 V dan pengamannya', short: 'Heater & pengaman', badge: '2 rangkaian',
+  lede: 'Rangkaian untuk beban AC besar seperti heater, plus pengaman yang tetap bekerja meskipun mikrokontrolernya rusak.',
+  sections: [
+    { h: 'Rangkaian 31 — Optotriac dan TRIAC (relai tanpa kontak)', html: LUAR3 + rkSec({
+      apa: '<b>TRIAC</b> adalah saklar semikonduktor untuk arus AC. <b>Optotriac</b> memicunya lewat cahaya, jadi tidak ada hubungan listrik antara mikrokontroler dan 220 V. Gabungan keduanya adalah isi dari <b>solid state relay (SSR)</b> AC.',
+      dg: DX.opto(), cap: 'Garis putus-putus adalah batas isolasi: hanya cahaya yang lewat.',
+      cara: `<ol><li>Pin HIGH: LED di dalam optotriac menyala.</li><li>Cahayanya mengaktifkan triac kecil di sisi 220 V, yang memicu gate TRIAC utama.</li><li>TRIAC menghantar sampai arus AC melewati nol, lalu harus dipicu lagi. Karena itu ia mudah dimatikan pada AC.</li></ol>`,
+      rumus: [['R = (V<sub>pin</sub> − V<sub>F</sub>) / I<sub>LED</sub> = (5 − 1,2) / 15 mA ≈ 253 Ω', 'Dipilih 220 Ω, arusnya ≈ 17 mA'], ['P = V² / R<sub>heater</sub>', 'Daya heater']],
+      komp: [['Optotriac (mis. seri MOC30xx)', 'Isolasi dan pemicu.'], ['TRIAC', 'Saklar beban AC, butuh pendingin untuk arus besar.'], ['Resistor 220 Ω', 'Membatasi arus LED optotriac.'], ['Resistor 330 Ω', 'Membatasi arus gate.'], ['Heater', 'Beban.']],
+      alkes: ['<b>Inkubator bayi dan infant warmer</b>.', '<b>Autoclave, oven sterilisasi, water bath</b>.', '<b>Hemodialisis</b>: pemanas cairan.'],
+      note: `<div class="note koreksi"><b class="nt">Keselamatan</b><p>Sisi kanan rangkaian bertegangan 220 V. Simulasikan saja di Proteus, jangan dirakit tanpa pendamping.</p></div>`,
+      calc: [['heater', 'Daya dan arus heater']],
+    }) },
+    { h: 'Relai atau TRIAC?', html: `<div class="two"><div class="mini"><b>Relai</b><p>Murah, isolasi jelas, bisa AC dan DC. Kontaknya aus, berbunyi, dan lambat.</p></div><div class="mini"><b>TRIAC / SSR</b><p>Senyap, cepat, awet untuk ON-OFF sering. Panas, ada arus bocor kecil, tipe ini hanya untuk AC.</p></div></div>` },
+    { h: 'Rangkaian 32 — Pengaman suhu berlapis', html: rkSec({
+      apa: 'Kontak relai bisa lengket dan TRIAC bisa rusak dalam keadaan menghantar, sehingga heater menyala terus. Karena itu dipasang <b>termostat pengaman</b> dan <b>sekering</b> secara <b>seri</b>, terpisah dari mikrokontroler.',
+      dg: DX.aman(), cap: 'Semua seri: cukup satu yang terbuka, heater mati.',
+      cara: `<ul><li>Normal: sekering utuh, termostat tertutup (NC), relai atau SSR mengatur heater.</li><li>Suhu berlebih: termostat membuka sendiri secara mekanis, tanpa menunggu program.</li><li>Arus berlebih: sekering putus.</li></ul>`,
+      komp: [['Sekering', 'Memutus saat hubung singkat atau arus berlebih.'], ['Termostat pengaman (NC)', 'Membuka pada suhu batas, bekerja tanpa mikrokontroler.'], ['Relai / SSR', 'Kendali suhu harian.'], ['Heater', 'Beban.']],
+      alkes: ['<b>Inkubator bayi dan infant warmer</b>.', '<b>Autoclave</b>.', '<b>Blood warmer</b>.'],
+    }) },
+  ],
+  mis: [['Pengaman suhu cukup dibuat di program mikrokontroler.', 'Jika mikrokontroler hang atau relai lengket, program tidak menolong. Perlu pengaman terpisah secara fisik.'], ['TRIAC cocok untuk memutus beban DC.', 'Pada DC arus tidak pernah melewati nol, jadi TRIAC tetap ON setelah dipicu.']],
+  rel: ['xdaya', 'xgerak'],
+};
+
+const X_PANTAU = {
+  id: 'xpantau', judul: 'Sensor tetes infus dan nurse call', short: 'Tetes infus & nurse call', badge: '2 rangkaian',
+  lede: 'Dua rangkaian yang ada di hampir setiap ruang rawat: penghitung tetesan infus dan tombol panggil perawat.',
+  sections: [
+    { h: 'Rangkaian 33 — Sensor tetes infus', html: LUAR3 + rkSec({
+      apa: 'LED inframerah menyinari <b>fototransistor</b> dari seberang ruang tetes. Setiap tetes menghalangi cahaya sesaat dan menghasilkan satu pulsa yang dihitung mikrokontroler.',
+      dg: DX.tetes(), cap: 'Fototransistor: basisnya dikendalikan cahaya, bukan kabel.',
+      cara: `<ol><li>Tidak ada tetes: fototransistor kena cahaya, ON, kolektornya LOW.</li><li>Tetes lewat: cahaya terhalang, fototransistor OFF, R2 menarik kolektor ke HIGH.</li><li>Komparator membandingkan dengan Vref dan mengeluarkan pulsa bersih. Mikrokontroler mengukur jarak antarpulsa.</li></ol>`,
+      rumus: [['mL/jam = tetes/menit × 60 / faktor tetes', 'Faktor tetes set makro umumnya 20 tetes/mL, mikro 60 tetes/mL']],
+      komp: [['LED IR + R1', 'Sumber cahaya dan pembatas arusnya.'], ['Fototransistor', 'Mengubah cahaya menjadi arus kolektor.'], ['R2', 'Mengubah arus menjadi tegangan (pull-up).'], ['Komparator + Vref', 'Mengubah sinyal menjadi HIGH/LOW yang tegas.'], ['Mikrokontroler', 'Menghitung laju tetes dan memberi alarm bila berhenti.']],
+      alkes: ['<b>Infusion pump</b> dan <b>drip monitor</b>.', '<b>Prinsip yang sama:</b> sensor posisi dan pintu, pendeteksi gelembung optik, penghitung putaran centrifuge.'],
+      calc: [['tetes', 'Laju infus']],
+    }) },
+    { h: 'Rangkaian 34 — Nurse call dengan relai pengunci', html: rkSec({
+      apa: 'Pasien cukup menekan tombol sekali, lampu tetap menyala sampai perawat datang dan menekan tombol batal. Relai "mengunci dirinya sendiri" (<i>self-holding</i>) lewat kontaknya.',
+      dg: DX.panggil(), cap: 'Kontak K1 paralel dengan tombol panggil S1.',
+      cara: `<ol><li>S1 ditekan: arus mengalir ke kumparan K1, lampu, dan buzzer.</li><li>Kontak K1 menutup dan menggantikan S1. Tombol dilepas, arus tetap mengalir.</li><li>S2 (NC) ditekan: jalur terputus, K1 lepas, semuanya mati dan kembali siap.</li></ol>`,
+      komp: [['S1 (NO)', 'Tombol panggil di tempat tidur.'], ['S2 (NC)', 'Tombol batal untuk perawat.'], ['Relai K1', 'Kumparan plus kontak pengunci, berfungsi sebagai memori satu bit.'], ['Dioda', 'Flyback untuk kumparan K1.'], ['Lampu dan buzzer', 'Penanda di pintu kamar atau pos perawat.']],
+      alkes: ['<b>Sistem nurse call</b> versi dasar. Sistem modern memakai jaringan.', '<b>Tombol start-stop alat bermotor</b>: autoclave, centrifuge, kompresor dental. Pola ini sama dengan rangkaian DOL di Instalasi Listrik.'],
+    }) },
+  ],
+  mis: [['Kontak pengunci dipasang seri dengan tombol panggil.', 'Harus paralel, supaya arus punya jalan lain setelah tombol dilepas.'], ['Tetes infus menambah cahaya yang diterima sensor.', 'Pada susunan ini tetes menghalangi atau membelokkan cahaya, jadi cahaya yang diterima berkurang.']],
+  rel: ['xwaktu', 'xcari'],
+};
+
+const X_CARI = {
+  id: 'xcari', judul: 'Cari rangkaian menurut alat kesehatan', short: 'Cari menurut alat', badge: 'Rangkuman',
+  lede: 'Daftar untuk menjawab "alat ini isinya rangkaian apa saja?". Nomor merujuk ke rangkaian 1–34 di ketiga modul.',
+  sections: [
+    { h: 'Daftar 34 rangkaian', html: `<div class="two"><div class="mini"><b>Modul 1 (1–15)</b><p>1 penguat instrumentasi, 2 filter RC, 3 notch, 4 driver LED, 5 TIA, 6 filter + penguat, 7 pembagi NTC, 8 Wheatstone, 9 komparator dan ADC, 10 sensor tekanan, 11 INA IC, 12 driver pompa/katup, 13 penaik tegangan, 14 pengisian RC, 15 RLC.</p></div><div class="mini"><b>Modul 2 (16–24)</b><p>16 pull-up/pull-down, 17 driver pompa 2N2222, 18 MPX4250 + ADC + LCD, 19 saklar relai, 20 tabung sinar-X, 21 osilator UJT, 22 Darlington, 23 blower, 24 heater LM35.</p></div><div class="mini"><b>Modul 3 (25–34)</b><p>25 catu daya, 26 baterai cadangan, 27 555 astabil, 28 555 monostabil, 29 H-bridge, 30 PWM, 31 optotriac + TRIAC, 32 pengaman suhu, 33 sensor tetes, 34 nurse call.</p></div></div>` },
+    { h: 'Alat kesehatan dan rangkaian di dalamnya', html: LUAR3 + `<div class="scroll"><table><thead><tr><th>Alat</th><th>Rangkaian</th><th>Kenapa</th></tr></thead><tbody>${[
+      ['Tensimeter digital', '10, 11, 12, 16, 17, 18', 'Sensor tekanan, pompa, katup, tombol, layar'],
+      ['EKG / patient monitor', '1, 2, 3, 9, 22, 25, 26', 'Sinyal kecil, dengung 50 Hz, alarm, baterai'],
+      ['Pulse oximeter', '2, 4, 5, 6, 22', 'LED, fotodioda, beep'],
+      ['Inkubator bayi', '7, 9, 23, 24, 25, 31, 32', 'Ukur suhu, blower, heater, pengaman'],
+      ['Infusion / syringe pump', '10, 22, 26, 29, 33', 'Oklusi, alarm, baterai, motor, tetes'],
+      ['Defibrillator', '13, 14, 15, 26, 29', 'Tegangan tinggi, kapasitor, bifasik'],
+      ['Mesin rontgen', '13, 19, 20', 'Tegangan tinggi, tabung, saklar kendali'],
+      ['Ventilator / CPAP', '10, 12, 23, 26, 30', 'Tekanan, katup, blower'],
+      ['Autoclave', '19, 24, 31, 32, 34', 'Heater, pengaman, start-stop'],
+      ['Fototerapi bayi', '4, 25, 28, 30', 'LED biru, pengatur intensitas, timer'],
+      ['TENS / stimulator', '13, 21, 27', 'Pulsa berulang dan trafo step-up'],
+      ['Centrifuge', '17, 28, 30, 33, 34', 'Motor, timer, kecepatan, sensor putaran'],
+      ['Sepeda ergometer CPET', '21, 22', 'Pemandu irama'],
+      ['Nurse call', '19, 34', 'Relai pengunci'],
+    ].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Ini rangkaian dasar yang mewakili fungsinya. Isi alat nyata berbeda-beda menurut pabrik.</p>` },
+  ],
+  diskusi: ['Pilih satu alat di tabel, lalu gambar diagram bloknya memakai nomor rangkaian yang sesuai.', 'Alat mana yang menurutmu paling membutuhkan rangkaian 26, dan apa akibatnya jika tidak ada?'],
+  rel: ['xsimbol', 'xpantau'],
+};
+
+const KUIS_2 = [
+  { id: 'm2q1', t: 'g4', q: 'Metode yang dipakai tensimeter digital Kelompok 4 untuk mengukur tekanan darah adalah…', o: ['Osilometrik', 'Auskultasi', 'Doppler', 'Fotopletismografi'], k: 0, p: 'Sensor membaca getaran (osilasi) denyut saat tekanan manset diturunkan bertahap.' },
+  { id: 'm2q2', t: 'g4', q: 'Fungsi R2 10 kΩ pada tombol start adalah…', o: ['Membatasi arus motor pompa', 'Mengatur kontras LCD', 'Menguatkan sinyal sensor', 'Pull-down, menjaga logika LOW saat tombol dilepas'], k: 3, p: 'Tanpa R2, pin PD2 mengambang dan bisa terbaca acak.' },
+  { id: 'm2q3', t: 'g4', q: 'Mengapa RESET ATmega328P diberi resistor pull-up?', o: ['RESET aktif saat HIGH, jadi harus dijaga LOW', 'Agar ADC lebih teliti', 'RESET aktif saat LOW, jadi harus dijaga HIGH', 'Untuk menyalakan pompa'], k: 2, p: 'R1 10 kΩ menahan RESET di HIGH agar mikrokontroler tidak me-reset sendiri.' },
+  { id: 'm2q4', t: 'g4', q: 'Arus basis 2N2222 lewat R3 = 1 kΩ dari pin 5 V (V_BE 0,7 V) adalah…', o: ['5 mA', '4,3 mA', '0,43 mA', '43 mA'], k: 1, p: 'I_B = (5 − 0,7) / 1000 = 4,3 mA.' },
+  { id: 'm2q5', t: 'g4', q: 'Komponen yang melindungi 2N2222 saat motor pompa dimatikan adalah…', o: ['Resistor R1', 'Dioda 1N4007', 'Potensiometer RV1', 'LCD LM016L'], k: 1, p: 'Dioda memberi jalan bagi arus kumparan motor sehingga tidak timbul lonjakan tegangan.' },
+  { id: 'm2q6', t: 'g4', q: 'Mengapa MPX4250 kurang cocok untuk tensimeter nyata?', o: ['Rentangnya 0–250 kPa, jauh lebih lebar dari kebutuhan manset', 'Tidak menghasilkan tegangan', 'Hanya bisa mengukur suhu', 'Harus dipasang ke 220 V'], k: 0, p: '250 kPa ≈ 1.875 mmHg, sedangkan manset hanya butuh sekitar 300 mmHg. Resolusinya jadi kasar.' },
+  { id: 'm2q7', t: 'g4', q: 'Tekanan darah 135/75 mmHg termasuk kategori…', o: ['Normal', 'Meningkat', 'Hipertensi tahap 2', 'Hipertensi tahap 1'], k: 3, p: 'Hipertensi tahap 1: sistolik 130–139 ATAU diastolik 80–89. Cukup salah satu.' },
+  { id: 'm2q8', t: 'g5', q: 'Pada slide Kelompok 5, rangkaian Proteus yang ditampilkan sebenarnya adalah…', o: ['Penguat instrumentasi', 'Generator tegangan tinggi', 'Transistor sebagai saklar relai', 'Osilator UJT'], k: 2, p: 'Judul gambarnya "Analysing-Transistor as a switch Example": BC547, R5, relai, dan dioda 1N4007.' },
+  { id: 'm2q9', t: 'g5', q: 'Dengan R5 = 10 MΩ dan baterai 5 V, arus basis BC547 adalah sekitar…', o: ['0,43 mA', '4,3 mA', '0,43 µA', '43 µA'], k: 2, p: '(5 − 0,7) / 10.000.000 = 0,43 µA, terlalu kecil untuk mengaktifkan relai.' },
+  { id: 'm2q10', t: 'g5', q: 'Bagian tabung sinar-X yang memancarkan elektron adalah…', o: ['Anoda', 'Filamen katoda', 'Kolimator', 'Rumah tabung'], k: 1, p: 'Filamen katoda dipanaskan hingga melepaskan elektron.' },
+  { id: 'm2q11', t: 'g5', q: 'Parameter yang menentukan energi dan daya tembus sinar-X adalah…', o: ['kVp', 'mAs', 'Waktu pajanan', 'Ukuran kolimator'], k: 0, p: 'kVp adalah tegangan puncak tabung. mAs menentukan jumlah foton.' },
+  { id: 'm2q12', t: 'g5', q: 'Pajanan 100 mA selama 0,2 s menghasilkan…', o: ['500 mAs', '2 mAs', '200 mAs', '20 mAs'], k: 3, p: 'mAs = 100 × 0,2 = 20 mAs.' },
+  { id: 'm2q13', t: 'g5', q: 'Tulang tampak putih pada radiograf karena…', o: ['Memancarkan cahaya', 'Meneruskan semua foton', 'Memantulkan sinar-X ke tabung', 'Menyerap lebih banyak foton'], k: 3, p: 'Sedikit foton mencapai detektor di belakang tulang, sehingga area itu terang.' },
+  { id: 'm2q14', t: 'g5', q: 'Fungsi grid anti-hambur adalah…', o: ['Menaikkan tegangan tabung', 'Memutar anoda', 'Mengurangi radiasi hambur yang mengaburkan gambar', 'Memanaskan filamen'], k: 2, p: 'Hamburan Compton tidak menambah informasi, jadi disaring grid.' },
+  { id: 'm2q15', t: 'g7', q: 'Fungsi pacer pada sepeda ergometer CPET adalah…', o: ['Mengukur kadar oksigen', 'Memandu pasien mengayuh dengan irama tetap', 'Mengukur tekanan darah', 'Mengerem sepeda'], k: 1, p: 'Irama yang berubah membuat beban berubah dan hasil kurang akurat.' },
+  { id: 'm2q16', t: 'g7', q: 'Irama 60 rpm setara dengan frekuensi…', o: ['1 Hz', '60 Hz', '6 Hz', '0,1 Hz'], k: 0, p: '60 putaran tiap 60 detik = 1 putaran per detik.' },
+  { id: 'm2q17', t: 'g7', q: 'Nilai η dari RA = 1,2 kΩ dan RB = 1,8 kΩ adalah…', o: ['0,6', '0,4', '1,5', '0,67'], k: 0, p: 'η = RB / (RA + RB) = 1,8 / 3 = 0,6, sehingga V_G = 5,4 V.' },
+  { id: 'm2q18', t: 'g7', q: 'Jika RV1 diatur ke hambatan yang lebih besar, irama pacer…', o: ['Menjadi lebih cepat', 'Tidak berubah', 'Berhenti seketika', 'Melambat'], k: 3, p: 'R_T besar membuat CT lebih lama terisi, periode memanjang.' },
+  { id: 'm2q19', t: 'g7', q: 'Mengapa pulsa di titik K perlu diperpanjang oleh D1, CS, dan RS?', o: ['Pulsanya terlalu panjang', 'Agar baterai terisi', 'Pulsanya terlalu singkat untuk terlihat pada LED', 'Agar UJT tidak panas'], k: 2, p: 'CS menyimpan pulsa dan melepasnya lewat RS sehingga Darlington ON sekitar 0,1 detik.' },
+  { id: 'm2q20', t: 'g7', q: 'UJT 2N2646 diganti BC557 dan BC547 karena…', o: ['Harganya terlalu mahal', 'Tidak tersedia di Proteus', 'Tegangannya 220 V', 'Tidak bisa membuat pulsa'], k: 1, p: 'Rangkaian ekuivalen PNP + NPN meniru sifat pemicuan UJT.' },
+  { id: 'm2q21', t: 'g7', q: 'Periode simulasi pada RV1 = 50% adalah 1,012 s. Iramanya…', o: ['60,7 rpm', '59,3 rpm', '101,2 rpm', '41,7 rpm'], k: 1, p: '60 / 1,012 = 59,3 rpm.' },
+  { id: 'm2q22', t: 'g8', q: 'Komponen yang digerakkan Q1 pada skema inkubator adalah…', o: ['Blower', 'Buzzer', 'Heater', 'LCD'], k: 0, p: 'Slide menulis buzzer, tetapi skemanya menunjukkan blower.' },
+  { id: 'm2q23', t: 'g8', q: 'Pada suhu 34 °C, keluaran LM35 adalah…', o: ['3,4 V', '34 V', '0,034 V', '0,34 V'], k: 3, p: '10 mV/°C × 34 = 340 mV.' },
+  { id: 'm2q24', t: 'g8', q: 'Masalah menghubungkan relai 5 V langsung ke pin 13 Arduino adalah…', o: ['Tegangan pin terlalu tinggi', 'Relai hanya menerima AC', 'Arus kumparan melebihi kemampuan pin', 'Pin 13 hanya untuk input'], k: 2, p: 'Kumparan relai bisa menarik ± 90 mA, sedangkan batas mutlak pin 40 mA. Perlu transistor dan dioda.' },
+  { id: 'm2q25', t: 'g8', q: 'Tegangan maksimum di wiper RV1 (R1 = RV1 = 10 kΩ, sumber 12 V, tanpa beban) adalah…', o: ['12 V', '4 V', '6 V', '0,7 V'], k: 2, p: '12 × 10 / (10 + 10) = 6 V.' },
+  { id: 'm2q26', t: 'g8', q: 'Peran LM35 dalam kendali heater adalah…', o: ['Memutus arus AC', 'Mengukur suhu', 'Menghasilkan panas', 'Menyebarkan udara'], k: 1, p: 'Arduino yang memutuskan, relai dan heater yang bekerja.' },
+  { id: 'm2q27', t: 'g8', q: 'Mengapa heater dikendalikan lewat relai?', o: ['Heater memakai tegangan AC yang harus terpisah dari Arduino', 'Agar suhu terbaca lebih teliti', 'Agar blower berputar lebih cepat', 'Karena relai menghasilkan panas'], k: 0, p: 'Kontak relai mengalirkan arus AC, kumparannya hanya butuh sinyal bertegangan rendah.' },
+  { id: 'm2q28', t: 'gband', q: 'Fungsi transistor yang sama di keempat presentasi adalah…', o: ['Mengubah AC menjadi DC', 'Mengukur suhu', 'Menyimpan muatan', 'Mengendalikan beban dengan sinyal kecil'], k: 3, p: 'Motor pompa, relai, LED/buzzer, dan blower semuanya digerakkan lewat transistor.' },
+  { id: 'm2q29', t: 'gband', q: 'Beban yang TIDAK membutuhkan dioda flyback adalah…', o: ['Motor pompa', 'Kumparan relai', 'Blower', 'LED'], k: 3, p: 'LED tidak punya kumparan, jadi tidak menimbulkan lonjakan tegangan balik.' },
+  { id: 'm2q30', t: 'gband', q: 'Dioda 1N4148 pada pacer CPET berbeda fungsinya dari 1N4007 di kelompok lain, yaitu…', o: ['Menyalurkan arus kumparan', 'Menyearahkan 220 V', 'Mencegah muatan CS mengalir balik', 'Memancarkan cahaya'], k: 2, p: 'D1 meneruskan pulsa ke CS lalu menahan arus baliknya.' },
+  { id: 'm2q31', t: 'gband', q: 'Pada saklar NPN sisi bawah, beban dipasang…', o: ['Antara emitor dan basis', 'Antara +V dan kolektor', 'Antara basis dan ground', 'Seri dengan resistor basis'], k: 1, p: 'Emitor ke ground, beban di sisi kolektor.' },
+  { id: 'm2q32', t: 'gband', q: 'Kelompok yang rangkaiannya memakai mikrokontroler adalah…', o: ['Kelompok 4 dan 8', 'Kelompok 5 dan 7', 'Kelompok 5 saja', 'Kelompok 7 saja'], k: 0, p: 'Kelompok 4 memakai ATmega328P, Kelompok 8 memakai Arduino Uno.' },
+  { id: 'm2q33', t: 'gband', q: 'Langkah pertama yang disarankan saat membaca rangkaian baru adalah…', o: ['Mencari sumber dan ground', 'Menghitung penguatan', 'Mengukur suhu komponen', 'Mengganti dioda'], k: 0, p: 'Setelah tahu jalur arus, cari beban, lalu pengendalinya, lalu pelindungnya.' },
+];
+
+const KARTU_2 = [
+  { id: 'm2k1', t: 'g4', f: 'Resistor pull-down dan pull-up', b: 'Pull-down menahan input di LOW, pull-up di HIGH, saat tombol atau saklar terbuka. Umumnya 10 kΩ.' },
+  { id: 'm2k2', t: 'g4', f: 'Fungsi ATmega328P di tensimeter', b: 'Membaca sensor lewat ADC, mengatur pompa, menghitung SYS, DIA, dan BPM, lalu mengirim ke LCD.' },
+  { id: 'm2k3', t: 'g4', f: 'MPX4250', b: 'Sensor tekanan 0–250 kPa dengan keluaran tegangan analog, ± 18,8 mV/kPa. Terlalu lebar untuk tensimeter nyata.' },
+  { id: 'm2k4', t: 'g4', f: 'Kategori tekanan darah AHA/ACC', b: 'Normal <120 dan <80. Meningkat 120–129 dan <80. Tahap 1: 130–139 atau 80–89. Tahap 2: ≥140 atau ≥90.' },
+  { id: 'm2k5', t: 'g5', f: 'Relai', b: 'Saklar elektromekanik: kumparan bertegangan rendah menggerakkan kontak yang terisolasi untuk beban besar.' },
+  { id: 'm2k6', t: 'g5', f: 'kVp dan mAs', b: 'kVp: energi, daya tembus, dan kontras. mAs = mA × detik: jumlah foton, kecerahan, dan noise.' },
+  { id: 'm2k7', t: 'g5', f: 'Fotolistrik dan Compton', b: 'Fotolistrik: foton diserap habis, memberi kontras. Compton: foton terhambur, mengaburkan gambar.' },
+  { id: 'm2k8', t: 'g5', f: 'Bagian tabung sinar-X', b: 'Katoda (filamen, focusing cup), anoda (target tungsten, berputar), envelope hampa, rumah tabung.' },
+  { id: 'm2k9', t: 'g7', f: 'Osilator relaksasi', b: 'Kapasitor diisi pelan lalu dikosongkan cepat, berulang. Bentuk gelombangnya gigi gergaji.' },
+  { id: 'm2k10', t: 'g7', f: 'Rumus periode UJT', b: 'T ≈ R_T · C_T · ln[(V_BB − V_V) / (V_BB − V_P)]. rpm = 60 / T.' },
+  { id: 'm2k11', t: 'g7', f: 'Darlington', b: 'Dua transistor bertingkat, β total ≈ β₃ × β₄. Arus basis sangat kecil bisa menggerakkan LED dan buzzer.' },
+  { id: 'm2k12', t: 'g7', f: 'UJT ekuivalen', b: 'PNP BC557 + NPN BC547 dengan pembagi RA–RB. η = RB / (RA + RB) = 0,6.' },
+  { id: 'm2k13', t: 'g8', f: 'LM35', b: 'Sensor suhu 10 mV/°C. 34 °C menghasilkan 0,34 V. Hanya mengukur, tidak mengatur.' },
+  { id: 'm2k14', t: 'g8', f: 'Kendali heater inkubator', b: 'LM35 → Arduino → driver transistor → relai → heater. Suhu di bawah target: ON.' },
+  { id: 'm2k15', t: 'g8', f: 'Kenapa relai butuh driver transistor?', b: 'Kumparan relai 5 V bisa menarik ± 90 mA, sedangkan batas mutlak pin Arduino Uno 40 mA.' },
+  { id: 'm2k16', t: 'gband', f: 'Pola driver beban', b: 'Resistor basis → transistor (emitor ke ground) → beban ke +V, ditambah dioda flyback bila bebannya berkumparan.' },
+  { id: 'm2k17', t: 'gband', f: 'Lima langkah membaca rangkaian', b: 'Sumber dan ground, beban, pengendali beban, pelindung, alkes pemakainya.' },
+  { id: 'm2k18', t: 'gband', f: '1N4007 dan 1N4148', b: '1N4007: dioda penyearah/flyback arus lebih besar. 1N4148: dioda sinyal kecil yang cepat.' },
+];
+
+const KUIS_3 = [
+  { id: 'm3q1', t: 'xsimbol', q: 'Dua garis bersilangan tanpa titik pada skema berarti…', o: ['Tidak tersambung', 'Tersambung', 'Hubung singkat', 'Kabel putus'], k: 0, p: 'Titik sambungan menandakan kedua garis terhubung.' },
+  { id: 'm3q2', t: 'xsimbol', q: 'Pada simbol transistor NPN, panah emitor mengarah…', o: ['Masuk ke basis', 'Ke arah kolektor', 'Tidak ada panah', 'Keluar dari transistor'], k: 3, p: 'NPN: panah keluar. PNP: panah masuk.' },
+  { id: 'm3q3', t: 'xsimbol', q: 'Kode huruf yang umum untuk IC pada skema adalah…', o: ['Q', 'D', 'U', 'R'], k: 2, p: 'Q untuk transistor, D dioda, R resistor.' },
+  { id: 'm3q4', t: 'xsimbol', q: 'Posisi yang lazim untuk +V dan ground pada skema adalah…', o: ['+V di bawah, ground di atas', '+V di atas, ground di bawah', 'Keduanya di kanan', 'Bebas dan acak'], k: 1, p: 'Kebiasaan ini membuat arah arus terbaca dari atas ke bawah.' },
+  { id: 'm3q5', t: 'xsimbol', q: 'Gambar yang hanya menunjukkan fungsi dan alur, tanpa komponen, disebut…', o: ['Skema', 'Diagram blok', 'Layout PCB', 'Diagram pengawatan'], k: 1, p: 'Diagram blok dipakai untuk menjelaskan cara kerja secara umum.' },
+  { id: 'm3q6', t: 'xsimbol', q: 'Simbol resistor berbentuk kotak yang ada di Proteus adalah gaya…', o: ['IEC', 'ANSI', 'Buatan Proteus', 'Pneumatik'], k: 0, p: 'Zigzag adalah gaya ANSI/IEEE; keduanya sah asal konsisten.' },
+  { id: 'm3q7', t: 'xdaya', q: 'Urutan catu daya linear yang benar adalah…', o: ['Regulator, trafo, kapasitor, penyearah', 'Penyearah, regulator, trafo, kapasitor', 'Kapasitor, trafo, regulator, penyearah', 'Trafo, penyearah, kapasitor, regulator'], k: 3, p: 'Turunkan, searahkan, ratakan, stabilkan.' },
+  { id: 'm3q8', t: 'xdaya', q: 'Trafo 9 V rms dengan jembatan dioda (2 × 0,7 V) menghasilkan tegangan puncak sekitar…', o: ['9 V', '12,7 V', '11,3 V', '7,6 V'], k: 2, p: '9 × 1,414 = 12,73; dikurangi 1,4 = 11,33 V.' },
+  { id: 'm3q9', t: 'xdaya', q: 'Fungsi kapasitor C1 setelah penyearah adalah…', o: ['Menurunkan tegangan PLN', 'Mengisolasi pasien', 'Meratakan tegangan', 'Membalik polaritas'], k: 2, p: 'C1 menyimpan muatan dan mengisi celah antarpuncak.' },
+  { id: 'm3q10', t: 'xdaya', q: 'Frekuensi ripple penyearah gelombang penuh pada PLN 50 Hz adalah…', o: ['50 Hz', '100 Hz', '25 Hz', '200 Hz'], k: 1, p: 'Kedua setengah gelombang disearahkan, jadi ada dua puncak tiap siklus.' },
+  { id: 'm3q11', t: 'xdaya', q: '7805 dengan masukan 10 V dan beban 0,5 A membuang panas sebesar…', o: ['2,5 W', '5 W', '0,5 W', '10 W'], k: 0, p: '(10 − 5) × 0,5 = 2,5 W.' },
+  { id: 'm3q12', t: 'xdaya', q: 'Pada diode-OR, arus beban diambil dari…', o: ['Baterai saja', 'Kedua sumber selalu sama besar', 'Sumber bertegangan lebih rendah', 'Sumber bertegangan lebih tinggi'], k: 3, p: 'Dioda dari sumber yang lebih rendah mendapat bias mundur.' },
+  { id: 'm3q13', t: 'xwaktu', q: 'Mode 555 yang menghasilkan pulsa terus-menerus adalah…', o: ['Monostabil', 'Bistabil', 'Linear', 'Astabil'], k: 3, p: 'Astabil tidak punya keadaan stabil.' },
+  { id: 'm3q14', t: 'xwaktu', q: 'Lama pulsa 555 monostabil dengan R = 100 kΩ dan C = 10 µF adalah…', o: ['1 s', '0,693 s', '1,1 s', '11 s'], k: 2, p: 't = 1,1 × 100.000 × 0,00001 = 1,1 s.' },
+  { id: 'm3q15', t: 'xwaktu', q: 'Pada 555 astabil, C dikosongkan lewat…', o: ['RA dan pin 8', 'RB dan pin 7', 'Pin 3 saja', 'RA dan RB bersamaan ke Vcc'], k: 1, p: 'Pin 7 (discharge) terhubung ke ground di dalam IC.' },
+  { id: 'm3q16', t: 'xwaktu', q: 'Dua ambang tegangan yang dipakai 555 adalah…', o: ['⅓ dan ⅔ Vcc', '½ dan 1 Vcc', '0 dan Vcc', '0,7 V dan 1,4 V'], k: 0, p: 'C naik turun di antara ⅓ dan ⅔ Vcc.' },
+  { id: 'm3q17', t: 'xwaktu', q: 'RA = 10 kΩ, RB = 68 kΩ, C = 10 µF. Frekuensi astabilnya sekitar…', o: ['0,99 Hz', '9,9 Hz', '1,85 Hz', '0,1 Hz'], k: 0, p: '1,44 / ((10k + 136k) × 10µ) = 1,44 / 1,46 = 0,986 Hz.' },
+  { id: 'm3q18', t: 'xwaktu', q: 'Rangkaian yang cocok agar alat mati otomatis setelah waktu tertentu adalah…', o: ['555 astabil', 'Notch filter', 'Diode-OR', '555 monostabil'], k: 3, p: 'Satu pemicu menghasilkan satu pulsa dengan lama tertentu.' },
+  { id: 'm3q19', t: 'xgerak', q: 'Pasangan saklar H-bridge yang membuat motor maju (kiri ke kanan) adalah…', o: ['Q1 dan Q2', 'Q3 dan Q4', 'Q1 dan Q4', 'Q2 dan Q4'], k: 2, p: 'Q1 menghubungkan sisi kiri ke +V, Q4 menghubungkan sisi kanan ke ground.' },
+  { id: 'm3q20', t: 'xgerak', q: 'Q1 dan Q2 ON bersamaan menyebabkan…', o: ['Motor mengerem', 'Hubung singkat catu daya', 'Motor mundur', 'Motor lebih cepat'], k: 1, p: 'Keduanya berada di sisi yang sama antara +V dan ground.' },
+  { id: 'm3q21', t: 'xgerak', q: 'Tegangan rata-rata PWM 24 V dengan duty 30% adalah…', o: ['16,8 V', '7,2 V', '8 V', '30 V'], k: 1, p: '0,3 × 24 = 7,2 V.' },
+  { id: 'm3q22', t: 'xgerak', q: 'Keunggulan PWM dibanding mengatur arus dengan potensiometer adalah…', o: ['Panas di transistor jauh lebih kecil', 'Tidak butuh transistor', 'Tegangan puncak ikut naik', 'Tidak butuh sumber daya'], k: 0, p: 'Transistor hanya ON penuh atau OFF penuh.' },
+  { id: 'm3q23', t: 'xgerak', q: 'Fungsi resistor 10 kΩ dari gate ke ground adalah…', o: ['Membatasi arus LED', 'Menaikkan duty cycle', 'Mendinginkan MOSFET', 'Menjaga MOSFET OFF saat pin belum aktif'], k: 3, p: 'Gate yang mengambang bisa membuat MOSFET ON sendiri.' },
+  { id: 'm3q24', t: 'xgerak', q: 'Alat yang memerlukan H-bridge karena motornya harus maju dan mundur adalah…', o: ['Termometer digital', 'Pulse oximeter', 'Syringe pump', 'Stetoskop'], k: 2, p: 'Pendorong syringe harus bisa mendorong dan kembali ke posisi awal.' },
+  { id: 'm3q25', t: 'xpanas', q: 'Fungsi utama optotriac adalah…', o: ['Mengukur suhu heater', 'Mengubah AC menjadi DC', 'Memisahkan mikrokontroler dari 220 V dan memicu TRIAC', 'Menyimpan energi'], k: 2, p: 'Sinyal lewat sebagai cahaya, tanpa hubungan listrik.' },
+  { id: 'm3q26', t: 'xpanas', q: 'Mengapa TRIAC bisa mati sendiri pada beban AC?', o: ['Karena ada sekering', 'Arus AC melewati nol tiap setengah siklus', 'Karena suhunya turun', 'Karena LED padam lebih dulu'], k: 1, p: 'TRIAC berhenti menghantar saat arusnya nol, lalu perlu dipicu lagi.' },
+  { id: 'm3q27', t: 'xpanas', q: 'Heater 200 W pada 220 V menarik arus sekitar…', o: ['0,91 A', '1,1 A', '44 A', '0,09 A'], k: 0, p: 'I = 200 / 220 = 0,91 A.' },
+  { id: 'm3q28', t: 'xpanas', q: 'Termostat pengaman dipasang seri dengan heater dan bertipe…', o: ['Normally open', 'Selalu terbuka', 'Potensiometer', 'Normally closed'], k: 3, p: 'Saat normal tertutup, lalu membuka pada suhu batas.' },
+  { id: 'm3q29', t: 'xpanas', q: 'Alasan pengaman suhu harus terpisah dari mikrokontroler adalah…', o: ['Agar lebih murah', 'Agar suhu lebih cepat naik', 'Agar LED lebih terang', 'Tetap bekerja saat program hang atau relai lengket'], k: 3, p: 'Satu kerusakan tidak boleh membuat heater menyala tanpa kendali.' },
+  { id: 'm3q30', t: 'xpanas', q: 'Kekurangan relai mekanis dibanding SSR adalah…', o: ['Tidak punya isolasi', 'Tidak bisa untuk AC', 'Kontaknya aus bila sering ON-OFF', 'Selalu bocor arus'], k: 2, p: 'Setiap perpindahan kontak menimbulkan busur api kecil.' },
+  { id: 'm3q31', t: 'xpantau', q: 'Saat tetes infus melewati sensor, fototransistor…', o: ['ON karena cahaya bertambah', 'OFF karena cahaya terhalang', 'Rusak', 'Tidak berubah'], k: 1, p: 'R2 lalu menarik kolektor ke HIGH dan muncul satu pulsa.' },
+  { id: 'm3q32', t: 'xpantau', q: 'Infus 40 tetes/menit dengan set 20 tetes/mL mengalir…', o: ['120 mL/jam', '40 mL/jam', '800 mL/jam', '20 mL/jam'], k: 0, p: '40 × 60 / 20 = 120 mL/jam.' },
+  { id: 'm3q33', t: 'xpantau', q: 'Kontak pengunci relai pada nurse call dipasang…', o: ['Paralel dengan tombol panggil', 'Seri dengan tombol panggil', 'Paralel dengan lampu', 'Seri dengan buzzer'], k: 0, p: 'Kontak itu menggantikan tombol setelah dilepas.' },
+  { id: 'm3q34', t: 'xpantau', q: 'Tombol batal nurse call memakai kontak…', o: ['NO', 'Potensiometer', 'Termostat', 'NC'], k: 3, p: 'Saat ditekan, kontak NC membuka dan memutus jalur kumparan.' },
+  { id: 'm3q35', t: 'xpantau', q: 'Fungsi komparator pada sensor tetes adalah…', o: ['Memancarkan inframerah', 'Memompa cairan', 'Mengubah sinyal menjadi HIGH/LOW yang tegas', 'Memanaskan cairan'], k: 2, p: 'Sinyal dari kolektor landai dan kecil, komparator membuatnya tajam.' },
+  { id: 'm3q36', t: 'xpantau', q: 'Jarak antartetes pada 40 tetes/menit adalah…', o: ['0,67 s', '1,5 s', '40 s', '2,4 s'], k: 1, p: '60 / 40 = 1,5 s.' },
+  { id: 'm3q37', t: 'xcari', q: 'Rangkaian yang tepat untuk mengatur kecepatan blower CPAP secara efisien adalah…', o: ['Notch filter', 'PWM dengan MOSFET', 'Diode-OR', 'Jembatan Wheatstone'], k: 1, p: 'PWM mengatur daya rata-rata dengan rugi kecil.' },
+  { id: 'm3q38', t: 'xcari', q: 'Agar syringe pump tetap jalan saat listrik padam, dibutuhkan…', o: ['Pemindah baterai (diode-OR)', 'Filter RC', 'Tabung sinar-X', 'TIA'], k: 0, p: 'Baterai langsung mengambil alih tanpa jeda.' },
+  { id: 'm3q39', t: 'xcari', q: 'Alat yang memakai kapasitor tegangan tinggi dan H-bridge untuk gelombang bifasik adalah…', o: ['Tensimeter', 'Nurse call', 'Termometer', 'Defibrillator'], k: 3, p: 'H-bridge membalik arah arus di tengah kejutan.' },
+  { id: 'm3q40', t: 'xcari', q: 'Rangkaian yang sama-sama ada di autoclave dan inkubator bayi adalah…', o: ['Sensor tetes', 'Penguat instrumentasi', 'Kendali heater dan pengaman suhu', 'Osilator UJT'], k: 2, p: 'Keduanya memanaskan ruang dan wajib punya pemutus suhu berlebih.' },
+  { id: 'm3q41', t: 'xcari', q: 'Rangkaian yang mengubah tekanan menjadi tegangan pada ventilator adalah…', o: ['LM35', 'Optotriac', 'Sensor tekanan jembatan', '555 monostabil'], k: 2, p: 'Sama seperti pada tensimeter (rangkaian 10).' },
+  { id: 'm3q42', t: 'xcari', q: 'Fototerapi LED dengan pengatur intensitas dan mati otomatis memerlukan…', o: ['Notch filter dan TIA', 'PWM dan timer', 'RLC dan trafo HT', 'Fototransistor dan nurse call'], k: 1, p: 'PWM mengatur kecerahan, timer membatasi lama terapi.' },
+];
+
+const KARTU_3 = [
+  { id: 'm3k1', t: 'xsimbol', f: 'Kode komponen', b: 'R resistor, C kapasitor, D dioda, Q transistor, U IC, K/RL relai, S/SW saklar, M motor, RV potensiometer.' },
+  { id: 'm3k2', t: 'xsimbol', f: 'Titik pada persilangan garis', b: 'Ada titik: tersambung. Tanpa titik: tidak tersambung.' },
+  { id: 'm3k3', t: 'xsimbol', f: 'NO dan NC', b: 'NO (normally open): terbuka saat diam. NC (normally closed): tertutup saat diam.' },
+  { id: 'm3k4', t: 'xdaya', f: 'Tahap catu daya linear', b: 'Trafo → jembatan dioda → kapasitor perata → regulator 7805.' },
+  { id: 'm3k5', t: 'xdaya', f: 'Ripple', b: 'Sisa naik-turun tegangan setelah perata. V ≈ I / (2fC) untuk gelombang penuh.' },
+  { id: 'm3k6', t: 'xdaya', f: 'Diode-OR', b: 'Dua sumber digabung lewat dioda. Yang tegangannya lebih tinggi memberi arus, perpindahannya tanpa jeda.' },
+  { id: 'm3k7', t: 'xwaktu', f: '555 astabil', b: 'Pulsa terus-menerus. f = 1,44 / ((RA + 2RB)C).' },
+  { id: 'm3k8', t: 'xwaktu', f: '555 monostabil', b: 'Satu pemicu, satu pulsa. t = 1,1RC.' },
+  { id: 'm3k9', t: 'xwaktu', f: 'Ambang 555', b: 'Pemicu di ⅓ Vcc (pin 2), ambang atas ⅔ Vcc (pin 6), pengosongan lewat pin 7.' },
+  { id: 'm3k10', t: 'xgerak', f: 'H-bridge', b: 'Empat saklar. Q1+Q4 maju, Q3+Q2 mundur, sisi yang sama tidak boleh ON bersamaan.' },
+  { id: 'm3k11', t: 'xgerak', f: 'Duty cycle', b: 'Persentase waktu ON dalam satu periode. V rata-rata = D × V.' },
+  { id: 'm3k12', t: 'xgerak', f: 'MOSFET logic-level', b: 'MOSFET yang sudah ON penuh dengan gate 5 V atau kurang, cocok untuk pin mikrokontroler.' },
+  { id: 'm3k13', t: 'xpanas', f: 'TRIAC', b: 'Saklar semikonduktor untuk AC. Dipicu di gate, mati saat arus melewati nol.' },
+  { id: 'm3k14', t: 'xpanas', f: 'Optotriac', b: 'LED + triac peka cahaya dalam satu kemasan. Mengisolasi mikrokontroler dari 220 V.' },
+  { id: 'm3k15', t: 'xpanas', f: 'Pengaman suhu berlapis', b: 'Sekering + termostat NC + relai/SSR, semuanya seri. Satu terbuka, heater mati.' },
+  { id: 'm3k16', t: 'xpantau', f: 'Fototransistor', b: 'Transistor yang arus basisnya berasal dari cahaya. Terang: ON. Gelap: OFF.' },
+  { id: 'm3k17', t: 'xpantau', f: 'Laju infus', b: 'mL/jam = tetes/menit × 60 / faktor tetes. Set makro umumnya 20, mikro 60 tetes/mL.' },
+  { id: 'm3k18', t: 'xpantau', f: 'Self-holding', b: 'Kontak relai paralel dengan tombol start sehingga relai tetap ON setelah tombol dilepas.' },
+  { id: 'm3k19', t: 'xcari', f: 'Rangkaian inti inkubator bayi', b: 'Pengukur suhu, blower, kendali heater, pengaman suhu, alarm, catu daya.' },
+  { id: 'm3k20', t: 'xcari', f: 'Rangkaian inti infusion pump', b: 'Motor (H-bridge), sensor tetes, sensor oklusi, alarm, baterai cadangan.' },
+  { id: 'm3k21', t: 'xcari', f: 'Rangkaian inti defibrillator', b: 'Penaik tegangan, kapasitor penyimpan, pembentuk gelombang (RLC atau H-bridge), baterai.' },
+];
+
+/* sesi tanya jawab presentasi; 'key' jangan diubah (penanda progres) */
+const TANYA_2 = [
+  { key: 'tj-g4-1', t: 'g4', jenis: 'Klarifikasi', q: 'Bagaimana alat ini tahu nilai sistolik dan diastolik, padahal tidak ada stetoskop?', a: 'Alat ini memakai metode osilometrik. Saat tekanan manset turun bertahap, denyut arteri membuat tekanan manset bergetar kecil. Sensor membaca getaran itu, lalu mikrokontroler menghitung SYS, DIA, dan BPM dari polanya.', lanjut: 'Apa bedanya dengan cara manual? Cara manual mendengarkan bunyi lewat stetoskop, sedangkan cara ini membaca getaran tekanan, jadi tidak bergantung pada pendengaran pemeriksa.' },
+  { key: 'tj-g4-2', t: 'g4', jenis: 'Klarifikasi', q: 'Mengapa motor pompa harus lewat transistor 2N2222, tidak langsung dari pin ATmega328P?', a: 'Pin mikrokontroler hanya kuat memberi arus kecil, sedangkan motor butuh arus jauh lebih besar. PD3 cukup memberi arus basis sekitar 4,3 mA lewat R3, lalu 2N2222 yang mengalirkan arus motor.', lanjut: 'Dari mana angka 4,3 mA? Dari (5 − 0,7) V dibagi R3 1 kΩ.' },
+  { key: 'tj-g4-3', t: 'g4', jenis: 'Klarifikasi', q: 'Apa fungsi R1 dan R2, padahal nilainya sama-sama 10 kΩ?', a: 'Keduanya memberi keadaan diam yang pasti, tetapi arahnya berlawanan. R2 adalah pull-down yang menahan PD2 di LOW saat tombol dilepas. R1 adalah pull-up yang menahan RESET di HIGH agar mikrokontroler tidak me-reset sendiri.', lanjut: 'Kalau R2 dilepas bagaimana? PD2 mengambang, sehingga pengukuran bisa mulai sendiri secara acak.' },
+  { key: 'tj-g4-4', t: 'g4', jenis: 'Klarifikasi', q: 'Mengapa keluaran MPX4250 harus masuk ke pin ADC, bukan pin digital biasa?', a: 'Keluaran sensor berupa tegangan analog yang berubah halus mengikuti tekanan. Pin digital hanya mengenal HIGH dan LOW. ADC 10 bit mengubah tegangan 0–5 V menjadi angka 0–1023 yang bisa dihitung program.' },
+  { key: 'tj-g4-5', t: 'g4', jenis: 'Kritis', q: 'Apa yang terjadi kalau dioda D1 di motor dilepas, atau terpasang terbalik?', a: 'Kalau dilepas, lonjakan tegangan balik dari kumparan motor saat dimatikan mengenai Q1 dan bisa merusaknya. Kalau terbalik, arus dari +5 V melewati dioda langsung ke Q1 saat Q1 ON. Itu hampir hubung singkat, sehingga dioda atau transistor bisa panas dan rusak.' },
+  { key: 'tj-g4-6', t: 'g4', jenis: 'Kritis', q: 'Slide menyebut tekanan manset diturunkan bertahap. Di skema, komponen mana yang membuang udaranya?', a: 'Memang belum ada di skema. Yang digambar hanya pompa, sensor, mikrokontroler, dan LCD. Alat lengkapnya perlu katup pembuang udara (solenoid) dengan driver transistor dan dioda sendiri.', lanjut: 'Pin mana yang menggerakkan katup? Pin digital mana pun yang masih kosong, dengan rangkaian yang sama seperti driver pompa.' },
+  { key: 'tj-g4-7', t: 'g4', jenis: 'Kritis', q: 'Di simulasi muncul 205/136 mmHg. Apakah itu hasil pengukuran yang sebenarnya?', a: 'Bukan. Angka itu keluaran program simulasi, karena di gambar motor sedang diam dan sensor menunjukkan 250,0 tetap. Simulasi membuktikan tombol, driver, ADC, dan LCD saling terhubung. Ketelitian pengukuran harus diuji dengan manset dan alat pembanding.' },
+  { key: 'tj-g4-8', t: 'g4', jenis: 'Kritis', q: 'Apakah rentang MPX4250 cocok untuk tensimeter?', a: 'Kurang cocok. Rentangnya sampai 250 kPa atau sekitar 1.875 mmHg, padahal manset cukup sekitar 300 mmHg. Dengan ADC 10 bit, satu langkah setara sekitar 1,95 mmHg, terlalu kasar untuk membaca getaran denyut. (Tambahan dari luar slide.)', lanjut: 'Solusinya apa? Sensor berentang lebih sempit, ditambah penguat dan filter sebelum ADC.' },
+  { key: 'tj-g4-9', t: 'g4', jenis: 'Penerapan', q: 'Pasien mendapat hasil 135/75 mmHg. Termasuk kategori apa?', a: 'Hipertensi tahap 1. Untuk kategori hipertensi, cukup salah satu angka yang memenuhi: sistolik 135 sudah masuk 130–139 walaupun diastoliknya masih di bawah 80. Hasil sekali ukur bukan diagnosis, jadi perlu diukur ulang dan dinilai tenaga medis. (Tambahan dari luar slide.)' },
+  { key: 'tj-g4-10', t: 'g4', jenis: 'Penerapan', q: 'Kalau tombol ditekan tetapi pompa tidak menyala, bagian mana yang diperiksa dulu?', a: 'Ikuti jalur sinyalnya. Pertama, cek PD2 menjadi HIGH saat tombol ditekan. Kedua, cek PD3 menjadi HIGH. Ketiga, cek basis Q1 sekitar 0,7 V. Terakhir, cek kolektor turun mendekati 0 V. Jika semua benar, periksa motornya. (Tambahan dari luar slide.)' },
+  { key: 'tj-g5-1', t: 'g5', jenis: 'Klarifikasi', q: 'Secara singkat, bagaimana sinar-X bisa terbentuk di dalam tabung?', a: 'Filamen katoda dipanaskan hingga melepaskan elektron. Tegangan tinggi menarik elektron itu dengan cepat ke anoda. Saat elektron diperlambat oleh target, sebagian energinya keluar sebagai sinar-X lewat bremsstrahlung dan radiasi karakteristik.', lanjut: 'Berapa persen yang menjadi sinar-X? Hanya sekitar 1%. Sekitar 99% menjadi panas.' },
+  { key: 'tj-g5-2', t: 'g5', jenis: 'Klarifikasi', q: 'Apa bedanya kVp dan mAs dalam pengaturan gambar?', a: 'kVp menentukan energi dan daya tembus sinar, sehingga memengaruhi kontras. mAs adalah arus tabung dikali waktu dan menentukan jumlah foton, sehingga memengaruhi kecerahan dan noise.', lanjut: 'Contoh hitungannya? 200 mA selama 0,1 s sama dengan 20 mAs.' },
+  { key: 'tj-g5-3', t: 'g5', jenis: 'Klarifikasi', q: 'Mengapa tulang tampak putih sedangkan paru-paru tampak hitam?', a: 'Tulang menyerap banyak sinar-X, jadi sedikit yang sampai ke detektor dan areanya tampak putih. Paru berisi udara dan meneruskan hampir semuanya, jadi tampak gelap. Selisih penyerapan ini disebut absorpsi diferensial.' },
+  { key: 'tj-g5-4', t: 'g5', jenis: 'Klarifikasi', q: 'Apa peran transistor BC547 di rangkaian yang ditampilkan?', a: 'BC547 bekerja sebagai saklar. Arus basis kecil dari tombol membuat transistor ON, lalu arus kolektor mengalir lewat kumparan relai dan kontaknya berpindah. Tombol dilepas, transistor OFF dan relai kembali.' },
+  { key: 'tj-g5-5', t: 'g5', jenis: 'Kritis', q: 'Apa hubungan rangkaian transistor dan relai itu dengan mesin rontgen?', a: 'Rangkaian itu contoh umum transistor sebagai saklar, bukan rangkaian penghasil sinar-X. Hubungannya di prinsip: sisi kendali bertegangan rendah mengaktifkan sisi daya yang besar dan terpisah. Sinar-X sendiri dihasilkan tabung dengan tegangan tinggi dan arus filamen.', lanjut: 'Apa yang memisahkan kedua sisi itu? Relai, karena kumparan dan kontaknya tidak terhubung secara listrik.' },
+  { key: 'tj-g5-6', t: 'g5', jenis: 'Kritis', q: 'Di gambar, R5 tertulis 10000k. Apakah relainya bisa bekerja?', a: 'Tidak. 10000k sama dengan 10 MΩ, jadi arus basisnya hanya (5 − 0,7) V / 10 MΩ = 0,43 µA. Dengan β 200, arus kolektor paling besar 0,086 mA, jauh dari kebutuhan relai 5 V yang bisa sekitar 90 mA. Nilai yang masuk akal sekitar 1 kΩ. (Tambahan dari luar slide.)', lanjut: 'Kalau R5 sudah 1 kΩ, BC547 aman? Mepet, karena batas arus kolektornya 100 mA. 2N2222 lebih longgar.' },
+  { key: 'tj-g5-7', t: 'g5', jenis: 'Kritis', q: 'Kalau 99% energinya menjadi panas, bagaimana anoda tidak meleleh?', a: 'Target umumnya memakai tungsten yang titik lelehnya sangat tinggi. Rotor memutar anoda agar panas tidak menumpuk di satu titik, dan anoda juga menghantarkan panas keluar. Waktu paparan yang singkat ikut membatasi panasnya.' },
+  { key: 'tj-g5-8', t: 'g5', jenis: 'Kritis', q: 'Mengapa hamburan Compton dianggap merugikan, dan bagaimana menguranginya?', a: 'Foton yang berbelok jatuh di tempat yang salah pada detektor, jadi gambar menjadi kabur dan kontrasnya turun. Cara menguranginya: grid anti-hambur di depan detektor, kolimator untuk menyempitkan lapangan sinar, dan kVp yang tidak berlebihan.' },
+  { key: 'tj-g5-9', t: 'g5', jenis: 'Penerapan', q: 'Untuk pasien bertubuh besar, pengaturan apa yang perlu diubah?', a: 'Tubuh yang tebal menyerap lebih banyak sinar, jadi daya tembus (kVp) atau jumlah foton (mAs) perlu dinaikkan. AEC membantu menyesuaikan paparan secara otomatis menurut ketebalan tubuh. Akibatnya dosis dan hamburan ikut naik, jadi nilainya tidak boleh asal besar.' },
+  { key: 'tj-g5-10', t: 'g5', jenis: 'Penerapan', q: 'Apakah ruangan rontgen masih mengandung radiasi setelah alat dimatikan?', a: 'Tidak. Sinar-X hanya ada selama tabung diberi tegangan tinggi dan arus filamen. Begitu paparan selesai, produksinya berhenti dan ruangan tidak menjadi radioaktif. Perlindungan tetap wajib selama paparan berlangsung. (Tambahan dari luar slide.)' },
+  { key: 'tj-g7-1', t: 'g7', jenis: 'Klarifikasi', q: 'Mengapa pasien CPET harus mengayuh dengan irama tetap?', a: 'Kalau irama naik turun, beban yang diterima pasien ikut berubah, sehingga data jantung, paru, dan otot kurang akurat. Karena itu pasien biasanya diminta menjaga sekitar 60 rpm, dan pacer memberi tanda lewat kedipan serta bunyi.', lanjut: 'Mengapa 60 rpm? Karena sama dengan satu putaran per detik dan berada di dalam rentang kerja ergometer 40–70 rpm.' },
+  { key: 'tj-g7-2', t: 'g7', jenis: 'Klarifikasi', q: 'Bagaimana cara kerja osilator relaksasi di rangkaian ini?', a: 'CT terisi perlahan lewat RT1 dan RV1. Saat tegangannya mencapai sekitar 6 V, Q1 dan Q2 menghantar dan membuang muatan CT lewat RK, sehingga muncul pulsa singkat. Setelah tegangan turun, pengisian mulai lagi dan siklusnya berulang.', lanjut: 'Dari mana angka 6 V? Dari 0,6 × 9 V = 5,4 V, ditambah 0,6 V basis-emitor.' },
+  { key: 'tj-g7-3', t: 'g7', jenis: 'Klarifikasi', q: 'Mengapa memakai dua transistor, bukan UJT asli?', a: 'UJT 2N2646 tidak tersedia di Proteus, jadi dipakai rangkaian ekuivalen dari PNP BC557 dan NPN BC547. Perilakunya sama: tidak menghantar sampai tegangan pemicu tercapai, lalu menghantar kuat. RA dan RB menetapkan η = 0,6.', lanjut: 'Kalau dirakit dengan UJT asli, apakah hasilnya sama? Belum tentu. Nilai η tiap UJT berbeda, jadi irama perlu dikalibrasi ulang.' },
+  { key: 'tj-g7-4', t: 'g7', jenis: 'Klarifikasi', q: 'Bagaimana cara mengatur iramanya, dan komponen apa yang menentukannya?', a: 'Dengan memutar RV1. Periode ditentukan oleh hambatan total RT1 + RV1 dan kapasitor CT. Hambatan makin besar membuat CT lebih lama terisi, jadi irama makin lambat. Pada RV1 50%, hasil simulasinya 59,3 rpm.', lanjut: 'Mengapa di tabel 0% justru paling lambat? Karena di simulasi ini 0% berarti hambatan RV1 maksimum, 1 MΩ.' },
+  { key: 'tj-g7-5', t: 'g7', jenis: 'Klarifikasi', q: 'Apa fungsi D1, CS, dan RS? Mengapa pulsa dari UJT tidak langsung dipakai?', a: 'Pulsa di titik K terlalu singkat untuk terlihat mata. D1 mengisi CS dengan cepat dan mencegah muatannya kembali. CS lalu melepas muatan pelan lewat RS, sehingga LED dan buzzer aktif sekitar 0,1 detik.', lanjut: 'Apa yang diubah agar kedipan lebih lama? Perbesar CS. RS juga bisa, tetapi arus basis Darlington ikut mengecil.' },
+  { key: 'tj-g7-6', t: 'g7', jenis: 'Kritis', q: 'Mengapa memakai pasangan Darlington, tidak cukup satu transistor?', a: 'RS 220 kΩ membuat arus basis sangat kecil, paling banyak sekitar 17 µA. Dengan satu transistor ber-β 200, arus kolektornya hanya sekitar 3,4 mA. LED dan buzzer butuh sekitar 23 mA. Pada Darlington penguatannya dikalikan, jadi arus sekecil itu cukup.', lanjut: 'Apa kekurangannya? Tegangan saat ON lebih tinggi, sekitar 0,9 V, dan basisnya perlu sekitar 1,4 V.' },
+  { key: 'tj-g7-7', t: 'g7', jenis: 'Kritis', q: 'Slide menyebut rentangnya sudah mencakup 40–70 rpm, padahal hasil terendahnya 41,7 rpm. Bagaimana penjelasannya?', a: 'Benar, 40 rpm belum tercapai; yang tercakup mulai 41,7 rpm. Untuk 40 rpm, periodenya harus 1,5 detik, jadi hambatan total perlu sekitar 1,74 MΩ. Solusinya mengganti RT1 dari 680 kΩ menjadi 750 kΩ, sehingga rentangnya sekitar 39,8–92,9 rpm.', lanjut: 'Apakah ini mengganggu fungsi utamanya? Tidak, karena irama yang biasa diminta 60 rpm dan tetap tercapai.' },
+  { key: 'tj-g7-8', t: 'g7', jenis: 'Kritis', q: 'Kalau baterai mulai lemah, apakah iramanya ikut berubah?', a: 'Hampir tidak. Tegangan pemicu berasal dari pembagi RA dan RB, jadi ikut turun bersama tegangan baterai. Menurut rumus, periode pada 9 V dan 7 V sama-sama sekitar 1,07 detik. Yang terasa berubah adalah LED lebih redup dan buzzer lebih pelan. (Tambahan dari luar slide.)', lanjut: 'Asumsinya apa? V_P = 0,6 × V_BB + 0,6 V, V_V tetap 1,55 V, dan RV1 di 50%.' },
+  { key: 'tj-g7-9', t: 'g7', jenis: 'Kritis', q: 'Buzzernya 5 V, tetapi catu dayanya 9 V. Apakah aman?', a: 'Di Proteus berjalan, tetapi untuk rakitan nyata belum aman. Saat Darlington ON, titik C sekitar 0,9 V, jadi buzzer menerima sekitar 8 V. Solusinya resistor seri sekitar 620 Ω, atau memakai buzzer 9–12 V.', lanjut: 'Dari mana 620 Ω? Dari (9 − 0,9 − 5) V dibagi arus buzzer 5 mA.' },
+  { key: 'tj-g7-10', t: 'g7', jenis: 'Kritis', q: 'Apakah alat ini tahu kalau pasien mengayuh terlalu cepat atau terlalu lambat?', a: 'Tidak. Rangkaian ini hanya memberi irama, belum mengukur putaran pedal. Pasien dan operator yang menyesuaikan. Pengembangannya adalah menambah sensor putaran pedal dan mikrokontroler, lalu LED beda warna saat irama menyimpang.' },
+  { key: 'tj-g7-11', t: 'g7', jenis: 'Kritis', q: 'Mengapa tidak langsung memakai mikrokontroler yang lebih presisi?', a: 'Untuk alat modern memang umumnya mikrokontroler. Rangkaian ini dipilih untuk menunjukkan prinsip osilator dengan komponen dasar, tanpa program. Kelemahannya, irama bergantung pada toleransi komponen, jadi perlu dikalibrasi.', lanjut: 'Seberapa besar pengaruh toleransi? Periode sebanding dengan CT. Jika nilai CT meleset 10%, periode juga meleset sekitar 10%.' },
+  { key: 'tj-g7-12', t: 'g7', jenis: 'Kritis', q: 'Mengapa hasil simulasi 59,3 rpm, tidak tepat 60 rpm?', a: 'Karena RV1 diuji pada 50%, dan nilai itu yang paling dekat dengan target. Selisihnya sekitar 1,2%. RV1 bisa diputar sedikit: untuk 60 rpm dibutuhkan hambatan total sekitar 1,16 MΩ, berarti RV1 sekitar 480 kΩ.' },
+  { key: 'tj-g7-13', t: 'g7', jenis: 'Penerapan', q: 'Kalau LED tidak berkedip sama sekali, bagaimana cara mencari kerusakannya?', a: 'Periksa per blok. Pertama catu 9 V. Kedua tegangan CT: harus naik turun seperti gigi gergaji; kalau tidak, masalahnya di osilator. Ketiga pulsa di titik K. Keempat tegangan CS. Terakhir Darlington, LED, dan arah pemasangannya.', lanjut: 'Kalau buzzer berbunyi tetapi LED mati? Osilator dan Darlington sehat, jadi periksa RL dan LED.' },
+  { key: 'tj-g7-14', t: 'g7', jenis: 'Penerapan', q: 'Selain CPET, rangkaian ini bisa dipakai di alat kesehatan apa?', a: 'Osilatornya bisa menjadi dasar simulator detak jantung untuk menguji monitor EKG, stimulator saraf TENS, serta timer atau metronom rehabilitasi. Bagian Darlington dengan LED dan buzzer dipakai untuk alarm, misalnya pada infusion pump dan patient monitor.', lanjut: 'Apakah bisa langsung dipasang ke pasien sebagai TENS? Tidak. Alat yang menempel ke pasien butuh pembatas arus, isolasi, dan uji keselamatan.' },
+  { key: 'tj-g7-15', t: 'g7', jenis: 'Penerapan', q: 'Berapa lama kira-kira baterai 9 V bisa menyalakan rangkaian ini?', a: 'Perkiraan kasar 75–95 jam. Pembagi RA dan RB menarik 3 mA terus-menerus. LED dan buzzer menarik sekitar 23 mA, tetapi hanya 0,1 detik tiap ketukan, jadi rata-ratanya sekitar 2,2 mA. Totalnya sekitar 5,2 mA, dengan asumsi kapasitas baterai 400–500 mAh. (Tambahan dari luar slide.)' },
+  { key: 'tj-g8-1', t: 'g8', jenis: 'Klarifikasi', q: 'Mengapa bayi prematur perlu inkubator?', a: 'Bayi prematur belum mampu menjaga suhu tubuhnya sendiri dengan baik. Inkubator memberi lingkungan hangat, aman, dan terkendali agar suhunya stabil, menggantikan sebagian peran rahim ibu.' },
+  { key: 'tj-g8-2', t: 'g8', jenis: 'Klarifikasi', q: 'Apa beda tugas blower dan heater di inkubator?', a: 'Heater menghasilkan panas, sedangkan blower menyebarkannya agar suhu merata di seluruh ruang. Tanpa blower, udara di dekat heater bisa terlalu panas sementara bagian lain tetap dingin.' },
+  { key: 'tj-g8-3', t: 'g8', jenis: 'Klarifikasi', q: 'Bagaimana Arduino tahu kapan heater harus menyala?', a: 'LM35 menghasilkan 10 mV untuk tiap °C dan dibaca Arduino lewat pin A0. Program membandingkannya dengan suhu target. Di bawah target, relai menyambung heater; setelah tercapai, relai memutusnya.', lanjut: 'Pada 36 °C berapa tegangannya? 0,36 V.' },
+  { key: 'tj-g8-4', t: 'g8', jenis: 'Klarifikasi', q: 'Mengapa heater memakai relai, sedangkan blower cukup transistor?', a: 'Heater memakai listrik AC berdaya besar, jadi butuh saklar yang sanggup dan yang memisahkan Arduino dari jala-jala. Relai memenuhi keduanya. Blower memakai 12 V DC, dan kecepatannya perlu diatur, jadi cocok dengan transistor.' },
+  { key: 'tj-g8-5', t: 'g8', jenis: 'Kritis', q: 'Slide menyebut LM35 untuk mengatur suhu. Apakah itu tepat?', a: 'Kurang tepat. LM35 hanya mengukur suhu. Yang mengambil keputusan adalah Arduino, dan yang menjalankannya adalah relai dan heater. Alurnya: LM35, Arduino, relai, lalu heater.' },
+  { key: 'tj-g8-6', t: 'g8', jenis: 'Kritis', q: 'Apakah aman menghubungkan relai langsung ke pin 13 Arduino?', a: 'Tidak untuk rakitan nyata. Pin Arduino Uno dirancang untuk sekitar 20 mA dengan batas mutlak 40 mA, sedangkan relai 5 V bisa menarik sekitar 90 mA. Perlu transistor driver dengan resistor basis 1 kΩ dan dioda flyback di kumparan relai. (Tambahan dari luar slide.)', lanjut: 'Kalau memakai modul relai? Bisa langsung, karena modul umumnya sudah berisi driver dan dioda.' },
+  { key: 'tj-g8-7', t: 'g8', jenis: 'Kritis', q: 'Kalau relai macet dalam posisi menyambung, apa akibatnya bagi bayi?', a: 'Heater menyala terus walaupun Arduino sudah memerintahkan mati, sehingga bayi bisa kepanasan. Karena itu inkubator nyata wajib punya pengaman suhu yang terpisah dari pengendali utama, ditambah alarm. (Tambahan dari luar slide.)', lanjut: 'Mengapa harus terpisah? Agar kerusakan pada Arduino, sensor, atau relai utama tidak ikut melumpuhkan pengamannya.' },
+  { key: 'tj-g8-8', t: 'g8', jenis: 'Kritis', q: 'Kalau suhu tepat di sekitar target, apakah relai tidak akan terus hidup mati?', a: 'Bisa terjadi, dan kontak relai cepat aus. Solusinya histeresis, yaitu batas ON dan OFF dibuat berbeda. Contohnya heater menyala di bawah 35,5 °C dan mati di atas 36,5 °C. Angka ini hanya ilustrasi, bukan setelan klinis. (Tambahan dari luar slide.)' },
+  { key: 'tj-g8-9', t: 'g8', jenis: 'Kritis', q: 'Seberapa teliti pembacaan suhu dengan LM35 dan ADC Arduino?', a: 'Dengan referensi 5 V dan ADC 10 bit, satu langkah sekitar 4,9 mV atau 0,49 °C. Itu cukup kasar untuk bayi. Dengan referensi internal 1,1 V, satu langkah menjadi sekitar 0,11 °C. (Tambahan dari luar slide.)' },
+  { key: 'tj-g8-10', t: 'g8', jenis: 'Penerapan', q: 'Apa yang terjadi pada blower kalau RV1 diputar sampai paling bawah?', a: 'Tegangan basis turun di bawah sekitar 0,7 V, transistor OFF, dan blower berhenti. Pada inkubator itu berbahaya karena panas tidak tersebar. Alat nyata sebaiknya punya batas kecepatan minimum atau alarm kipas berhenti. (Tambahan dari luar slide.)' },
+  { key: 'tj-g8-11', t: 'g8', jenis: 'Penerapan', q: 'Bagaimana cara mengatur kecepatan blower dengan lebih efisien?', a: 'Dengan PWM: transistor hanya ON penuh atau OFF, dan kecepatan diatur dari lamanya ON. Di rangkaian slide, transistor bekerja setengah menghantar sehingga sebagian daya terbuang menjadi panas. PWM bisa langsung dari Arduino yang sudah ada. (Tambahan dari luar slide.)' },
+  { key: 'tj-gband-1', t: 'gband', jenis: 'Klarifikasi', q: 'Apa persamaan keempat rangkaian yang dipresentasikan?', a: 'Semuanya memakai sinyal kecil untuk mengendalikan beban yang lebih besar lewat transistor. Bebannya motor pompa pada tensimeter, relai pada contoh Kelompok 5, LED dan buzzer pada pacer, serta blower pada inkubator.' },
+  { key: 'tj-gband-2', t: 'gband', jenis: 'Kritis', q: 'Mengapa pacer CPET tidak memakai dioda flyback, sedangkan tiga rangkaian lain memakainya?', a: 'Dioda flyback dibutuhkan untuk beban berkumparan seperti motor, blower, dan relai, karena kumparan menimbulkan lonjakan tegangan saat arus diputus. LED tidak berkumparan dan buzzer kecil di pacer tidak memerlukannya. Dioda 1N4148 di pacer bertugas menahan arus balik dari CS.' },
+  { key: 'tj-gband-3', t: 'gband', jenis: 'Kritis', q: 'Dari keempat rangkaian, mana yang benar-benar memakai umpan balik?', a: 'Pengendali heater inkubator. Suhu diukur LM35, lalu hasilnya menentukan heater menyala atau mati. Tensimeter juga membaca sensor untuk menghentikan pompa pada tekanan target. Pacer dan contoh relai hanya memberi keluaran tanpa memeriksa hasilnya.' },
+  { key: 'tj-gband-4', t: 'gband', jenis: 'Penerapan', q: 'Kalau diminta menambahkan alarm pada tensimeter, bagian mana dari rangkaian lain yang bisa dipakai?', a: 'Saklar transistor dengan LED dan buzzer dari pacer Kelompok 7. Karena sinyalnya dari pin ATmega328P yang cukup kuat, satu transistor dengan resistor basis sudah memadai, tidak perlu Darlington atau pembentuk pulsa.' },
+  { key: 'tj-gband-5', t: 'gband', jenis: 'Penerapan', q: 'Bagaimana cara cepat menjelaskan rangkaian yang belum pernah dilihat?', a: 'Cari sumber dan ground, lalu bebannya. Setelah itu cari komponen yang mengendalikan beban dan sinyal yang masuk ke sana. Terakhir, sebutkan komponen pelindungnya dan alat kesehatan yang memakainya.' },
+];
+
+const CONTOH_2 = [
+  { t: 'g4', q: 'Tekanan manset 120 mmHg dibaca MPX4250 (0,204 V + 18,8 mV/kPa). Berapa Vout dan kode ADC 10 bit dengan Vref 5 V?', steps: ['P = 120 / 7,5 = 16 kPa', 'Vout = 0,204 + 0,0188 × 16 = 0,505 V', 'Kode = ⌊0,5048 / (5 / 1024)⌋ = ⌊103,4⌋ = 103'], a: 'Vout ≈ 0,505 V; kode 103', src: 'Contoh hitungan', calc: 'mpx' },
+  { t: 'g4', q: 'Berapa mmHg yang diwakili satu langkah ADC pada soal sebelumnya?', steps: ['Satu langkah = 5 / 1024 = 4,883 mV', 'Dalam kPa: 4,883 / 18,8 = 0,2597 kPa', 'Dalam mmHg: 0,2597 × 7,5 ≈ 1,95 mmHg'], a: '≈ 1,95 mmHg per langkah', src: 'Contoh hitungan', calc: 'mpx' },
+  { t: 'g5', q: 'Relai 5 V berhambatan 56 Ω digerakkan transistor dengan β = 100 dari sumber 5 V. Abaikan V_CE. Berapa R basis maksimum, dan arus basis jika dipakai 1 kΩ?', steps: ['Arus relai = 5 / 56 ≈ 89,3 mA', 'I_B minimum = 89,3 / 100 = 0,893 mA', 'R_B maks = (5 − 0,7) / 0,893 mA ≈ 4,8 kΩ', 'Dengan 1 kΩ: I_B = 4,3 mA, sekitar 4,8 kali minimum, jadi pasti jenuh'], a: 'R_B maks ≈ 4,8 kΩ; dengan 1 kΩ I_B = 4,3 mA', src: 'Contoh hitungan', calc: 'rb' },
+  { t: 'g5', q: 'Pajanan 80 kVp, 100 mA, 0,2 s. Hitung mAs dan perkiraan energi yang menjadi panas (tegangan dianggap konstan, 99% menjadi panas).', steps: ['mAs = 100 × 0,2 = 20 mAs', 'E = kV × mAs = 80 × 20 = 1600 J', 'Panas = 0,99 × 1600 = 1584 J'], a: '20 mAs; ≈ 1584 J menjadi panas', src: 'Contoh hitungan', calc: 'mas' },
+  { t: 'g7', q: 'Hitung periode dan rpm pacer saat RV1 = 500 kΩ, memakai V_P = 5,85 V dan V_V = 1,55 V.', steps: ['R_T = 680 + 500 = 1180 kΩ', 'ln[(9 − 1,55) / (9 − 5,85)] = ln(2,365) = 0,861', 'T = 1,18 × 10⁶ × 10⁻⁶ × 0,861 = 1,016 s', 'rpm = 60 / 1,016 ≈ 59,1'], a: 'T ≈ 1,016 s; ≈ 59,1 rpm (simulasi: 59,3 rpm)', src: 'Slide 10–11', calc: 'ujt' },
+  { t: 'g7', q: 'Berapa R_T agar pacer tepat 60 rpm? Berapa RV1-nya?', steps: ['T = 60 / 60 = 1 s', 'R_T = T / (C_T × 0,861) = 1 / (10⁻⁶ × 0,8608) ≈ 1,162 MΩ', 'RV1 = 1162 − 680 ≈ 482 kΩ'], a: 'R_T ≈ 1,162 MΩ; RV1 ≈ 482 kΩ', src: 'Dikembangkan dari slide 10', calc: 'ujt' },
+  { t: 'g8', q: 'LM35 berada di 34 °C dan dibaca Arduino (10 bit, 5 V). Berapa kode ADC dan suhu yang ditampilkan?', steps: ['Vout = 34 × 10 mV = 0,34 V', 'Kode = ⌊0,34 / 0,0048828⌋ = ⌊69,6⌋ = 69', 'Suhu = 69 × 0,48828 ≈ 33,7 °C'], a: 'Kode 69; terbaca ≈ 33,7 °C', src: 'Suhu dari slide 6', calc: 'lm35' },
+  { t: 'g8', q: 'RV1 blower di posisi paling atas. Hitung arus basis dan arus kolektor maksimum jika β = 100.', steps: ['V Thevenin = 12 × 10 / 20 = 6 V; R Thevenin = 10k ∥ 10k = 5 kΩ', 'I_B = (6 − 0,7) / (5k + 5k) = 0,53 mA', 'I_C maks = 100 × 0,53 = 53 mA'], a: 'I_B = 0,53 mA; I_C maks ≈ 53 mA', src: 'Nilai komponen dari slide 7' },
+];
+const CONTOH_3 = [
+  { t: 'xdaya', q: 'Trafo 9 V rms, jembatan dioda 0,7 V, C1 = 2200 µF, beban 0,5 A, 50 Hz. Apakah 7805 masih mendapat masukan minimal 7 V?', steps: ['V puncak = 9 × 1,414 − 1,4 ≈ 11,33 V', 'Ripple = 0,5 / (2 × 50 × 2200 × 10⁻⁶) ≈ 2,27 V', 'V minimum = 11,33 − 2,27 ≈ 9,06 V, di atas 7 V'], a: 'Ya, tegangan terendahnya ≈ 9,06 V', src: 'Contoh hitungan', calc: 'psu' },
+  { t: 'xwaktu', q: 'Rancang pacer 1 Hz dengan 555 astabil: RA = 10 kΩ, C = 10 µF. Berapa RB?', steps: ['RA + 2RB = 1,44 / (f × C) = 1,44 / 10⁻⁵ = 144 kΩ', 'RB = (144 − 10) / 2 = 67 kΩ', 'Nilai standar 68 kΩ memberi f = 1,44 / (146k × 10µ) ≈ 0,986 Hz ≈ 59,2 rpm'], a: 'RB = 67 kΩ, pakai 68 kΩ (≈ 59,2 rpm)', src: 'Contoh hitungan', calc: 'astabil' },
+  { t: 'xwaktu', q: 'Timer 555 monostabil diinginkan 60 detik dengan C = 100 µF. Berapa R?', steps: ['R = t / (1,1 × C)', 'R = 60 / (1,1 × 10⁻⁴) ≈ 545 kΩ', 'Pakai 560 kΩ: t = 1,1 × 560k × 100µ = 61,6 s'], a: 'R ≈ 545 kΩ; dengan 560 kΩ ≈ 61,6 s', src: 'Contoh hitungan', calc: 'mono' },
+  { t: 'xgerak', q: 'Fototerapi LED 24 V, arus puncak 2 A, duty 60%, MOSFET R_DS(on) = 50 mΩ. Hitung daya rata-rata dari catu dan panas di MOSFET.', steps: ['P catu = 24 × 2 × 0,6 = 28,8 W', 'P MOSFET = 2² × 0,05 × 0,6 = 0,12 W'], a: '28,8 W; panas MOSFET hanya 0,12 W', src: 'Contoh hitungan', calc: 'pwm' },
+  { t: 'xpanas', q: 'Heater inkubator 200 W, 220 V. Hitung arus dan hambatannya.', steps: ['I = P / V = 200 / 220 ≈ 0,909 A', 'R = V² / P = 48400 / 200 = 242 Ω'], a: '≈ 0,909 A; 242 Ω', src: 'Contoh hitungan', calc: 'heater' },
+  { t: 'xpantau', q: 'Dokter meminta 500 mL dalam 4 jam dengan set 20 tetes/mL. Berapa tetes per menit?', steps: ['Laju = 500 / 4 = 125 mL/jam', 'Tetes/menit = 125 × 20 / 60 ≈ 41,7'], a: '≈ 42 tetes/menit', src: 'Contoh hitungan', calc: 'tetes' },
+];
+
+const KASUS_2 = {
+  judul: 'Cari kerusakannya', intro: 'Rangkaian dari presentasi kelas tidak bekerja. Tentukan penyebabnya selangkah demi selangkah.',
+  langkah: ['Amati gejala', 'Ukur', 'Perbaiki'],
+  list: [
+    { id: 'c1', short: 'Relai tidak menarik', intro: 'Rangkaian BC547 Kelompok 5 dirakit persis seperti gambar. Tombol ditekan, relai diam.', verdict: 'R5 terlalu besar (10 MΩ)', end: 'Arus basis harus cukup untuk menghasilkan arus kumparan relai.', steps: [
+      { info: 'Baterai 5 V normal. Relai bekerja bila kumparannya dihubungkan langsung ke 5 V.', q: 'Bagian mana yang paling dicurigai?', o: ['Jalur basis transistor', 'Kumparan relai', 'Baterai', 'Kontak relai'], a: 0, w: 'Relai dan baterai sudah terbukti baik, jadi masalahnya di pengendalinya.' },
+      { info: 'Saat tombol ditekan, arus basis terukur 0,43 µA.', q: 'Apa artinya?', o: ['Transistor sudah jenuh', 'Arus basis jauh terlalu kecil', 'Relai rusak', 'Dioda terbalik'], a: 1, w: 'Relai butuh puluhan mA. Dengan β 200, arus kolektornya hanya 0,086 mA.' },
+      { info: 'R5 tertulis 10000k.', q: 'Perbaikan yang tepat?', o: ['Ganti R5 dengan 100 MΩ', 'Lepas dioda D4', 'Ganti R5 dengan sekitar 1 kΩ', 'Ganti baterai dengan 220 V'], a: 2, w: 'I_B menjadi 4,3 mA. Untuk relai 90 mA, transistor sebaiknya 2N2222 agar tidak terlalu dekat batas 100 mA BC547.' } ] },
+    { id: 'c2', short: 'Transistor pompa sering mati', intro: 'Pompa tensimeter bekerja beberapa kali, lalu 2N2222 rusak. Transistor diganti, rusak lagi.', verdict: 'Dioda flyback tidak bekerja', end: 'Setiap beban berkumparan perlu dioda paralel terbalik.', steps: [
+      { info: 'Arus motor normal, transistor tidak panas saat pompa berjalan.', q: 'Kapan kerusakan paling mungkin terjadi?', o: ['Saat motor berputar stabil', 'Saat motor dimatikan', 'Saat LCD menyala', 'Saat tombol dilepas'], a: 1, w: 'Kumparan membangkitkan lonjakan tegangan ketika arusnya diputus.' },
+      { info: 'Osiloskop di kolektor menunjukkan lonjakan puluhan volt saat motor OFF.', q: 'Komponen mana yang harus diperiksa?', o: ['R2 10 kΩ', 'RV1', 'D1 1N4007', 'MPX4250'], a: 2, w: 'D1 seharusnya menahan lonjakan itu di sekitar +V + 0,7 V.' },
+      { info: 'D1 ternyata putus.', q: 'Bagaimana memasang penggantinya?', o: ['Katoda ke +V, anoda ke kolektor', 'Katoda ke kolektor, anoda ke +V', 'Seri dengan motor', 'Antara basis dan emitor'], a: 0, w: 'Jika terbalik, dioda menghubungsingkat motor saat transistor ON.' } ] },
+    { id: 'c3', short: 'Pacer terlalu lambat', intro: 'Pacer CPET hanya mencapai 41,7 rpm padahal diinginkan 60 rpm.', verdict: 'R_T terlalu besar', end: 'Irama ditentukan R_T × C_T.', steps: [
+      { info: 'LED dan buzzer aktif normal tiap ketukan.', q: 'Blok mana yang mengatur irama?', o: ['Darlington', 'Pembentuk pulsa', 'Osilator relaksasi', 'Indikator'], a: 2, w: 'Blok lain hanya memperpanjang pulsa dan menggerakkan indikator.' },
+      { info: 'Periode terukur 1,438 s.', q: 'Berapa R_T saat ini?', o: ['680 kΩ', '1,18 MΩ', '1,08 MΩ', '1,68 MΩ'], a: 3, w: 'Sesuai tabel: RV1 di 0% berarti 1 MΩ, ditambah RT1 680 kΩ.' },
+      { info: 'Target 60 rpm, T = 1 s.', q: 'Apa yang dilakukan?', o: ['Kecilkan hambatan RV1 menjadi sekitar 480 kΩ', 'Besarkan CT menjadi 2 µF', 'Ganti RL', 'Naikkan RS'], a: 0, w: 'R_T ≈ 1,16 MΩ memberi T ≈ 1 s. Di tabel ini posisi RV1 sekitar 50%.' } ] },
+    { id: 'c4', short: 'Heater inkubator terus menyala', intro: 'Suhu inkubator terus naik melewati target. Heater tidak pernah mati.', verdict: 'Kontak relai lengket, tanpa pengaman cadangan', end: 'Pada alat nyata, segera pindahkan bayi dan hentikan pemakaian alat.', steps: [
+      { info: 'Serial monitor menunjukkan suhu terbaca benar.', q: 'Apa yang bisa disimpulkan?', o: ['LM35 rusak', 'Sensor bekerja, masalah ada setelah Arduino', 'Blower rusak', 'RV1 terbalik'], a: 1, w: 'Pembacaan suhu benar berarti jalur LM35 ke A0 baik.' },
+      { info: 'Pin 13 sudah LOW, tetapi heater tetap mendapat tegangan.', q: 'Kerusakannya di mana?', o: ['Program Arduino', 'Kabel LM35', 'Kontak relai menempel', 'Potensiometer'], a: 2, w: 'Kontak bisa menyatu karena busur api setelah sering ON-OFF.' },
+      { info: 'Relai diganti.', q: 'Apa yang harus ditambahkan agar kejadian ini tidak berbahaya lagi?', o: ['LED indikator', 'Termostat pengaman NC seri dengan heater', 'Kapasitor lebih besar', 'Resistor pull-down'], a: 1, w: 'Pengaman yang terpisah memutus heater walaupun relai atau program gagal.' } ] },
+  ],
+};
+
+const PILAH_2 = {
+  judul: 'Pilah komponen ke tugasnya', tanya: 'Apa tugas utama komponen ini di rangkaiannya?',
+  kategori: {
+    sensor: { n: 'Sensor & masukan', eg: 'MPX4250, LM35, tombol' }, kendali: { n: 'Pengendali & pewaktu', eg: 'ATmega328P, Arduino, osilator' },
+    saklar: { n: 'Saklar', eg: 'Transistor, relai' }, lindung: { n: 'Pelindung & pembatas', eg: 'Dioda flyback, resistor basis' }, beban: { n: 'Beban & indikator', eg: 'Motor, LED, heater' },
+  },
+  items: [
+    { t: 'MPX4250 pada tensimeter', c: 'sensor', w: 'Mengubah tekanan menjadi tegangan.' }, { t: 'LM35 pada inkubator', c: 'sensor', w: 'Mengukur suhu.' }, { t: 'Tombol start tensimeter', c: 'sensor', w: 'Memberi perintah ke mikrokontroler.' },
+    { t: 'ATmega328P', c: 'kendali', w: 'Membaca sensor dan memutuskan.' }, { t: 'Arduino pada kendali heater', c: 'kendali', w: 'Membandingkan suhu dengan target.' }, { t: 'RT1, RV1, dan CT pada pacer', c: 'kendali', w: 'Menentukan irama.' },
+    { t: '2N2222 di jalur motor pompa', c: 'saklar', w: 'Menyalakan dan mematikan motor.' }, { t: 'Relai heater inkubator', c: 'saklar', w: 'Menyambung dan memutus AC.' }, { t: 'Pasangan Darlington Q3–Q4', c: 'saklar', w: 'Saklar LED dan buzzer.' }, { t: 'BC547 pada rangkaian relai', c: 'saklar', w: 'Mengalirkan arus kumparan.' },
+    { t: '1N4007 paralel motor', c: 'lindung', w: 'Menyalurkan arus kumparan saat OFF.' }, { t: 'R3 1 kΩ ke basis 2N2222', c: 'lindung', w: 'Membatasi arus basis.' }, { t: 'RL 400 Ω pada pacer', c: 'lindung', w: 'Membatasi arus LED.' }, { t: 'Rumah tabung sinar-X', c: 'lindung', w: 'Menahan radiasi selain berkas utama.' },
+    { t: 'Motor DC tensimeter', c: 'beban', w: 'Memompa manset.' }, { t: 'Blower inkubator', c: 'beban', w: 'Menyebarkan panas.' }, { t: 'Buzzer pacer', c: 'beban', w: 'Penanda bunyi.' }, { t: 'Heater inkubator', c: 'beban', w: 'Menghasilkan panas.' }, { t: 'LCD 16×2', c: 'beban', w: 'Menampilkan hasil.' },
+  ],
+};
+const PILAH_3 = {
+  judul: 'Pilih rangkaian yang tepat', tanya: 'Kebutuhan ini diselesaikan dengan rangkaian apa?',
+  kategori: {
+    daya: { n: 'Catu daya & cadangan', eg: 'Rangkaian 25–26' }, waktu: { n: 'Timer 555', eg: 'Rangkaian 27–28' }, gerak: { n: 'H-bridge & PWM', eg: 'Rangkaian 29–30' },
+    panas: { n: 'Kendali heater AC', eg: 'Rangkaian 31–32' }, pantau: { n: 'Sensor optik & pengunci', eg: 'Rangkaian 33–34' },
+  },
+  items: [
+    { t: 'Mengubah 220 V AC menjadi 5 V DC', c: 'daya', w: 'Trafo, penyearah, kapasitor, 7805.' }, { t: 'Infusion pump tetap menyala saat listrik padam', c: 'daya', w: 'Diode-OR ke baterai.' }, { t: 'Mencegah baterai mengalir balik ke adaptor', c: 'daya', w: 'Tugas dioda pada diode-OR.' },
+    { t: 'LED berkedip 1 Hz tanpa mikrokontroler', c: 'waktu', w: '555 astabil.' }, { t: 'Lampu UV mati sendiri setelah satu menit', c: 'waktu', w: '555 monostabil.' }, { t: 'Alarm bunyi putus-putus', c: 'waktu', w: '555 astabil.' },
+    { t: 'Motor syringe pump maju dan mundur', c: 'gerak', w: 'H-bridge.' }, { t: 'Meredupkan lampu operasi LED', c: 'gerak', w: 'PWM.' }, { t: 'Mengatur kecepatan blower CPAP', c: 'gerak', w: 'PWM.' }, { t: 'Menaikkan dan menurunkan tempat tidur pasien', c: 'gerak', w: 'H-bridge.' },
+    { t: 'Menyalakan heater 220 V tanpa kontak mekanis', c: 'panas', w: 'Optotriac + TRIAC.' }, { t: 'Memutus heater saat program hang', c: 'panas', w: 'Termostat pengaman seri.' }, { t: 'Memisahkan pin mikrokontroler dari 220 V dengan cahaya', c: 'panas', w: 'Optotriac.' },
+    { t: 'Menghitung tetesan infus', c: 'pantau', w: 'LED IR + fototransistor.' }, { t: 'Lampu panggilan tetap menyala setelah tombol dilepas', c: 'pantau', w: 'Relai pengunci.' }, { t: 'Mendeteksi infus berhenti menetes', c: 'pantau', w: 'Tidak ada pulsa dari sensor tetes.' },
+  ],
+};
+
+const UJIAN_2 = {
+  esai: [
+    { q: 'Jelaskan rangkaian tensimeter Kelompok 4 dari tombol ditekan sampai hasil tampil di LCD, lengkap dengan fungsi tiap komponen.', kunci: ['Tombol + pull-down R2 ke PD2', 'PD3 → R3 → 2N2222 → motor, dioda 1N4007', 'MPX4250 → ADC0 → hitung', 'Metode osilometrik, tekanan turun bertahap', 'LCD dan RV1 kontras'], topik: ['g4'] },
+    { q: 'Mengapa rangkaian transistor dan relai pada slide Kelompok 5 belum bisa disebut rangkaian mesin rontgen? Apa yang harus ada pada rangkaian daya tabung sinar-X?', kunci: ['Hanya saklar kendali bertegangan rendah', 'Trafo tegangan tinggi antara anoda dan katoda', 'Arus filamen untuk emisi elektron', 'Panel kontrol kVp, mA, waktu', 'R5 10 MΩ terlalu besar'], topik: ['g5'] },
+    { q: 'Jelaskan cara kerja pacer irama kayuh dari baterai sampai LED menyala, dan bagaimana irama diatur.', kunci: ['CT terisi lewat RT1 + RV1', 'Pemicuan pada V_P ≈ 6 V oleh UJT ekuivalen', 'Pengosongan lewat RK, pulsa di K', 'D1, CS, RS memperpanjang pulsa ± 0,1 s', 'Darlington sebagai saklar', 'R_T besar → irama lambat'], topik: ['g7'] },
+    { q: 'Tunjukkan dua hal yang perlu diperbaiki pada rangkaian heater inkubator di slide dan jelaskan alasannya.', kunci: ['Relai langsung dari pin: arus ± 90 mA melebihi 40 mA', 'Perlu transistor, resistor basis, dan dioda flyback', 'Perlu pengaman suhu terpisah (termostat NC seri)'], topik: ['g8'] },
+    { q: 'Bandingkan penggunaan transistor pada keempat presentasi: jenis, beban, dan komponen pelindungnya.', kunci: ['2N2222 motor pompa dan blower', 'BC547 relai; Darlington LED dan buzzer', 'Resistor basis selalu ada', 'Dioda flyback hanya untuk beban berkumparan'], topik: ['gband', 'g4', 'g5', 'g7', 'g8'] },
+  ],
+  rantai: [
+    { t: 'Satu pola driver di empat alat', d: 'Sinyal kecil → resistor basis → transistor → beban, dengan dioda flyback bila berkumparan.', ids: ['g4', 'g5', 'g7', 'g8'] },
+    { t: 'Kendali umpan balik', d: 'Sensor (MPX4250 atau LM35) → mikrokontroler → saklar → pompa atau heater → besaran berubah → sensor lagi.', ids: ['g4', 'g8'] },
+  ],
+};
+const UJIAN_3 = {
+  esai: [
+    { q: 'Gambarkan dengan kata-kata urutan catu daya linear 5 V dan jelaskan bentuk tegangan di tiap tahap.', kunci: ['Trafo: AC lebih rendah dan terisolasi', 'Jembatan: DC berdenyut 100 Hz', 'Kapasitor: DC dengan ripple', '7805: 5 V stabil'], topik: ['xdaya'] },
+    { q: 'Bandingkan osilator UJT, 555, dan mikrokontroler sebagai pemandu irama ergometer.', kunci: ['UJT: pulsa sempit, perlu pembentuk pulsa', '555: keluaran persegi, f = 1,44/((RA+2RB)C)', 'Mikrokontroler: paling tepat dan fleksibel'], topik: ['xwaktu'] },
+    { q: 'Jelaskan cara H-bridge membalik arah motor dan kombinasi saklar yang berbahaya. Berikan contoh alkesnya.', kunci: ['Q1+Q4 maju, Q3+Q2 mundur', 'Q1+Q2 atau Q3+Q4 hubung singkat', 'Dead time dan dioda flyback', 'Syringe pump, tempat tidur pasien'], topik: ['xgerak'] },
+    { q: 'Rancang kendali heater inkubator yang aman, mulai dari pin mikrokontroler sampai heater 220 V.', kunci: ['Isolasi: optotriac + TRIAC atau relai + driver', 'Termostat pengaman NC seri', 'Sekering', 'Pengaman bekerja tanpa mikrokontroler'], topik: ['xpanas'] },
+    { q: 'Sebutkan aturan menggambar skema yang baik dan jelaskan akibatnya jika dilanggar.', kunci: ['+V atas, ground bawah, kiri ke kanan', 'Titik pada sambungan', 'Kode dan nilai komponen', 'Satu gaya simbol', 'Kepala gambar'], topik: ['xsimbol'] },
+  ],
+  rantai: [
+    { t: 'Isi inkubator bayi', d: 'Catu daya → pengukur suhu → PWM blower → optotriac atau relai heater → termostat pengaman.', ids: ['xdaya', 'xgerak', 'xpanas', 'xcari'] },
+    { t: 'Isi infusion pump', d: 'Baterai cadangan → motor lewat H-bridge → sensor tetes → alarm.', ids: ['xdaya', 'xgerak', 'xpantau', 'xcari'] },
+  ],
+};
+
+/* ----- Kalkulator & soal acak tambahan ----- */
+Object.assign(CALC, {
+  mpx: { nama: 'MPX4250: tekanan ke tegangan', topik: 'g4', rumus: 'Vout = 0,204 + 0,0188 × P(kPa)', forward: true,
+    vars: { P: { n: 'Tekanan manset', s: 'P', u: 'mmHg', plain: true, nol: true, presets: [['80', '80'], ['120', '120'], ['200', '200']] } },
+    out: [{ sym: 'P', u: 'kPa', fmt: x => nf(x, 4) + ' kPa', f: 'P / 7,5', s: '{P} / 7,5', fn: v => v.P / 7.5 }, { sym: 'Vout', u: 'V', f: '0,204 + 0,0188 × P(kPa)', s: '0,204 + 0,0188 × {P} / 7,5', fn: v => 0.204 + 0.0188 * v.P / 7.5 }, { sym: 'Kode ADC', u: '', fmt: x => String(x), f: '⌊Vout / (5/1024)⌋', s: '⌊Vout / 4,883 mV⌋', fn: v => Math.min(1023, Math.floor((0.204 + 0.0188 * v.P / 7.5) / (5 / 1024))) }],
+    valid: v => v.P > 1875 ? 'Melebihi rentang sensor (1.875 mmHg).' : null, ex: { P: '120' } },
+  mas: { nama: 'mAs dan panas anoda', topik: 'g5', rumus: 'mAs = mA × s, E = kVp × mAs', forward: true,
+    vars: { kv: { n: 'Tegangan tabung', s: 'kVp', u: 'kV', plain: true }, ma: { n: 'Arus tabung', s: 'mA', u: 'mA', plain: true }, t: { n: 'Waktu', s: 't', u: 's' } },
+    out: [{ sym: 'mAs', u: '', fmt: x => nf(x) + ' mAs', f: 'mA × s', s: '{ma} × {t}', fn: v => v.ma * v.t }, { sym: 'Energi', u: '', fmt: x => nf(x) + ' J', f: 'kVp × mAs (tegangan dianggap konstan)', s: '{kv} × {ma} × {t}', fn: v => v.kv * v.ma * v.t }, { sym: 'Panas', u: '', fmt: x => nf(x) + ' J', f: '0,99 × E', s: '0,99 × {kv} × {ma} × {t}', fn: v => 0.99 * v.kv * v.ma * v.t }],
+    ex: { kv: '80', ma: '100', t: '0,2' } },
+  ujt: { nama: 'Pacer UJT: periode dan rpm', topik: 'g7', rumus: 'T = RT · CT · ln[(VBB − VV)/(VBB − VP)]', forward: true,
+    vars: { R1: { n: 'RT1', s: 'RT1', u: 'Ω' }, RV: { n: 'RV1 (hambatan terpasang)', s: 'RV1', u: 'Ω', nol: true }, C: { n: 'CT', s: 'CT', u: 'F' }, B: { n: 'Tegangan baterai', s: 'VBB', u: 'V' }, P: { n: 'Tegangan puncak', s: 'VP', u: 'V' }, V: { n: 'Tegangan lembah', s: 'VV', u: 'V' } },
+    out: [{ sym: 'RT', u: 'Ω', f: 'RT1 + RV1', s: '{R1} + {RV}', fn: v => v.R1 + v.RV }, { sym: 'T', u: 's', f: 'RT · CT · ln[(VBB − VV)/(VBB − VP)]', s: '({R1} + {RV}) × {C} × ln[({B} − {V}) / ({B} − {P})]', fn: v => (v.R1 + v.RV) * v.C * Math.log((v.B - v.V) / (v.B - v.P)) }, { sym: 'Irama', u: '', fmt: x => nf(x) + ' rpm', f: '60 / T', s: '60 / T', fn: v => 60 / ((v.R1 + v.RV) * v.C * Math.log((v.B - v.V) / (v.B - v.P))) }],
+    valid: v => !(v.V < v.P && v.P < v.B) ? 'Harus VV < VP < VBB.' : null, ex: { R1: '680k', RV: '500k', C: '1u', B: '9', P: '5,85', V: '1,55' } },
+  lm35: { nama: 'LM35 ke kode ADC', topik: 'g8', rumus: 'V = 10 mV/°C × T', forward: true,
+    vars: { T: { n: 'Suhu', s: 'T', u: '°C', plain: true, presets: [['34', '34'], ['36,5', '36,5']] }, Vr: { n: 'Vref ADC 10 bit', s: 'Vref', u: 'V', presets: [['5 V', '5'], ['1,1 V', '1,1']] } },
+    out: [{ sym: 'Vout', u: 'V', f: '0,01 × T', s: '0,01 × {T}', fn: v => 0.01 * v.T }, { sym: 'Kode', u: '', fmt: x => String(x), f: '⌊Vout / (Vref/1024)⌋', s: '⌊0,01 × {T} / ({Vr} / 1024)⌋', fn: v => Math.min(1023, Math.floor(0.01 * v.T / (v.Vr / 1024) + 1e-9)) }, { sym: 'Resolusi', u: '', fmt: x => nf(x, 3) + ' °C', f: 'Vref / 1024 / 0,01', s: '{Vr} / 1024 / 0,01', fn: v => v.Vr / 10.24 }],
+    ex: { T: '34', Vr: '5' } },
+  psu: { nama: 'Catu daya 7805', topik: 'xdaya', rumus: 'Vp = Vrms√2 − 1,4; ripple = I/(2fC)', forward: true,
+    vars: { V: { n: 'Tegangan sekunder trafo (rms)', s: 'Vrms', u: 'V' }, I: { n: 'Arus beban', s: 'I', u: 'A' }, C: { n: 'Kapasitor C1', s: 'C', u: 'F' } },
+    out: [{ sym: 'V puncak', u: 'V', f: 'Vrms × √2 − 1,4', s: '{V} × 1,414 − 1,4', fn: v => v.V * Math.SQRT2 - 1.4 }, { sym: 'Ripple', u: 'V', f: 'I / (2 × 50 × C)', s: '{I} / (100 × {C})', fn: v => v.I / (100 * v.C) }, { sym: 'V minimum', u: 'V', f: 'V puncak − ripple', s: 'V puncak − ripple', fn: v => v.V * Math.SQRT2 - 1.4 - v.I / (100 * v.C) }],
+    extra(u, r, v) { const m = v.V * Math.SQRT2 - 1.4 - v.I / (100 * v.C); return !isFinite(m) ? '' : m >= 7 ? 'Cukup untuk 7805 (minimal sekitar 7 V).' : '<b>Kurang untuk 7805.</b> Perbesar C1 atau tegangan trafo.'; }, ex: { V: '9', I: '500m', C: '2200u' } },
+  astabil: { nama: '555 astabil', topik: 'xwaktu', rumus: 'f = 1,44 / ((RA + 2RB)C)', forward: true,
+    vars: { A: { n: 'RA', s: 'RA', u: 'Ω' }, B: { n: 'RB', s: 'RB', u: 'Ω' }, C: { n: 'C', s: 'C', u: 'F' } },
+    out: [{ sym: 'f', u: 'Hz', f: '1,44 / ((RA + 2RB)C)', s: '1,44 / (({A} + 2 × {B}) × {C})', fn: v => 1.44 / ((v.A + 2 * v.B) * v.C) }, { sym: 'Duty', u: '', fmt: x => nf(x, 3) + '%', f: '(RA + RB) / (RA + 2RB)', s: '({A} + {B}) / ({A} + 2 × {B})', fn: v => 100 * (v.A + v.B) / (v.A + 2 * v.B) }],
+    ex: { A: '10k', B: '68k', C: '10u' } },
+  mono: { nama: '555 monostabil', topik: 'xwaktu', rumus: 't = 1,1 · R · C',
+    vars: { t: { n: 'Lama pulsa', s: 't', u: 's' }, R: { n: 'Hambatan', s: 'R', u: 'Ω' }, C: { n: 'Kapasitansi', s: 'C', u: 'F' } },
+    solve: { t: { f: 't = 1,1RC', s: '1,1 × {R} × {C}', fn: v => 1.1 * v.R * v.C }, R: { f: 'R = t / (1,1C)', s: '{t} / (1,1 × {C})', fn: v => v.t / (1.1 * v.C) }, C: { f: 'C = t / (1,1R)', s: '{t} / (1,1 × {R})', fn: v => v.t / (1.1 * v.R) } },
+    def: 't', ex: { R: '100k', C: '10u', t: '60' } },
+  pwm: { nama: 'PWM dan panas MOSFET', topik: 'xgerak', rumus: 'V = D × Vcc, P = I² · R · D', forward: true,
+    vars: { V: { n: 'Tegangan catu', s: 'V', u: 'V' }, D: { n: 'Duty cycle', s: 'D', u: '%', plain: true }, I: { n: 'Arus saat ON', s: 'I', u: 'A' }, R: { n: 'R_DS(on)', s: 'R', u: 'Ω' } },
+    out: [{ sym: 'V rata-rata', u: 'V', f: 'D × V', s: '{D}% × {V}', fn: v => v.D / 100 * v.V }, { sym: 'Daya catu', u: 'W', f: 'V × I × D', s: '{V} × {I} × {D}%', fn: v => v.V * v.I * v.D / 100 }, { sym: 'Panas MOSFET', u: 'W', f: 'I² × R × D', s: '{I}² × {R} × {D}%', fn: v => v.I * v.I * v.R * v.D / 100 }],
+    valid: v => v.D > 100 ? 'Duty cycle maksimum 100%.' : null, ex: { V: '24', D: '60', I: '2', R: '50m' } },
+  heater: { nama: 'Daya heater', topik: 'xpanas', rumus: 'P = V × I = V² / R', forward: true,
+    vars: { V: { n: 'Tegangan', s: 'V', u: 'V' }, P: { n: 'Daya', s: 'P', u: 'W' } },
+    out: [{ sym: 'Arus', u: 'A', f: 'P / V', s: '{P} / {V}', fn: v => v.P / v.V }, { sym: 'Hambatan', u: 'Ω', f: 'V² / P', s: '{V}² / {P}', fn: v => v.V * v.V / v.P }], ex: { V: '220', P: '200' } },
+  tetes: { nama: 'Laju infus', topik: 'xpantau', rumus: 'mL/jam = tetes/menit × 60 / faktor',
+    vars: { Q: { n: 'Laju', s: 'Q', u: 'mL/jam', plain: true }, N: { n: 'Tetes per menit', s: 'N', u: 'tetes/menit', plain: true }, F: { n: 'Faktor tetes', s: 'F', u: 'tetes/mL', plain: true, presets: [['Makro 20', '20'], ['Mikro 60', '60']] } },
+    solve: { Q: { f: 'Q = N × 60 / F', s: '{N} × 60 / {F}', fn: v => v.N * 60 / v.F }, N: { f: 'N = Q × F / 60', s: '{Q} × {F} / 60', fn: v => v.Q * v.F / 60 } },
+    def: 'Q', ex: { N: '40', F: '20', Q: '125' } },
+});
+CALC_GROUPS.push(['Rangkaian presentasi kelas', ['mpx', 'mas', 'ujt', 'lm35']], ['Rangkaian lain', ['psu', 'astabil', 'mono', 'pwm', 'heater', 'tetes']]);
+GEN.push(
+  { t: 'g8', fn() { const T = rnd([25, 30, 32, 36, 37, 40]), f = x => nf(x, 3) + ' V'; return mcq('g8', `LM35 berada pada suhu ${T} °C. Berapa tegangan keluarannya?`, f(T / 100), [f(T / 10), f(T / 1000), f(T / 50), f(T)], `V = 10 mV/°C × ${T} = ${f(T / 100)}.`); } },
+  { t: 'g7', fn() { const T = rnd([0.6, 0.75, 0.8, 1.2, 1.25, 1.5]), f = x => nf(x, 3) + ' rpm'; return mcq('g7', `Periode pacer terukur ${nf(T)} s. Berapa iramanya?`, f(60 / T), [f(60 * T), f(1 / T), f(30 / T), f(120 / T)], `rpm = 60 / T = 60 / ${nf(T)} = ${f(60 / T)}.`); } },
+  { t: 'g5', fn() { const m = rnd([50, 100, 200, 300]), s = rnd([0.05, 0.1, 0.2, 0.5]), f = x => nf(x, 4) + ' mAs'; return mcq('g5', `Pajanan ${m} mA selama ${nf(s)} s. Berapa mAs?`, f(m * s), [f(m / s), f(m * s * 10), f(m * s / 10), f(m * s * 2)], `mAs = ${m} × ${nf(s)} = ${f(m * s)}.`); } },
+  { t: 'xwaktu', fn() { const R = rnd([10e3, 47e3, 100e3, 220e3, 470e3]), C = rnd([1e-6, 10e-6, 100e-6]), t = 1.1 * R * C, f = x => eng(x, 's', 3); return mcq('xwaktu', `555 monostabil dengan R = ${eng(R, 'Ω')} dan C = ${eng(C, 'F')}. Berapa lama pulsanya?`, f(t), [f(R * C), f(0.693 * R * C), f(t * 10), f(1.44 * R * C)], `t = 1,1RC = ${f(t)}.`); } },
+  { t: 'xpantau', fn() { const N = rnd([15, 20, 30, 40, 50]), F = rnd([20, 60]), f = x => nf(x, 4) + ' mL/jam'; return mcq('xpantau', `Infus menetes ${N} tetes/menit dengan set ${F} tetes/mL. Berapa lajunya?`, f(N * 60 / F), [f(N * F / 60), f(N * 60), f(N / F), f(N * 120 / F)], `${N} × 60 / ${F} = ${f(N * 60 / F)}.`); } },
+  { t: 'xgerak', fn() { const V = rnd([12, 24]), D = rnd([20, 25, 40, 60, 75]), f = x => nf(x, 3) + ' V'; return mcq('xgerak', `PWM ${V} V dengan duty ${D}%. Berapa tegangan rata-ratanya?`, f(V * D / 100), [f(V * (100 - D) / 100), f(V), f(V * D / 200), f(V * D / 50)], `${D}% × ${V} V = ${f(V * D / 100)}.`); } },
+);
+
+const BAB_2 = {
+  id: 'b2', nomor: 2, label: 'Modul 2', judul: 'Rangkaian dari Presentasi Kelas',
+  lede: 'Empat presentasi Menggambar Teknik: tensimeter digital (Kelompok 4), X-ray (Kelompok 5), pacer CPET (Kelompok 7), dan inkubator bayi (Kelompok 8). Rangkaian 16 sampai 24.',
+  topik: [T_G4, T_G5, T_G7, T_G8, T_GBAND], kuis: KUIS_2, kartu: KARTU_2, contoh: CONTOH_2, kasus: KASUS_2, pilah: PILAH_2, tanya: TANYA_2, ujian: UJIAN_2,
+};
+const BAB_3 = {
+  id: 'b3', nomor: 3, label: 'Modul 3', judul: 'Rangkaian Lain di Alat Kesehatan',
+  lede: 'Rangkaian yang belum dibahas di presentasi, ditambah simbol dan aturan menggambar skema. Rangkaian 25 sampai 34, seluruhnya tambahan dari luar slide.',
+  topik: [X_SIMBOL, X_DAYA, X_WAKTU, X_GERAK, X_PANAS, X_PANTAU, X_CARI], kuis: KUIS_3, kartu: KARTU_3, contoh: CONTOH_3, pilah: PILAH_3, ujian: UJIAN_3,
+};
+
 const MODUL = {
   id: 'rk-alkes',
-  matkul: 'Rangkaian Alat Kesehatan',
+  matkul: 'Menggambar Teknik',
   prodi: 'D-IV Teknik Elektromedik',
   peran: 'dosen elektronika dan instrumentasi medis (D-IV Teknik Elektromedik)',
   aturanAI: `- Gunakan koma sebagai pemisah desimal dan awalan SI (k, m, µ, n, p).
-- Modul ini disusun dari pengetahuan umum elektronika medis, bukan dari slide dosen. Jawab dengan konsep buku teks yang baku, dan sebutkan bila sebuah angka hanya contoh.
+- Modul 1 dan Modul 3 disusun dari pengetahuan umum elektronika medis. Modul 2 dari slide presentasi kelas, dengan catatan koreksi. Jawab dengan konsep buku teks yang baku, dan sebutkan bila sebuah angka hanya contoh.
 - Fokus pada rangkaian, komponen, fungsi komponen, dan alat kesehatan yang memakainya.`,
   contohCari: '"dioda flyback" atau "Wheatstone"',
-  bab: [BAB_1],
+  bab: [BAB_1, BAB_2, BAB_3],
   kalkulator: { calcs: CALC, groups: CALC_GROUPS, custom: {} },
   generator: GEN,
 };

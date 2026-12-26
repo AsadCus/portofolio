@@ -39,12 +39,12 @@ export const study: Module[] = [
   },
   {
     slug: 'rangkaian-alkes',
-    name: 'Rangkaian Alkes',
+    name: 'Menggambar Teknik',
     about: {
-      en: 'Fifteen simple circuits found in five medical devices.',
-      id: 'Lima belas rangkaian sederhana di lima alat kesehatan.',
+      en: 'Technical drawing: 34 simple circuits found in medical devices, with schematics, symbols, calculators and quizzes.',
+      id: '34 rangkaian sederhana di alat kesehatan, lengkap dengan skema, simbol, kalkulator, dan kuis.',
     },
-    source: { artifact: 'd81c1956-4994-4586-a959-a5f25664d75d', version: '1794038407-7592' },
+    source: { artifact: 'd81c1956-4994-4586-a959-a5f25664d75d', version: '1798277067-67df' },
   },
   {
     slug: 'fisika-kedokteran',
