@@ -64,8 +64,9 @@ export function artifactPage(o: Options): string {
 /** Study modules also used Claude accounts and AI. Here they save in the browser and leave the AI parts out. */
 export function studyPage(o: Options): string {
   let html = artifactPage(o);
-  // These pages have their own page margins, so the link sits in their column instead of a full-width bar.
-  html = html.replace('</style>', '.site-back{background:none;max-width:1120px;margin:0 auto 16px}.site-back a{display:inline-block;padding:12px 0;color:inherit}</style>');
+  // `.in` is the modules' own page column, so the link lines up with their header at every width.
+  html = swap(html, '<nav class="site-back">', '<nav class="site-back in">', o.slug);
+  html = html.replace('</style>', '.site-back{background:none}.site-back a{display:inline-block;padding:12px 0;color:inherit}</style>');
   html = swap(html, 'Progres tersimpan di perangkat ini. Buka di Claude untuk sinkron antarperangkat.', 'Progres tersimpan di browser ini.', o.slug);
   html = swap(html, `'<p class="small muted">Fitur AI aktif saat modul dibuka di Claude dan aksesnya diizinkan.</p>'`, `''`, o.slug);
   return html;
