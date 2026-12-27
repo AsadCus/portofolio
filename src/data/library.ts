@@ -89,7 +89,7 @@ export const study: Module[] = [
       en: 'Occupational health and safety: work-related diseases, their causes, and how they are diagnosed in five steps.',
       id: 'Kesehatan dan Keselamatan Kerja: penyakit akibat kerja, faktor penyebab, dan lima langkah diagnosisnya.',
     },
-    source: { artifact: 'e6e4c6d8-2622-4178-93ff-90e510ac9740', version: '1791081719-8458' },
+    source: { artifact: 'e6e4c6d8-2622-4178-93ff-90e510ac9740', version: '1798380412-77b4' },
   },
   {
     slug: 'cpet',
