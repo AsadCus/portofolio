@@ -5,9 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fisika Kedokteran: Modul Belajar</title>
+<meta name="claude:search" content="Modul belajar interaktif Fisika Kedokteran untuk mahasiswa: vektor dan gerak dengan penjelasan, analogi, dan kamus istilah, panah vektor yang bisa ditarik, simulasi EKG dan sentrifus, kalkulator, latihan, dan ujian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style id="engine-style">
 /* ENGINE:STYLE v1 — sama untuk semua modul */
 :root {
@@ -411,36 +412,323 @@ details.cheat dd { margin: 0; color: var(--muted); }
 .tj-q details p { margin: 6px 0 0; }
 details.cheat ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; }
 details.cheat li + li { margin-top: 4px; }
+/* ENGINE:STYLE v2 — tampilan "Bentuk": lega, geometris, satu untuk semua modul.
+   Tiap mata kuliah hanya mengganti MODUL.tema (warna + gambar pembuka). */
+:root {
+  color-scheme: light;
+  --navy: #22234a; --biru: #98c4c5; --muda: #f3cfd2; --jingga: #ff7a1a; --kuning: #f4d63e; --putih: #fbfaf5;
+  --dasar: #f4d63e; --tint: #fdf6cf; --aksen-teks: #22234a;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f8; --line: #e3e3ec; --text: #22234a; --muted: #62647f;
+  --accent: #22234a; --accent-strong: #22234a; --accent-soft: var(--tint); --group: var(--tint); --shadow: none;
+  --info-bg: #e4f0f0; --info-tx: #1d4547; --warn-bg: #fbe6e7; --warn-tx: #6d2430;
+}
+:root[data-theme="dark"] { color-scheme: dark; --bg: #15162c; --surface: #1d1e3a; --surface-2: #1f203d; --line: #373960; --text: #f3f2ec; --muted: #aeb0cc;
+  --accent: var(--dasar); --accent-strong: #f8e68c; --tint: #2f2f45; --info-bg: #1f3a43; --info-tx: #cfe6e6; --warn-bg: #45283a; --warn-tx: #f8d5d8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #15162c; --surface: #1d1e3a; --surface-2: #1f203d; --line: #373960; --text: #f3f2ec; --muted: #aeb0cc;
+  --accent: var(--dasar); --accent-strong: #f8e68c; --tint: #2f2f45; --info-bg: #1f3a43; --info-tx: #cfe6e6; --warn-bg: #45283a; --warn-tx: #f8d5d8; } }
+html { scroll-padding-top: 88px; }
+body { padding: 0; font: 400 17px/1.7 'Archivo', ui-sans-serif, system-ui, 'Segoe UI', sans-serif; overflow-x: clip; }
+h1, h2, h3, h4, .f-j { font-family: 'Archivo', 'Archivo', ui-sans-serif, system-ui, sans-serif; }
+.in { width: min(1160px, 100% - 48px); margin-inline: auto; }
+.navy-on { color: var(--navy); }
+/* Bilah atas */
+.bar-top { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar-top .in { display: flex; align-items: center; gap: 8px 28px; min-height: 68px; }
+.home { display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 8px 0; font: 700 17px/1.2 'Archivo', sans-serif; color: var(--text); text-align: left; flex: 0 0 auto; }
+.home svg { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+.bar-top .tabs { background: none; border: 0; padding: 0; gap: 4px; border-radius: 0; }
+.bar-top .tabs button { font: 500 16px/1 'Archivo', sans-serif; color: var(--muted); padding: 0 14px; min-height: 68px; border-radius: 0; border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+.bar-top .tabs button:hover { color: var(--text); }
+.bar-top .tabs button[aria-selected="true"] { background: none; color: var(--text); font-weight: 700; border-bottom-color: var(--jingga); }
+.bar-r { margin-left: auto; display: flex; gap: 10px; align-items: center; flex: 0 1 auto; }
+.search { flex: 0 1 260px; max-width: none; }
+.select, .input { min-height: 44px; border-radius: 12px; font-size: 16px; background-color: var(--surface-2); border-color: transparent; }
+.input:focus, .select:focus { background-color: var(--surface); border-color: var(--text); }
+.results { right: 0; left: auto; width: min(460px, 88vw); border-radius: 16px; padding: 8px; box-shadow: 0 16px 40px rgba(20,20,50,.18); }
+.results button { padding: 12px 14px; }
+.baca { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--jingga); transform-origin: 0 50%; transform: scaleX(0); }
+/* Pembuka beranda */
+.hero { background: var(--dasar); color: var(--navy); overflow: hidden; }
+.hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px 56px; align-items: center; padding-block: 56px; min-height: min(640px, 84vh); }
+.hero h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1; letter-spacing: -.03em; font-weight: 800; margin: 0; text-wrap: balance; }
+.hero .p { font-size: 19px; line-height: 1.55; max-width: 34ch; margin: 22px 0 0; }
+.hero .prodi { font-weight: 600; margin: 0 0 14px; }
+.hero .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.b1, .b2 { border-radius: 999px; min-height: 54px; padding: 10px 26px; font: 700 17px/1.25 'Archivo', sans-serif; text-align: left; }
+.b1 { border: 0; background: var(--navy); color: #fff; } .b2 { border: 2px solid var(--navy); background: none; color: var(--navy); }
+.b1:hover { background: #34366a; } .b2:hover { background: rgba(34,35,74,.08); }
+.hero :focus-visible { outline-color: var(--navy); }
+.art svg { display: block; width: 100%; height: auto; }
+.art .ctl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; font-weight: 600; margin-top: 4px; }
+.art output { font-weight: 800; min-width: 5.2em; text-align: right; }
+.art input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: none; margin: 0; cursor: pointer; }
+.art input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: var(--navy); }
+.art input[type=range]::-moz-range-track { height: 8px; border-radius: 9px; background: var(--navy); }
+.art input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border-radius: 50%; background: var(--jingga); border: 4px solid var(--navy); }
+.art input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--jingga); border: 4px solid var(--navy); }
+.art .ket { margin: 2px 0 0; min-height: 3.2em; font-size: 16px; line-height: 1.6; }
+/* Direktori pertemuan */
+.dir { padding-block: 96px; }
+.dir-h { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+.dir h2, .alat h2, .hub h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.02em; font-weight: 800; margin: 0; }
+.tot { width: min(320px, 100%); font-size: 15px; color: var(--muted); }
+.bar { height: 8px; border: 0; background: var(--line); } .bar i { background: var(--jingga); }
+.ptm { border-top: 1px solid var(--line); } .ptm:last-of-type { border-bottom: 1px solid var(--line); }
+.ptm summary { display: grid; grid-template-columns: 88px minmax(0, 1fr) 150px 28px; gap: 28px; align-items: center; padding: 26px 0; cursor: pointer; list-style: none; }
+.ptm summary::-webkit-details-marker { display: none; }
+.ubin { width: 88px; height: 88px; border-radius: 20px; display: block; }
+.ptm .no { color: var(--muted); font-size: 15px; font-weight: 600; }
+.ptm .jd { display: block; font: 700 25px/1.25 'Archivo', sans-serif; letter-spacing: -.01em; }
+.ptm .rk { font-size: 15px; color: var(--muted); }
+.ptm .rk .bar { margin-top: 8px; }
+.ptm .pn { width: 14px; height: 14px; border-right: 3px solid var(--text); border-bottom: 3px solid var(--text); transform: rotate(45deg); justify-self: end; margin-right: 6px; transition: transform .2s; }
+.ptm[open] .pn { transform: rotate(-135deg); }
+.ptm summary:hover .jd { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--jingga); }
+.ptm .isi { padding: 0 0 40px 116px; }
+.tps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 40px; margin: 0 0 26px; padding: 0; list-style: none; }
+.tps button { display: flex; gap: 14px; align-items: center; width: 100%; border: 0; background: none; text-align: left; padding: 11px 0; min-height: 48px; font-size: 17px; line-height: 1.35; color: var(--text); }
+.tps button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); flex: none; display: grid; place-items: center; font: 800 12px/1 sans-serif; color: transparent; }
+.dot.ok { background: var(--jingga); border-color: var(--jingga); color: var(--navy); }
+.row.gap { gap: 12px; }
+.btn { border-radius: 999px; min-height: 46px; padding: 9px 20px; font-size: 16px; font-weight: 600; background: var(--surface); border: 2px solid var(--line); color: var(--text); }
+.btn:hover:not(:disabled) { border-color: var(--text); }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+:root[data-theme="dark"] .btn.primary { background: var(--dasar); border-color: var(--dasar); color: var(--navy); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { background: var(--dasar); border-color: var(--dasar); color: var(--navy); } }
+.btn.ghost { border-color: transparent; background: none; padding-inline: 8px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--jingga); text-decoration-thickness: 2px; }
+.segera { padding: 26px 0 0 116px; color: var(--muted); }
+/* Alat bantu (pita bawah beranda) */
+.alat { background: var(--navy); color: #fff; padding-block: 88px; }
+.ub3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 36px; }
+.kt { position: relative; border: 0; border-radius: 28px; padding: 28px; min-height: 230px; text-align: left; color: var(--navy); background: var(--w, var(--biru)); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font: inherit; line-height: 1.5; }
+.kt b { font: 800 26px/1.15 'Archivo', sans-serif; letter-spacing: -.01em; } .kt span { font-size: 16px; margin-top: 6px; max-width: 30ch; }
+.kt svg { position: absolute; right: -14px; top: -14px; width: 118px; height: 118px; border-radius: 0 28px 0 40px; transition: transform .3s; }
+.kt:hover svg { transform: scale(1.08) rotate(-3deg); }
+.kaki { padding-block: 28px; font-size: 14px; color: var(--muted); }
+/* Kepala halaman pertemuan */
+.pita { background: var(--dasar); color: var(--navy); overflow: hidden; }
+.pita .in { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 32px; align-items: stretch; }
+.pita .tx { padding-block: 44px 48px; }
+.pita .cr { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 16px; font-weight: 600; align-items: center; }
+.pita .cr button { border: 0; background: none; color: inherit; padding: 6px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.pita h1 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -.025em; font-weight: 800; margin: 10px 0 0; max-width: 20ch; text-wrap: balance; }
+.pita p { font-size: 18px; line-height: 1.6; margin: 16px 0 0; max-width: 56ch; }
+.pita .gb { position: relative; } .pita .gb svg { position: absolute; width: 270px; height: 270px; right: -40px; bottom: -40px; }
+.views { width: min(1160px, 100% - 48px); margin-inline: auto; padding-block: 56px 96px; display: block; }
+.views.penuh { width: auto; padding: 0; }
+.view { animation: masuk .28s ease-out; }
+@keyframes masuk { from { opacity: 0; transform: translateY(8px); } }
+/* Membaca materi */
+.materi { grid-template-columns: 250px minmax(0, 740px); gap: 80px; justify-content: space-between; }
+.rel { position: sticky; top: 100px; max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; }
+.rel ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.rel > ol > li { position: relative; padding: 0 0 6px 38px; }
+.rel > ol > li::before { content: ""; position: absolute; left: 10px; top: 18px; bottom: -14px; width: 2px; background: var(--line); }
+.rel > ol > li:last-child::before { display: none; }
+.rel .dot { position: absolute; left: 0; top: 9px; background: var(--bg); } .rel .dot.ok { background: var(--jingga); }
+.rel li.kini > .dot { border-color: var(--jingga); border-width: 6px; } .rel li.kini > .dot.ok { border-width: 2px; }
+.rel button { border: 0; background: none; text-align: left; padding: 7px 0; font-size: 16px; line-height: 1.4; color: var(--muted); width: 100%; }
+.rel button:hover { color: var(--text); } .rel li.kini > button { color: var(--text); font-weight: 700; }
+.rel ol ol button { font-size: 14.5px; padding: 5px 0 5px 12px; border-left: 3px solid var(--line); }
+.rel ol ol button[aria-current="true"] { color: var(--text); border-left-color: var(--jingga); }
+.pilih-hp { display: none; }
+.sec + .sec { margin-top: 72px; } .sec { scroll-margin-top: 100px; }
+.sec h3 { font-size: 30px; line-height: 1.18; letter-spacing: -.015em; font-weight: 800; margin: 0 0 18px; text-wrap: balance; }
+.sec h4 { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 36px 0 10px; }
+.sec p, .sec ul, .sec ol { margin: 16px 0; max-width: 68ch; } .sec li { margin: 10px 0; } .sec ul, .sec ol { padding-left: 24px; }
+.sec li::marker { color: var(--jingga); font-weight: 700; }
+.scroll { border: 0; border-radius: 0; margin: 28px 0; }
+table { font-size: 16px; line-height: 1.5; } th, td { padding: 15px 18px 15px 0; } thead th { background: none; font-size: 15px; color: var(--muted); border-bottom: 2px solid var(--text); padding-block: 10px; }
+.note { max-width: none; border-radius: 22px; padding: 24px 28px; margin: 28px 0; font-size: 16px; line-height: 1.65; border: 0; } .note b.nt { font: 700 18px/1.3 'Archivo', sans-serif; margin-bottom: 8px; }
+.formula { display: block; width: fit-content; max-width: 100%; background: var(--tint); border: 0; border-radius: 22px; padding: 22px 30px; margin: 24px 0; font: 700 25px/1.4 'Archivo', sans-serif; overflow-wrap: anywhere; } .formula small { font: 400 15px/1.5 'Archivo', sans-serif; margin-top: 6px; }
+.trio { gap: 16px; margin: 28px 0; } .mini, .fig, .stat, .chain .c { border: 0; border-radius: 22px; padding: 22px 24px; background: var(--surface-2); } .mini > b { font-size: 18px; } .mini .u { font-size: 15px; } .fig .cap { font-size: 15px; } .figs { gap: 16px; margin: 24px 0; } .dg { max-width: 520px; margin: 20px 0; }
+.two { gap: 16px; margin: 24px 0; } .flow { margin: 28px 0; } .flow > li { padding: 0 0 28px 54px; margin: 0 !important; } .flow > li::before { background: var(--dasar); color: var(--navy); width: 36px; height: 36px; font-size: 16px; } .flow > li::after { left: 17px; top: 42px; } .flow b.t { font-size: 18px; line-height: 36px; } .flow ul { font-size: 16px; } .flow .k { font-size: 15px; }
+.stat .big { font-size: 36px; } .stat .lbl { font-size: 15px; } .small { font-size: 15px; } .badge { font-size: 14px; padding: 3px 12px; font-weight: 600; } .b-pdf, .b-acc { background: var(--tint); color: var(--text); }
+.symgrid { gap: 14px; margin: 24px 0; } .sym { border: 0; background: var(--surface-2); border-radius: 18px; padding: 16px; font-size: 14px; }
+.mis { gap: 14px; } .mis .m { border: 0; background: var(--surface-2); border-radius: 22px; padding: 22px 24px; font-size: 16px; } .mis .m div + div { margin-top: 12px; } .mis .m .x, .mis .m .v { font-size: 14px; border-radius: 99px; padding: 2px 12px; }
+.related { font-size: 15px; } .related button { font-size: 15px; padding: 8px 16px; border: 2px solid var(--line); min-height: 40px; }
+.cek { margin-top: 88px; border-radius: 32px; background: var(--tint); padding: 36px; }
+.cek h3 { font: 800 28px/1.2 'Archivo', sans-serif; margin: 0 0 18px; letter-spacing: -.01em; }
+.lanjut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; margin-top: 20px; }
+.lanjut button { border: 2px solid var(--line); border-radius: 28px; background: none; color: var(--text); text-align: left; padding: 24px 28px; min-height: 112px; font-size: 15px; } .lanjut button b { display: block; font: 800 21px/1.25 'Archivo', sans-serif; margin-top: 4px; }
+.lanjut .nx { background: var(--navy); border-color: var(--navy); color: #fff; text-align: right; } .lanjut button:hover { border-color: var(--jingga); }
+/* Kartu dan alat latihan */
+.card { border: 0; border-radius: 28px; padding: 32px; background: var(--surface-2); }
+.views > .view > .card + .card, .stack > * + * { margin-top: 24px; } .cs-list { gap: 24px; margin-top: 24px; }
+.card .btn:not(.primary):not(.ghost), .card .select, .card .input { background-color: var(--surface); }
+.layout-2 { grid-template-columns: 320px minmax(0, 1fr); gap: 32px; } .calc-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; } .quiz-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 32px; }
+.calc-list { top: 100px; max-height: calc(100vh - 130px); overflow-y: auto; scrollbar-width: thin; } .calc-list .grp { font-size: 14px; padding: 18px 14px 6px; } .calc-list button { font-size: 16px; padding: 10px 14px; border-radius: 12px; } .calc-list button[aria-current="true"] { background: var(--tint); border: 0; font-weight: 700; }
+.calc-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -.015em; } .calc-head .f { font: 700 22px/1.4 'Archivo', sans-serif; margin-top: 8px; }
+.fields { gap: 20px; margin: 28px 0; } .field label { font-size: 15px; margin-bottom: 8px; } .field .hint { font-size: 14px; } .field .presets button { font-size: 14px; padding: 5px 12px; background: var(--surface); }
+.result { border-radius: 24px; padding: 26px 28px; } .result .big { font: 800 36px/1.2 'Archivo', sans-serif; } .steps { font-size: 16px; gap: 10px; margin-top: 18px; } .steps .k { font-size: 15px; } .result.idle { background: var(--surface); }
+.seg { background: var(--surface); border: 0; border-radius: 99px; padding: 5px; } .seg button { border-radius: 99px; padding: 9px 18px; font-size: 16px; } .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: none; }
+.qcard .qtext { font: 700 24px/1.4 'Archivo', sans-serif; margin: 20px 0 26px; } .opts { gap: 12px; } .opt { border: 2px solid transparent; border-radius: 18px; padding: 16px 20px; font-size: 17px; line-height: 1.45; } .opt:hover:not(:disabled) { border-color: var(--text); } .expl { border-radius: 20px; padding: 20px 24px; font-size: 16px; background: var(--surface); }
+.cs .q { font: 600 19px/1.5 'Archivo', sans-serif; } .cs .meta { font-size: 15px; margin-bottom: 14px; } .cs ol { padding-left: 24px; } .cs li { margin: 8px 0; }
+.score b { font-size: 26px; } .score, .prog-row { font-size: 15px; } .prog-row { margin: 16px 0; gap: 8px; }
+.flip { max-width: 640px; margin-top: 28px; } .flip-inner { min-height: 330px; } .face { border: 0; border-radius: 32px; padding: 40px; background: var(--surface); } .face .t { font: 800 30px/1.25 'Archivo', sans-serif; } .face.back { background: var(--dasar); color: var(--navy); } .face.back .t { font: 600 21px/1.5 'Archivo', sans-serif; } .face .h { font-size: 14px; bottom: 18px; } .face.back .h { color: var(--navy); } .face .tp { top: 20px; left: 22px; }
+.chip { font-size: 15px; padding: 9px 16px; border: 0; background: var(--surface); } .chip[aria-pressed="true"] { background: var(--navy); color: #fff; } .pitem { font: 800 30px/1.25 'Archivo', sans-serif; margin: 22px 0 26px; } .fbtn { border: 0; border-radius: 18px; padding: 20px 12px; font-size: 16px; }
+.pick button, .tj-q { border: 0; border-radius: 16px; padding: 14px 16px; font-size: 16px; background: var(--surface); } .pick button[aria-pressed="true"] { background: var(--tint); } .big-q { font: 800 27px/1.3 'Archivo', sans-serif; margin: 14px 0 18px; } details.cheat { border: 0; border-radius: 18px; padding: 16px 20px; background: var(--surface); }
+.side { border: 0; border-radius: 22px; padding: 22px; } .msg { font-size: 16px; border: 0 !important; border-radius: 20px; padding: 16px 20px; } .msg.ai { background: var(--surface); } .verdict { border-radius: 24px; padding: 26px; }
+.textarea { width: 100%; min-height: 130px; border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; background: var(--surface); color: var(--text); font-size: 16px; }
+.st { border: 0; border-radius: 16px; padding: 12px; font-size: 14px; } .finding { border-left: 0; border-radius: 20px; padding: 20px 24px; background: var(--surface); font-size: 16px; }
+.res-list { gap: 14px; } .res-list .r { font-size: 16px; } .linkbtn { padding: 8px 0; }
+.kembali { border: 0; background: none; padding: 8px 0; margin: -20px 0 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: var(--text); }
+.hub .ub3 { margin-top: 0; }
+@media (max-width: 1000px) {
+  .materi { grid-template-columns: minmax(0, 1fr); gap: 32px; } .rel { display: none; } .pilih-hp { display: block; width: 100%; } .materi > article { max-width: 740px; }
+  .calc-layout, .quiz-layout, .layout-2 { grid-template-columns: minmax(0, 1fr); } .calc-list { max-height: none; } .calc-list button { border: 0; background: var(--surface-2); }
+}
+@media (max-width: 860px) {
+  .bar-top .in { flex-wrap: wrap; padding-block: 8px 0; } .bar-r { flex: 1 1 200px; justify-content: flex-end; } .bar-top nav { order: 3; flex: 1 0 100%; } .bar-top .tabs button { min-height: 48px; padding-inline: 12px; } .bar-top.di-rumah .in { padding-bottom: 8px; }
+  .hero .in { grid-template-columns: minmax(0, 1fr); padding-block: 40px; } .dir, .alat { padding-block: 64px; }
+  .ptm summary { grid-template-columns: 64px minmax(0, 1fr) 24px; gap: 18px; } .ubin { width: 64px; height: 64px; border-radius: 16px; } .ptm .rk { grid-column: 2; grid-row: 2; margin-top: -10px; } .ptm .pn { grid-column: 3; grid-row: 1; } .ptm .isi, .segera { padding-left: 0; }
+  .pita .in { grid-template-columns: minmax(0, 1fr); } .pita .gb { display: none; }
+}
+@media (max-width: 560px) {
+  body { padding: 0; font-size: 16.5px; } .in, .views { width: calc(100% - 32px); } .views.penuh { width: auto; } .home span { max-width: 9em; } .search { flex: 1 1 120px; }
+  .tps { grid-template-columns: minmax(0, 1fr); } .ptm .jd { font-size: 21px; } .card, .cek { padding: 22px 18px; border-radius: 24px; } .sec h3 { font-size: 26px; } .sec + .sec { margin-top: 56px; } .lanjut { grid-template-columns: minmax(0, 1fr); } .lanjut .nx { order: -1; }
+  .face { padding: 48px 22px; } .face .t { font-size: 25px; } .qcard .qtext { font-size: 21px; } .pitem { font-size: 24px; } .views { padding-block: 36px 72px; } .kt { min-height: 190px; } .formula { padding: 18px 20px; font-size: 21px; } .art .ctl { grid-template-columns: minmax(0, 1fr) auto; } .art .ctl input { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .view { animation: none; } .kt svg, .ptm .pn { transition: none; } }
+:root[data-theme="dark"] :is(.seg button, .chip)[aria-pressed="true"] { background: var(--dasar); color: var(--navy); }
+:root[data-theme="dark"] .lanjut .nx { background: var(--dasar); border-color: var(--dasar); color: var(--navy); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.seg button, .chip)[aria-pressed="true"] { background: var(--dasar); color: var(--navy); } :root:not([data-theme="light"]) .lanjut .nx { background: var(--dasar); border-color: var(--dasar); color: var(--navy); } }
+.cs-list, .stack, .views > .view { grid-template-columns: minmax(0, 1fr); min-width: 0; } .cs .q, .cs li, .cs .ans { overflow-wrap: anywhere; }
+@media (max-width: 860px) { .bar-top { top: calc(-1 * var(--naik, 0px)); } }
+/* ---------- v2.1: hasil tinjauan desain ---------- */
+/* Pilihan: panah sendiri dengan jarak yang lega */
+.select { appearance: none; -webkit-appearance: none; padding: 9px 46px 9px 16px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 18px center; background-size: 13px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 8'%3E%3Cpath d='M1.5 1.5l5 5 5-5' fill='none' stroke='%2322234a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); cursor: pointer; }
+.select:hover { border-color: var(--line); } .card .select { background-color: var(--surface); }
+:root[data-theme="dark"] .select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 8'%3E%3Cpath d='M1.5 1.5l5 5 5-5' fill='none' stroke='%23f3f2ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 8'%3E%3Cpath d='M1.5 1.5l5 5 5-5' fill='none' stroke='%23f3f2ec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } }
+.select option { background: var(--surface); color: var(--text); }
+.input { padding-inline: 16px; } input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--navy); flex: none; margin: 0; }
+.view { animation: none; }
+.pita .gb svg { width: 250px; height: 100%; right: -40px; bottom: 0; }
+.pita .cr { column-gap: 18px; }
+tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+/* Bilah pengaturan bukan kotak; kotak hanya untuk benda yang sedang dikerjakan */
+#view-contoh > .card, #view-kartu > .card { background: none; padding: 0; border-radius: 0; }
+#view-contoh > .card .select, #view-kartu > .card .select, #view-latihan .quiz-layout > div > .card:first-child .select { background-color: var(--surface-2); min-width: 220px; }
+#view-latihan .quiz-layout > div > .card:first-child { background: none; padding: 0; } #view-latihan .quiz-layout > div > .card:first-child .seg { background: var(--surface-2); } #view-latihan #qarea { margin-top: 28px !important; }
+#view-kartu .face.front { background: var(--surface-2); } #view-kartu .card .btn:not(.primary) { background: none; }
+.cs-list { gap: 0; margin-top: 20px; } .cs-list .cs { background: none; border-radius: 0; border-top: 1px solid var(--line); padding: 36px 0; max-width: 820px; } .cs .row { margin-top: 20px !important; } .sol { border-top: 0; background: var(--tint); border-radius: 22px; padding: 22px 26px; margin-top: 20px; }
+#view-ujian > .card:nth-child(n+2):not(.qcard) { background: none; padding: 40px 0 0; border-radius: 0; border-top: 1px solid var(--line); margin-top: 48px; }
+#view-ujian > .card > h3 { font-size: 28px !important; font-weight: 800; letter-spacing: -.015em; margin-bottom: 10px !important; } #view-ujian .seg { background: var(--surface); }
+.res-list .r { grid-template-columns: minmax(0, 1fr) 220px 56px; } .row { gap: 10px 14px; }
+.kt span { max-width: 26ch; }
+/* Simulasi rangkaian */
+.sim svg { display: block; width: 100%; height: auto; } .sim svg text { font-family: 'Archivo', 'Archivo', sans-serif; font-weight: 700; fill: var(--navy); }
+.sim .ctls { display: grid; gap: 6px; margin-top: 6px; } .sim .ctl { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 5.4em; gap: 16px; align-items: center; font-weight: 600; font-size: 16px; margin: 0; }
+.sim .ctl output { text-align: right; font-weight: 800; min-width: 0; white-space: nowrap; } .sim .ket { margin: 8px 0 0; min-height: 3.3em; font-size: 16px; line-height: 1.6; }
+.sim .plh { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0; } .sim .plh button { border: 2px solid var(--navy); background: none; color: var(--navy); border-radius: 99px; min-height: 44px; padding: 7px 18px; font-weight: 700; font-size: 16px; } .sim .plh button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.sim input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: none; margin: 0; cursor: grab; } .sim input[type=range]:active { cursor: grabbing; }
+.sim input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: var(--navy); } .sim input[type=range]::-moz-range-track { height: 8px; border-radius: 9px; background: var(--navy); }
+.sim input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -12px; border-radius: 50%; background: var(--putih); border: 5px solid var(--navy); } .sim input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--putih); border: 5px solid var(--navy); }
+.sim :focus-visible { outline-color: var(--navy); }
+.pentas { border-radius: 32px; padding: 28px 32px 24px; color: var(--navy); }
+.hero { transition: background-color .4s; } .ganti { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 8px; margin-bottom: 6px; } .ganti b { text-align: center; font: 800 20px/1.25 'Archivo', sans-serif; }
+.ganti button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--navy); background: none; display: grid; place-items: center; } .ganti button:hover { background: rgba(34,35,74,.1); } .ganti i { width: 11px; height: 11px; border: solid var(--navy); border-width: 3px 3px 0 0; transform: rotate(45deg) translate(-1px, 1px); } .ganti button:first-child i { transform: rotate(-135deg) translate(-1px, 1px); }
+.hero .sim .ctls { min-height: 104px; align-content: start; }
+.simv { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; } .simv h2 { font-size: 32px; font-weight: 800; letter-spacing: -.015em; margin: 0 0 18px; line-height: 1.15; } .simv .pentas { max-width: 760px; }
+.simv .ke { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 1100px) { .bar-top .in { column-gap: 16px; } .bar-top .tabs button { padding-inline: 10px; } .search { flex-basis: 170px; } .home span { max-width: 6.5em; } }
+@media (max-width: 1000px) { .simv { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 560px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; } .sim .ctl input { grid-column: 1 / -1; grid-row: 2; } .pentas { padding: 18px 16px; border-radius: 24px; } .res-list .r { grid-template-columns: minmax(0, 1fr) 80px 44px; } .home span { max-width: none; } .sim .ket { min-height: 5em; } }
+@media (prefers-reduced-motion: reduce) { .hero { transition: none; } }
+/* ---------- v2.2 ---------- */
+#bab { flex: 0 0 172px; } .bar-r { min-width: 0; } .bar-top nav { min-width: 0; max-width: 100%; } .search { flex: 1 1 200px; min-width: 130px; }
+.pita .gb svg { overflow: hidden; } .ubin, .kt svg { overflow: hidden; }
+.sim .bawah { margin-top: 6px; } .hero .sim .ctls { min-height: 0; } .hero .sim .bawah { min-height: 172px; }
+.card .input { border-color: var(--line); }
+:root[data-theme="dark"] { --group: var(--tint); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --group: var(--tint); } }
+@media (max-width: 860px) { #bab { flex: 0 1 172px; max-width: none; } .hero .sim .bawah { min-height: 0; } }
+@media (max-width: 560px) { .bar-top .tabs { margin-inline: -8px; } .bar-top .tabs button { padding-inline: 9px; font-size: 15.5px; } }
+#bab { width: 172px; min-width: 0; flex: 0 0 172px; } @media (min-width: 861px) { .bar-top nav { flex: none; } }
+@media (max-width: 420px) { #bab { width: 158px; flex-basis: 158px; padding-inline: 14px 38px; background-position: right 14px center; } }
+
+/* v2.3 penjelasan dan istilah */
+.urai > p { font-size: 18.5px; line-height: 1.75; }
+.ana { background: var(--muda); color: var(--navy); border-radius: 28px; padding: 28px 32px; margin: 36px 0; }
+.ana h4 { margin: 0 0 6px; color: inherit; } .ana p { margin: 0; font-size: 18px; line-height: 1.7; }
+.urai .knp { font-size: 24px; font-weight: 800; margin: 48px 0 8px; }
+.tj { margin: 0; max-width: 68ch; } .tj dt { font: 700 18.5px/1.4 'Archivo', sans-serif; margin-top: 26px; } .tj dd { margin: 6px 0 0; line-height: 1.7; }
+.urai .inti { background: var(--tint); border-radius: 22px; padding: 20px 26px; margin-top: 40px; max-width: none; }
+.ist { cursor: help; text-decoration: underline dotted; text-decoration-color: var(--jingga); text-decoration-thickness: 2px; text-underline-offset: 4px; border-radius: 4px; }
+.ist:hover, .ist[aria-expanded="true"] { background: var(--kuning); color: var(--navy); } .ist:focus-visible { outline: 3px solid var(--jingga); outline-offset: 2px; }
+#ist-pop { position: absolute; z-index: 90; width: max-content; max-width: min(340px, calc(100vw - 24px)); background: var(--navy); color: var(--putih); border-radius: 18px; padding: 16px 20px; font-size: 16px; line-height: 1.55; }
+#ist-pop b { display: block; font: 700 18px/1.3 'Archivo', sans-serif; color: var(--kuning); margin-bottom: 4px; } #ist-pop b::first-letter { text-transform: uppercase; }
+:root[data-theme="dark"] #ist-pop { background: var(--putih); color: var(--navy); } :root[data-theme="dark"] #ist-pop b { color: var(--navy); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #ist-pop { background: var(--putih); color: var(--navy); } :root:not([data-theme="light"]) #ist-pop b { color: var(--navy); } }
+.istilah dl { margin: 0; } .istilah dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--line); }
+.istilah dt { font: 700 17px/1.4 'Archivo', sans-serif; } .istilah dt small { display: block; font: 400 14.5px/1.4 'Archivo', sans-serif; color: var(--muted); } .istilah dd { margin: 0; line-height: 1.6; }
+@media (max-width: 560px) { .istilah dl > div { grid-template-columns: minmax(0, 1fr); } .ana { padding: 22px 20px; border-radius: 22px; } .urai > p, .ana p { font-size: 17.5px; } .urai .inti { padding: 18px 20px; } }
+.sec sub, .sec sup, .pita sub { line-height: 0; }
+
+.sim-lain { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .sim-lain button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--line); background: none; color: var(--text); font: 600 15.5px/1.25 'Archivo', sans-serif; border-radius: 10px; cursor: pointer; } .sim-lain button:hover { border-color: var(--text); } .sim-lain button[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+
+/* ---------- Gaya Fisika Kedokteran: film rontgen di kotak lampu ---------- */
+:root { --navy: #0c2f3a; --biru: #9fd8e6; --muda: #ffe3b0; --jingga: #e8505b; --kuning: #ffb638; --putih: #ffffff; --film: #0c2f3a; --lampu: #dcebec; --notch: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); --cincin: repeating-radial-gradient(circle at 72% 50%, transparent 0 58px, rgba(159,216,230,.13) 58px 60px);
+  --surface-2: #edf4f4; --line: #c8dadc; --text: #0d2b34; --muted: #486871; --accent: #0c2f3a; --accent-strong: #0c2f3a; --info-bg: #dff0f3; --info-tx: #0f3c49; --warn-bg: #ffe5e2; --warn-tx: #7b1f27; }
+:root[data-theme="dark"] { --bg: #08191f; --surface: #10323d; --surface-2: #0d2831; --line: #29505c; --text: #e8f4f3; --muted: #a3c2c8; --accent: #ffb638; --accent-strong: #ffcb70; --info-bg: #143f4c; --info-tx: #d5eff5; --warn-bg: #50262c; --warn-tx: #ffd8d6; --lampu: #15414e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #08191f; --surface: #10323d; --surface-2: #0d2831; --line: #29505c; --text: #e8f4f3; --muted: #a3c2c8; --accent: #ffb638; --accent-strong: #ffcb70; --info-bg: #143f4c; --info-tx: #d5eff5; --warn-bg: #50262c; --warn-tx: #ffd8d6; --lampu: #15414e; } }
+h1, h2, h3, .home, .ptm .jd, .lanjut button b, .kt b { font-stretch: 116%; letter-spacing: -.02em; }
+.hero, .pita { background: none !important; background-color: var(--film) !important; background-image: var(--cincin) !important; color: #eaf6f4; }
+.hero h1 { font-size: clamp(42px, 6vw, 84px); line-height: .96; } .hero .p { max-width: 34ch; } .hero .in { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.b1 { background: var(--kuning); color: #0c2f3a; } .b1:hover { background: #ffc967; } .b2 { border-color: #eaf6f4; color: #eaf6f4; } .b2:hover { background: rgba(234,246,244,.12); }
+.btn, .b1, .b2, .plh button { border-radius: 10px !important; } .home svg, .ubin { border-radius: 8px !important; }
+.hero :focus-visible, .pita :focus-visible, .sim :focus-visible, .papan .rak-film :focus-visible { outline-color: var(--kuning); }
+.pentas { background-color: var(--film) !important; background-image: var(--cincin); color: #eaf6f4; border-radius: 0 !important; clip-path: var(--notch); }
+.sim svg text { fill: #eaf6f4; } .pegang { cursor: grab; touch-action: none; } .pegang:active { cursor: grabbing; } .pegang:hover circle:first-child { opacity: .42; } .pegang:focus-visible { outline: none; } .pegang:focus-visible circle:first-child { opacity: .6; stroke: #fff; stroke-width: 3; }
+.sim .plh button { border-color: #9fd8e6; color: #eaf6f4; } .sim .plh button[aria-pressed="true"] { background: #eaf6f4; color: #0c2f3a; border-color: #eaf6f4; }
+.sim input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #3d7180; } .sim input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #3d7180; }
+.sim input[type=range]::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #ffb638; border: 5px solid #eaf6f4; } .sim input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #ffb638; border: 5px solid #eaf6f4; }
+.ganti button { border-color: #9fd8e6; } .ganti button:hover { background: rgba(234,246,244,.12); } .ganti i { border-color: #eaf6f4; }
+/* Papan lampu */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.papan { background: var(--lampu); padding: 40px 44px 48px; } .papan + .papan { margin-top: 36px; } .papan header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 34px; } .papan h3 { margin: 0 0 6px; font: 700 28px/1.2 'Archivo', sans-serif; font-stretch: 116%; max-width: 26ch; text-wrap: balance; } .papan header p { margin: 0; color: var(--muted); font-size: 17px; }
+.papan .btn:not(.primary) { background: var(--bg); }
+.rak-film { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 2px solid color-mix(in srgb, var(--text) 16%, transparent); } .rak-film h4 { margin: 4px 0 0; font-size: 19px; line-height: 1.25; font-weight: 700; }
+.rak-film ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 22px 16px; }
+@media (min-width: 1000px) { .rak-film ul { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 14px; } }
+.segera { padding-left: 0 !important; margin-top: 22px; }
+.rak-film button { display: block; width: 100%; padding: 0; background: none; border: 0; text-align: left; color: var(--text); font: 600 15.5px/1.3 'Archivo', sans-serif; cursor: pointer; }
+.rak-film svg { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 9px; background: var(--film); clip-path: polygon(0 0, 82% 0, 100% 18%, 100% 100%, 0 100%); transition: transform .18s; } .rak-film button b { font-weight: 600; }
+.rak-film button:hover svg { transform: translateY(-5px); } .rak-film button:hover b { text-decoration: underline; text-decoration-color: var(--jingga); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.rak-film button:focus-visible { outline: 3px solid var(--jingga); outline-offset: 5px; } .rak-film .nyala svg { background: #1c7186; } .rak-film .nyala b::after { content: " ✓"; color: var(--jingga); }
+.pita h1 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; max-width: 21ch; overflow-wrap: break-word; }
+.sec h3 { font-size: 31px; } .sec h3::before { content: ""; display: block; width: 46px; height: 14px; margin-bottom: 14px; background: var(--jingga); clip-path: polygon(0 38%, 66% 38%, 66% 0, 100% 50%, 66% 100%, 66% 62%, 0 62%); }
+.ana { border-radius: 0 !important; clip-path: var(--notch); padding-right: 40px !important; } .formula { background: var(--film); color: #eaf6f4; border-radius: 0; font-size: 25px; } .formula .note, .formula small { color: #a3c2c8; }
+.alat { background: var(--surface-2); color: var(--text); } .kt { background: var(--film) !important; border-radius: 0 !important; clip-path: var(--notch); min-height: 236px; padding-top: 128px !important; } .kt, .kt b, .kt span { color: #eaf6f4; } .kt svg { width: 104px; height: 104px; top: 8px; right: 22px; } .kt:hover { background: #14495a !important; } .kt:hover svg { transform: none; }
+@media (max-width: 1100px) { .kt svg { width: 84px; height: 84px; } }
+@media (max-width: 860px) { .hero .in { grid-template-columns: minmax(0, 1fr); } .papan { padding: 30px 24px 36px; } .rak-film { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 560px) { h1, h2, h3, .home, .kt b, .papan h3 { font-stretch: 105%; } .home { flex: 1 0 100%; } .home span { max-width: none; } .papan { margin-inline: -16px; padding: 28px 16px 34px; } .papan h3 { font-size: 24px; } .rak-film ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; } .rak-film button { font-size: 14.5px; hyphens: auto; } .sec h3 { font-size: 27px; } .formula { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { .rak-film svg { transition: none; } }
 </style>
 <style id="modul-style">
 /* Gaya khusus mata kuliah: aksen biru untuk Fisika Kedokteran */
-:root { --accent: #3f7fc4; --accent-strong: #2d64a3; --accent-soft: #e3edf8; --group: #eaf1f9; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #6aa6e8; --accent-strong: #8fbdf0; --accent-soft: #172a40; --group: #1a2738; } }
-:root[data-theme="dark"] { --accent: #6aa6e8; --accent-strong: #8fbdf0; --accent-soft: #172a40; --group: #1a2738; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="head">
-    <div>
-      <div class="course" id="course"></div>
-      <h1 id="ch-title"></h1>
-      <p class="lede" id="ch-lede"></p>
-    </div>
-    <div class="head-tools">
+<header class="bar-top" id="bilah">
+  <div class="in">
+    <button class="home" id="ke-rumah" aria-label="Ke beranda modul"><span id="logo" style="display:contents"></span><span id="course"></span></button>
+    <nav aria-label="Bagian pertemuan"><div class="tabs" role="tablist" id="tabs"></div></nav>
+    <div class="bar-r">
       <select class="select" id="bab" aria-label="Pilih pertemuan" hidden></select>
       <div class="search">
-        <input class="input" id="q" type="search" autocomplete="off" placeholder="Cari materi, rumus, istilah…" aria-label="Cari di modul">
+        <input class="input" id="q" type="search" autocomplete="off" placeholder="Cari di modul" aria-label="Cari di seluruh modul">
         <div class="results" id="results" hidden></div>
       </div>
     </div>
-  </header>
-  <div class="tabbar"><div class="tabs" role="tablist" id="tabs"></div></div>
-  <main class="views" id="views"></main>
-  <footer class="row small muted">
-    <span class="sync" id="sync">Menyiapkan penyimpanan progres…</span>
-  </footer>
-</div>
+  </div>
+  <div class="baca" id="baca"></div>
+</header>
+<div id="pita"></div>
+<main class="views" id="views"></main>
+<footer class="in kaki"><span class="sync" id="sync">Menyiapkan penyimpanan progres…</span></footer>
 
 <script id="engine-core">
 'use strict';
@@ -1831,19 +2119,279 @@ const MODUL = {
   generator: GEN,
 };
 
+
+const SIMWARNA = { N: '#eaf6f4', B: '#62cdf7', P: '#2b5a68', J: '#ff7a80', K: '#ffb638', W: '#123f4c', D: '#ffb638', DS: '#0c2f3a' };
+
+/* ---------- Simulasi rangkaian Elektronika Diskrit ---------- */
+const SIMKIT = (() => {
+  const { N, B, P, J, K, W, D, DS } = SIMWARNA, diam = matchMedia('(prefers-reduced-motion: reduce)');
+  let uid = 0;
+  const wire = (d, x = '') => `<path d="${d}" ${x} fill="none" stroke="${N}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const teks = (x, y, t, s = 21, a = 'middle', k = '') => `<text x="${x}" y="${y}" font-size="${Math.max(21, s)}" text-anchor="${a}" ${k}>${String(t).replace(/_([A-Z])/g, '<tspan dy="5" font-size="15">$1</tspan><tspan dy="-5">&#8203;</tspan>')}</text>`;
+  const bat = (x, y, l, k = '') => `<g ${k}><rect x="${x - 14}" y="${y - 82}" width="28" height="18" rx="4" fill="#fbe9c6"/><rect x="${x - 36}" y="${y - 68}" width="72" height="136" rx="14" fill="${N}"/><rect x="${x - 36}" y="${y - 42}" width="72" height="20" fill="${J}"/><text x="${x}" y="${y + 24}" text-anchor="middle" font-size="24" style="fill:#fff">${l}</text></g>`;
+  const CW = ['#1b1b1b', '#8a4b22', '#d6322f', '#ff7a1a', '#f7d11e', '#2f9e4f', '#2b62d9', '#8b3fc0', '#8c8c94', '#ffffff'];
+  const gelang = o => { const m = Math.floor(Math.log10(o)) - 1, d = Math.round(o / 10 ** m); return [CW[d / 10 | 0], CW[d % 10], CW[m], '#c9a227']; };
+  const pita4 = o => gelang(o).map((c, i) => `<rect x="${[-32, -12, 8, 30][i]}" y="-20" width="10" height="40" fill="${c}"/>`).join('');
+  const res = (x, y, l, o, tegak) => `<g transform="translate(${x} ${y})${tegak ? ' rotate(90)' : ''}"><rect x="-52" y="-20" width="104" height="40" rx="13" fill="#fbe9c6"/><g data-pita="">${pita4(o)}</g></g>${l ? (tegak ? teks(x - 32, y + 7, l, 19, 'end') : teks(x, y - 32, l, 19)) : ''}`;
+  const lampu = (x, y, k) => `<circle data-g="${k}" cx="${x}" cy="${y}" r="40" fill="#fff6bf"/><circle cx="${x}" cy="${y}" r="36" fill="${N}"/><circle data-l="${k}" cx="${x}" cy="${y}" r="28" fill="#6d6b57"/><path d="M${x - 12} ${y + 10}l6-20 6 14 6-14 6 20" fill="none" stroke="${N}" stroke-width="4" stroke-linejoin="round"/>`;
+  const tanah = (x, y) => `<path d="M${x - 24} ${y}h48M${x - 15} ${y + 11}h30M${x - 6} ${y + 22}h12" stroke="${N}" stroke-width="7" stroke-linecap="round"/>`;
+  const panel = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${W}"/>`;
+  function terang(host, k, v) { v = Math.max(0, Math.min(1, v)); const g = host.querySelector(`[data-g="${k}"]`), l = host.querySelector(`[data-l="${k}"]`); g.setAttribute('r', 36 + v * 26); g.setAttribute('opacity', v ? .35 + v * .6 : 0); l.setAttribute('fill', `hsl(${46 + v * 4} ${12 + v * 88}% ${38 + v * 26}%)`); }
+  /* titik arus yang berjalan di sebuah jalur */
+  function arus(host, sel, n) {
+    const w = host.querySelector(sel), L = w.getTotalLength(), tutup = /z\s*$/i.test(w.getAttribute('d')), g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); let o = 0;
+    g.innerHTML = Array.from({ length: n }, () => `<circle r="5.5" fill="${D}" stroke="${DS}" stroke-width="3"/>`).join(''); w.parentNode.tagName === 'g' ? w.parentNode.append(g) : w.after(g);
+    const f = d => { o = ((o + d) % L + L) % L; [...g.children].forEach((c, i) => { const p = w.getPointAtLength((o + i * L / n) % L); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); }); };
+    f(L / n / 2); return { maju: f, tampil: on => g.style.display = on ? '' : 'none', tutup };
+  }
+  /* perulangan animasi: berhenti bila panggungnya diganti, di luar layar, atau gerak dikurangi */
+  function gerak(host, fn) {
+    const tanda = host._t = {}; if (diam.matches) return false; let last = 0, tampak = true;
+    const io = new IntersectionObserver(e => { tampak = e[e.length - 1].isIntersecting; }); io.observe(host);
+    const f = t => { if (host._t !== tanda || !host.isConnected) { io.disconnect(); return; } if (last && tampak && !document.hidden) fn(Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(f); };
+    requestAnimationFrame(f); return true;
+  }
+  function rakit(host, nama, svg, ctl, upd) {
+    const id = 'sm' + ++uid, v = {}; host._t = {}; host.classList.add('sim');
+    host.innerHTML = `<svg viewBox="0 0 580 440" role="img" aria-label="${nama}">${svg}</svg><div class="bawah"><div class="ctls">${ctl.map(c => c.pilih
+      ? `<div class="plh" role="group" aria-label="${c.label}" data-c="${c.id}">${c.pilih.map(p => `<button type="button" data-v="${p[0]}" aria-pressed="${p[0] === c.val}">${p[1]}</button>`).join('')}</div>`
+      : `<div class="ctl"><label for="${id + c.id}">${c.label}</label><input type="range" id="${id + c.id}" data-c="${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.val}"><output for="${id + c.id}"></output></div>`).join('')}</div><p class="ket" aria-live="polite"></p></div>`;
+    const jalan = ubah => { const k = upd(v, ubah); if (k != null) host.querySelector('.ket').innerHTML = k.replace(/_([A-Z]+)/g, '<sub>$1</sub>'); };
+    ctl.forEach(c => { const el = host.querySelector(`[data-c="${c.id}"]`); v[c.id] = c.val;
+      if (c.pilih) el.onclick = e => { const b = e.target.closest('button'); if (!b) return; v[c.id] = b.dataset.v; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); jalan(c.id); };
+      else { const o = el.nextElementSibling, t = () => { v[c.id] = +el.value; o.textContent = c.fmt(v[c.id]); }; t(); el.oninput = () => { t(); jalan(c.id); }; } });
+    return { v, jalan, $: s => host.querySelector(s) };
+  }
+  return { pita4, N, B, P, J, K, W, wire, teks, bat, res, lampu, tanah, panel, terang, arus, gerak, rakit, diam };
+})();
+
+/* ---------- Simulasi Fisika Kedokteran: vektor yang bisa ditarik ---------- */
+const SIM_FK = (() => {
+  const S = SIMKIT, { N, B, J, K, W, teks, panel, gerak, rakit, diam } = S, BG = '#0c2f3a', GR_ = '#2b5a68', H = '#7fe0b4', PI = Math.PI, rad = d => d * PI / 180;
+  const Q = h => k => h.querySelector(`[data-x="${k}"]`), T = (h, k, t) => { Q(h)(k).textContent = t; }, set = (h, k, o) => { const e = Q(h)(k); for (const a in o) e.setAttribute(a, o[a]); };
+  const kj = (a, b, t) => Math.max(a, Math.min(b, t)), f1 = x => x.toFixed(1), mn = (x, d = 3) => nf(Math.abs(x) < 1e-9 ? 0 : x, d).replace('-', '−');
+  const ln = (d, c = N, w = 4, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  const GR = (fx, fy, n, f) => Array.from({ length: n + 1 }, (_, i) => { const p = f(i / n); return (i ? 'L' : 'M') + f1(fx(p[0])) + ' ' + f1(fy(p[1])); }).join('');
+  /* anak panah sebagai satu bentuk penuh */
+  const pn = (x1, y1, x2, y2, w = 7) => { const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return ''; const u = [(x2 - x1) / L, (y2 - y1) / L], h = Math.min(26, L * .62), a = w / 2, b = Math.min(14, h * .56), p = (s, t) => f1(x1 + u[0] * s - u[1] * t) + ' ' + f1(y1 + u[1] * s + u[0] * t); return `M${p(0, a)}L${p(L - h, a)}L${p(L - h, b)}L${p(L, 0)}L${p(L - h, -b)}L${p(L - h, -a)}L${p(0, -a)}Z`; };
+  const ph = (k, c, x = '') => `<path data-x="${k}" fill="${c}" ${x}/>`, tt = (k, c = N, s = 24, a = 'middle') => teks(0, 0, '', s, a, `data-x="${k}" style="fill:${c}"`), tp = (h, k, x, y, t) => { if (t != null) T(h, k, t); const e = Q(h)(k), w = Math.max(24, e.textContent.length * 6.6 + 8), an = e.getAttribute('text-anchor'); set(h, k, { x: f1(an === 'middle' ? kj(w, 580 - w, x) : an === 'start' ? kj(8, 580 - w * 2, x) : kj(w, 572, x)), y: f1(kj(24, 430, y)) }); };
+  /* label di samping ujung panah, menjauhi pangkalnya */
+  const lb = (h, k, x1, y1, x2, y2, t, d = 26) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1; tp(h, k, x2 + (x2 - x1) / L * d, y2 + (y2 - y1) / L * d + 8, t); };
+  const poros = (ox, oy) => ln(`M14 ${oy}H566M${ox} 14V426`, GR_, 3);
+  const titik = (ox, oy, u) => { let s = ''; for (let x = ox % u; x < 575; x += u) for (let y = oy % u; y < 435; y += u) s += `M${f1(x)} ${f1(y)}h.01`; return ln(s, GR_, 4); };
+  const pegang = (k, c, l) => `<g data-h="${k}" class="pegang" tabindex="0" role="slider" aria-label="${l}" aria-valuenow="0"><circle r="24" fill="${c}" opacity=".22"/><circle r="11" fill="${c}" stroke="${BG}" stroke-width="4"/></g>`;
+  const taruh = (h, k, x, y, t) => { const g = h.querySelector(`[data-h="${k}"]`); g.setAttribute('transform', `translate(${f1(x)} ${f1(y)})`); g.setAttribute('aria-valuetext', t); };
+  /* seret: ke(k, x, y) menerima koordinat bidang; geser(k, dx, dy) untuk tombol panah */
+  const seret = (host, bid, ke, geser) => { const svg = host.querySelector('svg'); svg.setAttribute('role', 'group'); host.querySelectorAll('.pegang').forEach(g => { svg.append(g);
+    const k = g.dataset.h, pindah = e => { const m = svg.getScreenCTM(); if (!m) return; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); ke(k, Math.round((p.x - bid[0]) / bid[2] * 4) / 4, Math.round((bid[1] - p.y) / bid[2] * 4) / 4); };
+    g.onpointerdown = e => { e.preventDefault(); g.focus({ preventScroll: true }); g.setPointerCapture(e.pointerId); g.onpointermove = pindah; }; g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; };
+    g.onkeydown = e => { const d = { ArrowLeft: [-.25, 0], ArrowRight: [.25, 0], ArrowUp: [0, .25], ArrowDown: [0, -.25] }[e.key]; if (!d) return; e.preventDefault(); geser(k, ...d); };
+  }); };
+  const vek = (host, bid, v, bx, by, r) => seret(host, bid, (k, x, y) => { v[k] = [kj(-bx, bx, x), kj(-by, by, y)]; r.jalan(); }, (k, dx, dy) => { v[k] = [kj(-bx, bx, v[k][0] + dx), kj(-by, by, v[k][1] + dy)]; r.jalan(); });
+  const tl = v => vf([v[0], v[1], 0]), pj = v => Math.hypot(...v);
+  const kotakG = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${W}"/>`;
+  return {
+    resultan: { nama: 'Tarik ujung panahnya', bg: BG, topik: [['p2', 'jumlah']], buat(host) {
+      const b = [290, 220, 34], v = { a: [4, -1], b: [-1.5, 3] }, X = x => b[0] + x * b[2], Y = y => b[1] - y * b[2];
+      const r = rakit(host, 'Dua vektor yang bisa ditarik dan resultannya', `${titik(...b)}${ln('', GR_, 4, 'data-x="s" stroke-dasharray="3 11"')}${ph('A', K)}${ph('B', B)}${ph('R', J)}${tt('la', K)}${tt('lb', B)}${tt('lr', J)}${pegang('a', K, 'Ujung vektor A')}${pegang('b', B, 'Ujung vektor B')}`,
+        [{ id: 'm', label: 'Cara', val: 's', pilih: [['s', 'Segitiga'], ['j', 'Jajaran genjang'], ['k', 'A − B']] }], c => {
+          const A = v.a, Bv = v.b, P = (a, z) => [X(a[0]), Y(a[1]), X(z[0]), Y(z[1])], O = [0, 0], R = c.m === 'k' ? vsub(A, Bv) : vadd(A, Bv); set(host, 'A', { d: pn(...P(O, A)) }); const seg = c.m === 's'; set(host, 'B', { d: seg ? pn(...P(A, R)) : pn(...P(O, Bv)) }); set(host, 'R', { d: c.m === 'k' ? pn(...P(Bv, A), 9) : pn(...P(O, R), 9) });
+          set(host, 's', { d: c.m === 'j' ? `M${X(A[0])} ${Y(A[1])}L${X(R[0])} ${Y(R[1])}L${X(Bv[0])} ${Y(Bv[1])}` : '' }); lb(host, 'la', ...(seg ? [...P(O, A).slice(0, 2), (X(0) + X(A[0])) / 2 + 14, (Y(0) + Y(A[1])) / 2 + 12] : P(O, A)), 'A', seg ? 10 : 34); lb(host, 'lb', ...(seg ? [X(A[0]) - 1, Y(A[1]), (X(A[0]) + X(R[0])) / 2 + 20, (Y(A[1]) + Y(R[1])) / 2] : P(O, Bv)), 'B', seg ? 8 : 34); const mid = c.m === 'k' ? vmul(.5, vadd(A, Bv)) : vmul(.55, R); tp(host, 'lr', X(mid[0]) - 26, Y(mid[1]) - 14, c.m === 'k' ? 'A − B' : 'R');
+          taruh(host, 'a', X(A[0]), Y(A[1]), tl(A)); const hb = seg ? R : Bv; taruh(host, 'b', X(hb[0]), Y(hb[1]), tl(Bv));
+          return `A = ${tl(A)}, B = ${tl(Bv)}. ${c.m === 'k' ? 'A − B' : 'R'} = ${tl(R)}, besarnya ${mn(pj(R))}. ${c.m === 'k' ? 'Arahnya selalu dari ujung B ke ujung A.' : `Kalau besarnya sekadar dijumlahkan hasilnya ${mn(pj(A) + pj(Bv))}, dan itu hanya benar kalau keduanya searah.`}`; });
+      seret(host, b, (k, x, y) => { if (k === 'b' && r.v.m === 's') { x -= v.a[0]; y -= v.a[1]; } v[k] = [kj(-4, 4, x), kj(-3, 3, y)]; r.jalan(); }, (k, dx, dy) => { v[k] = [kj(-4, 4, v[k][0] + dx), kj(-3, 3, v[k][1] + dy)]; r.jalan(); }); r.jalan();
+    } },
+    komponen: { nama: 'Besar, arah, dan komponen', bg: BG, topik: [['p2', 'skalar']], buat(host) {
+      const b = [290, 220, 40], v = { v: [4, 3] }, X = x => b[0] + x * 40, Y = y => b[1] - y * 40, r = rakit(host, 'Satu vektor beserta komponen mendatar dan tegak', `${titik(...b)}${poros(290, 220)}${ln('', GR_, 4, 'data-x="s" stroke-dasharray="3 11"')}${ln('', N, 4, 'data-x="q"')}${ph('X', B)}${ph('Y', H)}${ph('V', K)}${tt('t', N, 22)}${tt('lx', B, 22)}${tt('ly', H, 22)}${pegang('v', K, 'Ujung vektor')}`, [], () => {
+        const [x, y] = v.v, s = Math.atan2(y, x), m = pj(v.v); set(host, 'V', { d: pn(290, 220, X(x), Y(y), 9) }); set(host, 'X', { d: pn(290, 220, X(x), 220) }); set(host, 'Y', { d: pn(290, 220, 290, Y(y)) }); set(host, 's', { d: `M${X(x)} 220V${Y(y)}H290` }); set(host, 'q', { d: m > .6 ? GR(a => 290 + Math.cos(a) * 38, a => 220 - Math.sin(a) * 38, 24, p => [p * s, p * s]) : '' }); tp(host, 't', 290 + Math.cos(s / 2) * 74, 226 - Math.sin(s / 2) * 62, m ? Math.round(s * 180 / PI) + '°' : ''); tp(host, 'lx', X(x / 2), y < 0 ? 208 : 248, x ? mn(x) : ''); tp(host, 'ly', x < 0 ? 322 : 258, Y(y / 2) + 8, y ? mn(y) : ''); taruh(host, 'v', X(x), Y(y), tl(v.v));
+        return !m ? 'Vektor nol: tidak punya panjang, jadi tidak punya arah.' : `v = ${tl(v.v)} m/s. Besarnya √(${mn(x * x)} + ${mn(y * y)}) = ${mn(m)} m/s, itulah lajunya. ${x < 0 || y < 0 ? 'Komponennya boleh negatif, tapi besarnya tetap positif.' : 'Sebutkan juga arahnya, barulah menjadi kecepatan.'}`; });
+      vek(host, b, v, 6, 4.5, r); r.jalan();
+    } },
+    skala: { nama: 'Memanjangkan dan membalik vektor', bg: BG, topik: [['p2', 'grafis']], buat(host) {
+      const b = [290, 220, 34], v = { b: [2.5, 1.5] }, X = x => b[0] + x * 34, Y = y => b[1] - y * 34, r = rakit(host, 'Vektor B dan kelipatannya', `${titik(...b)}${ln('', GR_, 4, 'data-x="s"')}${ph('C', J)}${ph('B', K)}${tt('lc', J)}${tt('lb', K)}${pegang('b', K, 'Ujung vektor B')}`,
+        [{ id: 'k', label: 'Faktor skala α', min: -20, max: 20, step: 1, val: 16, fmt: x => mn(x / 10) }], c => {
+          const k = c.k / 10, B_ = v.b, C_ = vmul(k, B_), L = pj(B_) || 1, u = [B_[0] / L, B_[1] / L], g = [-u[1] * 26, -u[0] * 26]; set(host, 's', { d: `M${290 - u[0] * 700} ${220 + u[1] * 700}L${290 + u[0] * 700} ${220 - u[1] * 700}` }); set(host, 'B', { d: pn(290, 220, X(B_[0]), Y(B_[1])) }); set(host, 'C', { d: pn(290 + g[0], 220 + g[1], X(C_[0]) + g[0], Y(C_[1]) + g[1], 9) }); lb(host, 'lb', 290, 220, X(B_[0]), Y(B_[1]), 'B', 36); lb(host, 'lc', 290 + g[0], 220 + g[1], X(C_[0]) + g[0], Y(C_[1]) + g[1], k ? 'C' : '', 24); taruh(host, 'b', X(B_[0]), Y(B_[1]), tl(B_));
+          return !k ? 'α = 0 membuat vektornya hilang menjadi vektor nol.' : `C = ${mn(k)} × B, panjangnya ${mn(Math.abs(k))} kali B. ${k > 0 ? 'Arahnya sama, jadi sejajar.' : 'Arahnya terbalik, jadi anti-sejajar.'} Keduanya selalu kolinear.`; });
+      vek(host, b, v, 3.5, 2.5, r); r.jalan();
+    } },
+    ruang: { nama: 'Vektor di dalam ruang', bg: BG, topik: [['p2', 'kartesian']], buat(host) {
+      const p = (x, y, z) => [250 - x * 25 + y * 40, 270 + x * 19 - z * 38], s2 = a => f1(a[0]) + ' ' + f1(a[1]), r = rakit(host, 'Vektor tiga dimensi di dalam kotak komponennya', `${ln('', GR_, 3, 'data-x="ax"')}<path data-x="al" fill="${W}"/>${ln('', GR_, 3, 'data-x="kt" stroke-dasharray="3 9"')}${ph('X', B)}${ph('Y', H)}${ph('Z', J)}${ph('V', K)}${tt('nx', B, 22)}${tt('ny', H, 22)}${tt('nz', J, 22)}${panel(430, 24, 134, 134)}${['x', 'y', 'z'].map((s, i) => teks(446, 60 + i * 38, 'cos ' + s, 21, 'start') + teks(550, 60 + i * 38, '', 21, 'end', `data-x="c${i}"`)).join('')}`,
+        [['x', 'Komponen x', 2, B], ['y', 'Komponen y', 4], ['z', 'Komponen z', 5]].map(c => ({ id: c[0], label: c[1], min: 0, max: 6, step: 1, val: c[2], fmt: x => x })), ({ x, y, z }) => {
+          const O = p(0, 0, 0), D = (a, b) => pn(...a, ...b), m = Math.hypot(x, y, z); set(host, 'ax', { d: `M${s2(O)}L${s2(p(7, 0, 0))}M${s2(O)}L${s2(p(0, 7, 0))}M${s2(O)}L${s2(p(0, 0, 6.6))}` }); set(host, 'al', { d: `M${s2(O)}L${s2(p(x, 0, 0))}L${s2(p(x, y, 0))}L${s2(p(0, y, 0))}Z` }); set(host, 'kt', { d: `M${s2(p(x, y, 0))}L${s2(p(x, y, z))}L${s2(p(0, y, z))}L${s2(p(0, y, 0))}M${s2(p(x, y, z))}L${s2(p(x, 0, z))}L${s2(p(x, 0, 0))}M${s2(p(x, 0, z))}L${s2(p(0, 0, z))}L${s2(p(0, y, z))}` });
+          set(host, 'X', { d: D(O, p(x, 0, 0)) }); set(host, 'Y', { d: D(O, p(0, y, 0)) }); set(host, 'Z', { d: D(O, p(0, 0, z)) }); set(host, 'V', { d: pn(...O, ...p(x, y, z), 9) }); [['nx', p(7.6, 0, 0), 'x'], ['ny', p(0, 7.5, 0), 'y'], ['nz', p(0, 0, 6.7), 'z']].forEach(a => tp(host, a[0], a[1][0], a[1][1] + 6, a[2])); [x, y, z].forEach((q, i) => T(host, 'c' + i, m ? nf(q / m, 2) : '–'));
+          return !m ? 'Vektor nol tidak punya arah. Geser salah satu komponennya.' : `A = ${vf([x, y, z])}, besarnya √(${x * x} + ${y * y} + ${z * z}) = ${mn(m)}. Kotak "cos" di kanan adalah cosinus arahnya; kuadratkan lalu jumlahkan, hasilnya selalu 1.`; }); r.jalan();
+    } },
+    katrol: { nama: 'Tiga gaya pada satu simpul', bg: BG, topik: [['p2', 'gaya']], buat(host) {
+      const bb = (k, c) => `<rect data-x="${k}" rx="5" fill="${c}"/>${teks(0, 0, '', 21, 'middle', `data-x="${k}t" style="fill:#0c2f3a"`)}`, r = rakit(host, 'Tiga beban, dua katrol, dan segitiga gayanya', `${ln('M20 30H390', N, 8)}${ln('M70 30V62M340 30V62', N, 5)}${ln('', N, 4, 'data-x="t"')}<circle cx="70" cy="68" r="19" fill="${W}" stroke="${N}" stroke-width="5"/><circle cx="340" cy="68" r="19" fill="${W}" stroke="${N}" stroke-width="5"/>${bb('m1', K)}${bb('m2', B)}${bb('m3', J)}<circle data-x="o" r="8" fill="${N}"/>${panel(404, 60, 160, 260)}${ph('f1', K)}${ph('f2', B)}${ph('f3', J)}${teks(484, 354, '', 21, 'middle', 'data-x="s"')}`,
+        [['a', 'Beban kiri', 6], ['b', 'Beban kanan', 8], ['c', 'Beban tengah', 10]].map(c => ({ id: c[0], label: c[1], min: 1, max: 12, step: 1, val: c[2], fmt: x => x + ' kg' })), v => {
+          const { a, b, c } = v, ca = (a * a + c * c - b * b) / (2 * a * c), cb = (b * b + c * c - a * a) / (2 * b * c), bisa = a + b > c && ca > .02 && cb > .02, al = Math.acos(kj(-1, 1, ca)), be = Math.acos(kj(-1, 1, cb)); let h = bisa ? 232 / (Math.tan(al) + Math.tan(be)) : c >= a + b ? 230 : 26, x = bisa ? 89 + h * Math.tan(al) : c >= a + b ? 205 : a > b ? 128 : 282; const y = 68 + Math.min(h, 230), dalam = bisa && h > 230; if (bisa) x = 89 + 232 * Math.tan(al) / (Math.tan(al) + Math.tan(be));
+          set(host, 't', { d: `M51 68V200M359 68V200M83 54L${f1(x)} ${f1(y)}L327 54M${f1(x)} ${f1(y)}V${f1(y + 34)}` }); set(host, 'o', { cx: x, cy: y }); [['m1', 51, 200, a], ['m2', 359, 200, b], ['m3', x, y + 34, c]].forEach(([k, X, Y, m]) => { const w = 46, q = 30 + m * 2; set(host, k, { x: X - w / 2, y: Y, width: w, height: q }); set(host, k + 't', { x: X, y: Y + q / 2 + 8 }); T(host, k + 't', m); });
+          const k = Math.min(200 / c, 116 / Math.max(.1, bisa ? b * Math.sin(be) : 1)), x0 = 430, y0 = 90 + (200 - c * k) / 2; if (bisa) { const p1 = [x0, y0], p2 = [x0, y0 + c * k], p3 = [x0 + b * Math.sin(be) * k, p2[1] - b * Math.cos(be) * k]; set(host, 'f3', { d: pn(...p1, ...p2) }); set(host, 'f2', { d: pn(...p2, ...p3) }); set(host, 'f1', { d: pn(...p3, ...p1) }); } else { set(host, 'f3', { d: pn(450, 90, 450, 90 + c * 14) }); set(host, 'f2', { d: pn(484, 90, 484, 90 + b * 14) }); set(host, 'f1', { d: pn(518, 90, 518, 90 + a * 14) }); } T(host, 's', bisa ? 'Segitiga tertutup' : 'Tidak tertutup');
+          return c >= a + b ? `Beban tengah ${c} kg tidak kalah dari ${a} + ${b} kg. Simpulnya terus turun, tidak ada sudut yang bisa membuatnya seimbang.` : !bisa ? 'Satu sisi terlalu kuat, simpulnya tertarik sampai ke katrolnya.' : `Sudut talinya ${Math.round(al * 180 / PI)}° dan ${Math.round(be * 180 / PI)}° dari garis tegak. Di kotak kanan, ketiga gaya yang disambung kembali ke titik awal.${dalam ? ' Simpulnya turun lebih jauh dari yang bisa digambar.' : ''}`; }); r.jalan();
+    } },
+    dot: { nama: 'Bayangan satu vektor pada yang lain', bg: BG, topik: [['p2', 'dot']], buat(host) {
+      const b = [290, 220, 40], v = { a: [5, 1], b: [2.5, 3] }, X = x => b[0] + x * 40, Y = y => b[1] - y * 40, r = rakit(host, 'Proyeksi vektor B pada vektor A', `${titik(...b)}${ln('', GR_, 4, 'data-x="g"')}${ln('', N, 3, 'data-x="s" stroke-dasharray="3 10"')}${ph('A', K)}${ph('B', B)}${ln('', J, 13, 'data-x="p" opacity=".9"')}${tt('la', K)}${tt('lb', B)}${pegang('a', K, 'Ujung vektor A')}${pegang('b', B, 'Ujung vektor B')}`, [], () => {
+        const A = v.a, C = v.b, d = A[0] * C[0] + A[1] * C[1], L = pj(A), M_ = pj(C), pr = L ? d / L : 0, f = L ? vmul(d / (L * L), A) : [0, 0], s = L && M_ ? Math.acos(kj(-1, 1, d / L / M_)) * 180 / PI : 0; set(host, 'g', { d: L ? `M${290 - A[0] / L * 700} ${220 + A[1] / L * 700}L${290 + A[0] / L * 700} ${220 - A[1] / L * 700}` : '' }); set(host, 'A', { d: pn(290, 220, X(A[0]), Y(A[1])) }); set(host, 'B', { d: pn(290, 220, X(C[0]), Y(C[1])) }); set(host, 's', { d: `M${X(C[0])} ${Y(C[1])}L${X(f[0])} ${Y(f[1])}` }); set(host, 'p', { d: `M290 220L${X(f[0])} ${Y(f[1])}` }); lb(host, 'la', 290, 220, X(A[0]), Y(A[1]), 'A', 38); lb(host, 'lb', 290, 220, X(C[0]), Y(C[1]), 'B', 38); taruh(host, 'a', X(A[0]), Y(A[1]), tl(A)); taruh(host, 'b', X(C[0]), Y(C[1]), tl(C));
+        return `A · B = (${mn(A[0])})(${mn(C[0])}) + (${mn(A[1])})(${mn(C[1])}) = <b>${mn(d)}</b>. Bayangan B pada A (garis merah) panjangnya ${mn(Math.abs(pr))}, sudutnya ${Math.round(s)}°. ${Math.abs(d) < 1e-9 ? 'Nol, jadi keduanya tegak lurus.' : d < 0 ? 'Negatif: B cenderung berlawanan dengan A.' : 'Positif: B cenderung searah A.'}`; });
+      vek(host, b, v, 6, 4.5, r); r.jalan();
+    } },
+    cross: { nama: 'Luas dan arah perkalian silang', bg: BG, topik: [['p2', 'cross']], buat(host) {
+      const b = [230, 250, 36], v = { a: [4, .5], b: [1, 3] }, X = x => b[0] + x * 36, Y = y => b[1] - y * 36, r = rakit(host, 'Jajaran genjang yang dibentuk dua vektor', `${titik(...b)}<path data-x="l" fill="${W}" stroke="${GR_}" stroke-width="4"/>${ln('', J, 5, 'data-x="q"')}${ph('A', K)}${ph('B', B)}${tt('la', K)}${tt('lb', B)}<circle data-x="k" cx="500" cy="90" fill="none" stroke="${J}" stroke-width="7"/><circle data-x="t" cx="500" cy="90" r="9" fill="${J}"/>${ln('', J, 7, 'data-x="s"')}${teks(500, 178, '', 22, 'middle', 'data-x="n"')}${pegang('a', K, 'Ujung vektor A')}${pegang('b', B, 'Ujung vektor B')}`, [], () => {
+        const A = v.a, C = v.b, z = A[0] * C[1] - A[1] * C[0], R = Math.abs(z) < 1e-9 ? 0 : 18 + Math.min(34, Math.abs(z) * 1.6), s1 = Math.atan2(A[1], A[0]); let ds = Math.atan2(C[1], C[0]) - s1; ds = ds > PI ? ds - 2 * PI : ds < -PI ? ds + 2 * PI : ds; set(host, 'l', { d: `M${X(0)} ${Y(0)}L${X(A[0])} ${Y(A[1])}L${X(A[0] + C[0])} ${Y(A[1] + C[1])}L${X(C[0])} ${Y(C[1])}Z` }); set(host, 'A', { d: pn(X(0), Y(0), X(A[0]), Y(A[1])) }); set(host, 'B', { d: pn(X(0), Y(0), X(C[0]), Y(C[1])) }); set(host, 'q', { d: GR(a => X(0) + Math.cos(a) * 34, a => Y(0) - Math.sin(a) * 34, 24, p => [s1 + p * ds, s1 + p * ds]) }); lb(host, 'la', X(0), Y(0), X(A[0]), Y(A[1]), 'A', 38); lb(host, 'lb', X(0), Y(0), X(C[0]), Y(C[1]), 'B', 38);
+        set(host, 'k', { r: R }); set(host, 't', { opacity: z > 1e-9 ? 1 : 0 }); const q = R * .62; set(host, 's', { d: z < -1e-9 ? `M${500 - q} ${90 - q}L${500 + q} ${90 + q}M${500 + q} ${90 - q}L${500 - q} ${90 + q}` : '' }); T(host, 'n', z > 1e-9 ? 'ke arahmu' : z < -1e-9 ? 'menjauhimu' : 'tidak ada'); taruh(host, 'a', X(A[0]), Y(A[1]), tl(A)); taruh(host, 'b', X(C[0]), Y(C[1]), tl(C));
+        return `A × B = (${mn(A[0])})(${mn(C[1])}) − (${mn(A[1])})(${mn(C[0])}) = <b>${mn(z)} k̂</b>. Luas jajaran genjangnya ${mn(Math.abs(z))}. ${z > 0 ? 'Dari A ke B jarimu berputar berlawanan jarum jam, ibu jari menunjuk ke arahmu.' : z < 0 ? 'Dari A ke B jarimu berputar searah jarum jam, ibu jari menunjuk menjauhimu.' : 'Keduanya segaris, jajaran genjangnya gepeng.'}`; });
+      vek(host, b, v, 4.5, 3, r); r.jalan();
+    } },
+    turunan: { nama: 'Mengecilkan selang waktu', bg: BG, topik: [['p2', 'diferensial']], buat(host) {
+      const r = rakit(host, 'Gerak melingkar dan selisih vektornya', `<circle cx="180" cy="220" r="140" fill="${W}" stroke="${GR_}" stroke-width="4"/><circle cx="180" cy="220" r="7" fill="${N}"/>${ph('r1', GR_)}${ph('r2', GR_)}${ph('d', J)}${ph('v', K)}${ph('w', B)}${ph('v1', K)}${ph('v2', B)}${ph('dv', J)}<circle data-x="p" r="10" fill="${N}"/>${tt('t1', J, 23)}${tt('t2', K, 23)}${panel(368, 300, 196, 112)}${teks(466, 340, '', 21, 'middle', 'data-x="j"')}${teks(466, 386, '', 26, 'middle', 'data-x="n"')}`,
+        [{ id: 'm', label: 'Yang dicari', val: 'v', pilih: [['v', 'Kecepatan'], ['a', 'Percepatan']] }, { id: 'd', label: 'Selang waktu Δt', min: 2, max: 150, step: 2, val: 80, fmt: x => nf(x / 100) + ' s' }], c => {
+          const w = 1, R = 2, a1 = .35, dt = c.d / 100, a2 = a1 + w * dt, P = a => [180 + 140 * Math.cos(a), 220 - 140 * Math.sin(a)], p1 = P(a1), p2 = P(a2), vv = (a, s) => [-Math.sin(a) * s, -Math.cos(a) * s], V = c.m === 'v', e = '', k = 104, o = [466, 190]; set(host, 'r1', { d: pn(180, 220, ...p1, 5) }); set(host, 'r2', { d: pn(180, 220, ...p2, 5) }); const q1 = vv(a1, k), q2 = vv(a2, k); set(host, 'p', { cx: p1[0], cy: p1[1] });
+          set(host, 'd', { d: V ? pn(...p1, ...p2, 9) : e }); set(host, 'v', { d: pn(...p1, p1[0] + q1[0], p1[1] + q1[1]) }); set(host, 'w', { d: V ? e : pn(...p2, p2[0] + q2[0], p2[1] + q2[1]) }); set(host, 'v1', { d: V ? e : pn(...o, o[0] + q1[0], o[1] + q1[1]) }); set(host, 'v2', { d: V ? e : pn(...o, o[0] + q2[0], o[1] + q2[1]) }); set(host, 'dv', { d: V ? e : pn(o[0] + q1[0], o[1] + q1[1], o[0] + q2[0], o[1] + q2[1], 9) }); tp(host, 't1', V ? 460 : 466, V ? 130 : 236, V ? 'Δr' : 'Δv'); tp(host, 't2', V ? 460 : 40, V ? 180 : 40, V ? 'v sesaat' : '');
+          const n = 2 * Math.sin(w * dt / 2) / dt * R; T(host, 'j', V ? 'Δr ÷ Δt' : 'Δv ÷ Δt'); T(host, 'n', nf(n, 4) + (V ? ' m/s' : ' m/s²')); return `${V ? 'Kecepatan sesaat yang sebenarnya' : 'Percepatan sentripetal yang sebenarnya'} 2 ${V ? 'm/s' : 'm/s²'}. ${dt > .6 ? 'Selangnya masih besar, panah selisihnya memotong jauh dari ' + (V ? 'garis singgung' : 'arah ke pusat') + '.' : dt > .1 ? 'Makin dekat. Kecilkan lagi.' : 'Sudah hampir tepat. ' + (V ? 'Panah merah berimpit dengan garis singgung.' : 'Panah merah mengarah ke pusat lingkaran.')}`; }); r.jalan();
+    } },
+    gradien: { nama: 'Mencari tanjakan paling curam', bg: BG, topik: [['p2', 'gradien']], buat(host) {
+      const b = [270, 235, 40], v = { p: [-3, 1.5] }, X = x => b[0] + x * 40, Y = y => b[1] - y * 40, f = (x, y) => 100 * Math.exp(-(x * x / 14 + y * y / 6)), lv = [15, 30, 45, 60, 75, 90], r = rakit(host, 'Peta kontur bukit dengan gradien', `${lv.map((h, i) => { const q = -Math.log(h / 100); return `<ellipse cx="${b[0]}" cy="${b[1]}" rx="${f1(Math.sqrt(q * 14) * 40)}" ry="${f1(Math.sqrt(q * 6) * 40)}" fill="color-mix(in srgb, ${H} ${i * 11 + 5}%, ${W})" stroke="${BG}" stroke-width="3"/>`; }).join('')}${ph('g', K)}${ph('u', B)}${tt('lg', K, 23)}${tt('lu', B, 23)}${pegang('p', J, 'Tempat berdiri')}${panel(420, 16, 146, 78)}${teks(493, 48, 'Ketinggian', 21)}${teks(493, 80, '', 24, 'middle', 'data-x="h"')}`,
+        [{ id: 'u', label: 'Arah melangkah û', min: 0, max: 355, step: 5, val: 90, fmt: x => x + '°' }], c => {
+          const [x, y] = v.p, F = f(x, y), g = [-F * x / 7, -F * y / 3], m = pj(g), s = rad(c.u), ds = g[0] * Math.cos(s) + g[1] * Math.sin(s), k = m ? Math.min(3.2, .5 + m / 11) / m * 40 : 0; set(host, 'g', { d: pn(X(x), Y(y), X(x) + g[0] * k, Y(y) - g[1] * k, 9) }); set(host, 'u', { d: pn(X(x), Y(y), X(x) + Math.cos(s) * 62, Y(y) - Math.sin(s) * 62) }); lb(host, 'lg', X(x), Y(y), X(x) + g[0] * k, Y(y) - g[1] * k, m > .5 ? '∇f' : '', 24); lb(host, 'lu', X(x), Y(y), X(x) + Math.cos(s) * 62, Y(y) - Math.sin(s) * 62, 'û', 20); T(host, 'h', nf(F, 3) + ' m'); taruh(host, 'p', X(x), Y(y), `ketinggian ${Math.round(F)} meter`);
+          return m < .5 ? 'Di puncak gradiennya nol: ke arah mana pun tidak ada lagi tanjakan.' : `Tanjakan tercuram ${nf(m, 3)}. Ke arah û yang kamu pilih, perubahannya ${mn(ds)}. ${Math.abs(ds) < m * .09 ? 'Hampir nol, kamu berjalan mengikuti garis kontur.' : ds > m * .97 ? 'Ini sudah searah gradien, tidak ada arah yang lebih menanjak.' : ds > 0 ? 'Menanjak, tapi belum yang paling curam.' : 'Kamu sedang menurun.'}`; });
+      vek(host, b, v, 5.5, 3.75, r); r.jalan();
+    } },
+    medan: { nama: 'Keluar atau berputar?', bg: BG, topik: [['p2', 'divcurl'], ['p2', 'medan']], buat(host) {
+      const F = { r: [0, 0, 0, 0, 1.6, 0, 'Seragam'], s: [.55, 0, 0, .55, 0, 0, 'Sumber'], p: [0, -.55, .55, 0, 0, 0, 'Pusaran'], g: [0, .55, 0, 0, 0, 0, 'Geser'], c: [.35, -.55, .55, .35, 0, 0, 'Campuran'] }; let m = F.s, sd = 0; const at = (x, y) => [m[0] * x + m[1] * y + m[4], m[2] * x + m[3] * y + m[5]], X = x => 290 + x * 52, Y = y => 190 - y * 52, G = []; for (let i = -5; i <= 5; i += 1.25) for (let j = -3; j <= 3; j += 1.2) if (Math.hypot(i, j) > 1.1) G.push([i, j]);
+      const P = Array.from({ length: 34 }, () => [0, 0, 9]), ac = i => [((i * .7549) % 1) * 10.4 - 5.2, ((i * .5698) % 1) * 6.6 - 3.3]; P.forEach((p, i) => { [p[0], p[1]] = ac(i + 1); p[2] = (i % 9) * .35; });
+      const r = rakit(host, 'Medan aliran dengan kincir di tengah', `<g data-x="a">${G.map(() => `<path fill="${GR_}"/>`).join('')}</g><g data-x="p">${P.map(() => `<circle r="5" fill="${B}"/>`).join('')}</g><g data-x="k">${ln('M-34 0H34M0-34V34', K, 11)}<circle r="8" fill="${N}"/></g>${panel(20, 364, 262, 62)}${panel(298, 364, 262, 62)}${teks(151, 403, '', 23, 'middle', 'data-x="d"')}${teks(429, 403, '', 23, 'middle', 'data-x="c"')}`,
+        [{ id: 'f', label: 'Medan', val: 's', pilih: Object.entries(F).map(([k, q]) => [k, q[6]]) }], v => {
+          m = F[v.f]; const dv = m[0] + m[3], cu = m[2] - m[1]; [...Q(host)('a').children].forEach((e, i) => { const [x, y] = G[i], q = at(x, y), L = pj(q) || 1, s = Math.min(48, 14 + L * 11); e.setAttribute('d', pj(q) < .05 ? '' : pn(X(x) - q[0] / L * s / 2, Y(y) + q[1] / L * s / 2, X(x) + q[0] / L * s / 2, Y(y) - q[1] / L * s / 2, 5)); }); T(host, 'd', 'Divergensi ' + mn(dv, 2)); T(host, 'c', 'Curl ' + mn(cu, 2)); titik_();
+          return { r: 'Semua mengalir sama. Tidak ada yang keluar dan kincirnya diam: tipe (i).', s: 'Aliran memancar dari tengah, jadi ada sumbernya. Kincirnya tetap diam: tipe (ii), irotasional kompresibel.', p: 'Air berkeliling tanpa bertambah. Kincirnya ikut berputar: tipe (iii), rotasional inkompresibel.', g: 'Semua air mengalir lurus, tapi yang atas ke kanan dan yang bawah ke kiri. Kincirnya tetap terputar!', c: 'Memancar sekaligus berputar: tipe (iv), yang paling umum.' }[v.f]; });
+      function titik_() { [...Q(host)('p').children].forEach((e, i) => { e.setAttribute('cx', f1(X(P[i][0]))); e.setAttribute('cy', f1(Y(P[i][1]))); e.setAttribute('opacity', Math.min(1, P[i][2])); }); Q(host)('k').setAttribute('transform', `translate(290 190) rotate(${f1(-sd)})`); }
+      r.jalan(); let n = 99; gerak(host, dt => { P.forEach((p, i) => { const q = at(p[0], p[1]); p[0] += q[0] * dt * .8; p[1] += q[1] * dt * .8; p[2] -= dt * .5; if (p[2] < 0 || Math.abs(p[0]) > 5.3 || Math.abs(p[1]) > 3.4) { [p[0], p[1]] = ac(++n); p[2] = 2.5; } }); sd += (m[2] - m[1]) / 2 * dt * 100; titik_(); });
+    } },
+    garis: { nama: 'Usaha sepanjang jalan', bg: BG, topik: [['p2', 'integral']], buat(host) {
+      const X = x => 290 + x * 52, Y = y => 190 - y * 52, J_ = { l: t => [-4 + 8 * t, -2 + 4 * t], b: t => t < .667 ? [-4 + 8 * t / .667, -2] : [4, -2 + 4 * (t - .667) / .333], a: t => [-4 + 8 * t, -2 + 4 * t + 2.6 * Math.sin(PI * t)] }, M_ = { g: () => [0, -1.2], p: (x, y) => [-y * .45, x * .45] };
+      const r = rakit(host, 'Lintasan dari P ke Q di dalam medan gaya', `<g data-x="a">${Array.from({ length: 45 }, () => `<path fill="${GR_}"/>`).join('')}</g>${ln('', N, 5, 'data-x="s" stroke-dasharray="3 12"')}${ln('', K, 8, 'data-x="j"')}${ph('F', J)}${ph('d', B)}<circle data-x="o" r="11" fill="${N}"/>${teks(X(-4) - 26, Y(-2) + 8, 'P', 26)}${teks(X(4) + 26, Y(2) + 8, 'Q', 26)}${panel(60, 356, 460, 68)}${ln('M290 364V416', GR_, 4)}<rect data-x="w" y="376" height="28" rx="6" fill="${J}"/>${teks(80, 398, '', 23, 'start', 'data-x="n"')}`,
+        [{ id: 'm', label: 'Medan', val: 'g', pilih: [['g', 'Gravitasi'], ['p', 'Berputar']] }, { id: 'j', label: 'Jalan', val: 'l', pilih: [['l', 'Lurus'], ['b', 'Lewat bawah'], ['a', 'Lewat atas']] }, { id: 't', label: 'Sudah berjalan', min: 0, max: 100, step: 1, val: 60, fmt: x => x + '%' }], v => {
+          const p = J_[v.j], F = M_[v.m], n = 240, W_ = z => { let s = 0; for (let i = 0; i < Math.round(n * z); i++) { const a = p(i / n), b = p((i + 1) / n), q = F((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); s += q[0] * (b[0] - a[0]) + q[1] * (b[1] - a[1]); } return s; }, t = v.t / 100; [...Q(host)('a').children].forEach((e, i) => { const x = -5 + (i % 9) * 1.25, y = -2.8 + (i / 9 | 0) * 1.4, q = F(x, y), L = pj(q) || 1, s = Math.min(44, 12 + L * 14); e.setAttribute('d', pn(X(x) - q[0] / L * s / 2, Y(y) + q[1] / L * s / 2, X(x) + q[0] / L * s / 2, Y(y) - q[1] / L * s / 2, 5)); });
+          set(host, 's', { d: GR(X, Y, 90, p) }); set(host, 'j', { d: GR(X, Y, 90, s => p(s * t)) }); const o = p(t), q = F(...o), a = p(Math.max(0, t - .01)), b = p(Math.min(1, t + .01)), l = Math.hypot(b[0] - a[0], b[1] - a[1]); set(host, 'o', { cx: X(o[0]), cy: Y(o[1]) }); set(host, 'F', { d: pn(X(o[0]), Y(o[1]), X(o[0] + q[0] * .9), Y(o[1] + q[1] * .9)) }); set(host, 'd', { d: pn(X(o[0]), Y(o[1]), X(o[0] + (b[0] - a[0]) / l), Y(o[1] + (b[1] - a[1]) / l)) }); const w = W_(t), z = kj(-220, 220, w * 20); set(host, 'w', { x: z < 0 ? 290 + z : 290, width: Math.abs(z) }); T(host, 'n', w > 0 ? 'W = ' + mn(w, 2) : ''); if (w <= 0) { set(host, 'n', { x: 500, 'text-anchor': 'end' }); T(host, 'n', 'W = ' + mn(w, 2)); } else set(host, 'n', { x: 80, 'text-anchor': 'start' });
+          const s = ['l', 'b', 'a'].map(k => { const q_ = J_[k]; let c = 0; for (let i = 0; i < n; i++) { const a = q_(i / n), b = q_((i + 1) / n), e = F((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); c += e[0] * (b[0] - a[0]) + e[1] * (b[1] - a[1]); } return mn(Math.round(c * 100) / 100, 3); }); return `Sampai di Q: lurus ${s[0]}, lewat bawah ${s[1]}, lewat atas ${s[2]}. ${v.m === 'g' ? 'Sama semua, jadi medan ini konservatif.' : 'Berbeda-beda, jadi medan ini bergantung pada lintasan.'}`; }); r.jalan();
+    } },
+    tipe: { nama: 'Translasi, rotasi, vibrasi', bg: BG, topik: [['p2', 'gerak']], buat(host) {
+      let t = .8; const r = rakit(host, 'Sebuah papan bergerak dengan tiga cara', `${ln('', GR_, 5, 'data-x="l" stroke-dasharray="3 13"')}${ln('', N, 5, 'data-x="p"')}<g data-x="b2" opacity=".3"><rect x="-46" y="-32" width="92" height="64" rx="8" fill="${K}"/></g><g data-x="b"><rect x="-46" y="-32" width="92" height="64" rx="8" fill="${K}"/><path d="${pn(-32, 0, 34, 0, 9)}" fill="${BG}"/></g><circle data-x="o" r="9" fill="${N}"/>`,
+        [{ id: 'm', label: 'Gerak', val: 't', pilih: [['t', 'Translasi'], ['r', 'Rotasi'], ['v', 'Vibrasi']] }, { id: 'c', label: 'Kecepatan', min: 1, max: 10, step: 1, val: 4, fmt: x => x + '×' }], v => { gambar(); return { t: 'Jalannya melengkung, tapi panah di papan selalu menghadap arah yang sama. Itu tetap translasi.', r: 'Papannya memutari titik tengah dan panahnya ikut berbelok.', v: 'Papannya bolak-balik melewati titik setimbang yang sama.' }[v.m]; });
+      function gambar() { const m = r.v.m, P = m === 't' ? s => [70 + 440 * s, 250 - 110 * Math.sin(s * PI * 2)] : m === 'r' ? s => [290 + 140 * Math.cos(s * 2 * PI), 220 + 140 * Math.sin(s * 2 * PI)] : s => [330 + 130 * Math.sin(s * 2 * PI), 220], s = m === 't' ? .5 - .5 * Math.cos(t * .9) : t * .16 % 1 * (m === 'v' ? 3 : 1), p = P(s), a = m === 'r' ? s * 360 + 90 : 0, h = P(m === 't' ? 0 : m === 'r' ? .62 : 0); set(host, 'l', { d: GR(x => x, y => y, 60, P) }); set(host, 'b', { transform: `translate(${f1(p[0])} ${f1(p[1])}) rotate(${f1(a)})` }); set(host, 'b2', { transform: `translate(${f1(h[0])} ${f1(h[1])}) rotate(${m === 'r' ? .62 * 360 + 90 : 0})` }); set(host, 'o', { cx: 290, cy: 220, opacity: m === 'r' ? 1 : 0 }); set(host, 'p', { d: m !== 'v' ? '' : `M40 150V290M40 220` + Array.from({ length: 13 }, (_, i) => `L${f1(40 + (p[0] - 86) * (i + 1) / 14)} ${i === 0 || i === 12 ? 220 : i % 2 ? 196 : 244}`).join('') + `L${f1(p[0] - 46)} 220` }); }
+      r.jalan(); gerak(host, dt => { t += dt * r.v.c * .5; gambar(); });
+    } },
+    xt: { nama: 'Membaca grafik posisi', bg: BG, topik: [['p2', 'kecepatan']], buat(host) {
+      const x = t => .9 * t * t - .09 * t ** 3, w = t => 1.8 * t - .27 * t * t, X = t => 70 + t * 47, Y = p => 290 - p * 16, r = rakit(host, 'Grafik posisi terhadap waktu dengan tali busur dan garis singgung', `${kotakG(70, 40, 470, 250)}${[0, 5, 10].map(p => ln(`M70 ${Y(p)}H540`, GR_, 2) + teks(60, Y(p) + 7, p, 21, 'end')).join('')}${[0, 2, 4, 6, 8, 10].map(t => teks(X(t), 320, t, 21)).join('')}${teks(70, 28, 'Posisi (m)', 21, 'start')}${teks(540, 28, 'waktu (s)', 21, 'end')}${ln(GR(X, Y, 70, s => [s * 10, x(s * 10)]), N, 6)}${ln('', J, 6, 'data-x="b"')}${ln('', K, 6, 'data-x="g"')}<circle data-x="p" r="10" fill="${K}"/><circle data-x="q" r="10" fill="${J}"/>${ln('M70 390H540', GR_, 6)}<circle data-x="a" cy="390" r="15" fill="${K}"/><circle data-x="c" cy="390" r="15" fill="${J}"/>${teks(70, 428, 'jalan yang sebenarnya', 21, 'start')}`,
+        [{ id: 't', label: 'Waktu t', min: 0, max: 95, step: 5, val: 30, fmt: t => nf(t / 10) + ' s' }, { id: 'd', label: 'Selang Δt', min: 1, max: 60, step: 1, val: 30, fmt: t => nf(t / 10) + ' s' }], v => {
+          const t = v.t / 10, d = Math.min(v.d / 10, 10 - t), a = x(t), b = x(t + d), m = (b - a) / d, vs = w(t), pt = 20 / 3, js = t < pt && t + d > pt ? 2 * x(pt) - a - b : Math.abs(b - a), grs = (k, p0, x0, m) => { const pts = [-10, 10].map(z => [p0 + z, x0 + m * z]), cl = ([p, q], s) => { const lo = 0, hi = 15.6; let z = p; if (m) { const t1 = p0 + (lo - x0) / m, t2 = p0 + (hi - x0) / m; z = s < 0 ? Math.max(0, Math.min(t1, t2)) : Math.min(10, Math.max(t1, t2)); } else z = s < 0 ? 0 : 10; return [z, x0 + m * (z - p0)]; }; const A = cl(pts[0], -1), C = cl(pts[1], 1); set(host, k, { d: `M${f1(X(A[0]))} ${f1(Y(A[1]))}L${f1(X(C[0]))} ${f1(Y(C[1]))}` }); }; grs('g', t, a, vs); grs('b', t, a, m); set(host, 'p', { cx: X(t), cy: Y(a) }); set(host, 'q', { cx: X(t + d), cy: Y(b) }); set(host, 'a', { cx: 70 + a / 13.4 * 470 }); set(host, 'c', { cx: 70 + b / 13.4 * 470 });
+          return `Kecepatan rata-rata (merah) ${mn(m, 2)} m/s, kecepatan sesaat (kuning) ${mn(vs, 2)} m/s, laju rata-rata ${mn(js / d, 2)} m/s. ${t < pt && t + d > pt ? 'Bendanya sempat berbalik, jadi laju rata-ratanya lebih besar dari kecepatan rata-ratanya.' : d <= .3 ? 'Selangnya sudah kecil, kedua garis hampir berimpit.' : m < 0 ? 'Kemiringan negatif: bendanya sedang kembali.' : 'Kecilkan Δt dan lihat garis merah mendekati garis kuning.'}`; }); r.jalan();
+    } },
+    terjun: { nama: 'Penerjun dan gesekan udara', bg: BG, topik: [['p2', 'percepatan']], buat(host) {
+      const vt = 55, g = 10, V = t => vt * Math.tanh(g * t / vt), X = t => 66 + t * 17, Y = v => 340 - v * 5, r = rakit(host, 'Grafik kecepatan penerjun dan gaya yang bekerja', `${kotakG(66, 40, 340, 300)}${[0, 20, 40].map(v => ln(`M66 ${Y(v)}H406`, GR_, 2) + teks(56, Y(v) + 7, v, 21, 'end')).join('')}${ln(`M66 ${Y(55)}H406`, H, 3, 'stroke-dasharray="4 10"')}${[0, 5, 10, 15].map(t => teks(X(t), 370, t)).join('')}${teks(406, 370, '20 s', 21, 'end')}${teks(66, 28, 'Kecepatan (m/s)', 21, 'start')}${ln(GR(X, Y, 80, s => [s * 20, V(s * 20)]), N, 6)}${ln('', K, 7, 'data-x="g"')}<circle data-x="p" r="11" fill="${K}"/>${ph('u', B)}${ph('w', J)}<circle cx="492" cy="190" r="17" fill="${N}"/>${ln('M492 210v40M492 222l-34-20M492 222l34-20M492 250l-24 30M492 250l24 30', N, 13)}${tt('lu', B, 21)}${tt('lw', J, 21)}`,
+        [{ id: 't', label: 'Waktu jatuh', min: 0, max: 200, step: 5, val: 30, fmt: t => nf(t / 10) + ' s' }], v => {
+          const t = v.t / 10, q = V(t), a = g * (1 - (q / vt) ** 2), d = 3.4; const y = z => kj(0, 59.5, q + a * (z - t)), t1 = Math.max(0, t - d), t2 = Math.min(20, t + d), t2b = a > .01 ? Math.min(t2, t + (59.5 - q) / a) : t2; set(host, 'g', { d: `M${f1(X(t1))} ${f1(Y(y(t1)))}L${f1(X(t2b))} ${f1(Y(q + a * (t2b - t)))}` }); set(host, 'p', { cx: X(t), cy: Y(q) }); const G = 1 - a / g; set(host, 'w', { d: pn(492, 288, 492, 372, 9) }); set(host, 'u', { d: pn(492, 166, 492, 166 - 84 * G, 9) }); tp(host, 'lw', 492, 402, 'berat'); tp(host, 'lu', 492, 148 - 84 * G, G > .05 ? 'gesekan' : '');
+          return `Kecepatan ${nf(q, 3)} m/s, percepatan ${nf(a, 2)} m/s². ${a > 8 ? 'Gesekannya masih kecil, hampir jatuh bebas.' : a > .6 ? 'Gesekan makin besar, percepatannya terus mengecil walau ia makin cepat.' : 'Gesekan sudah menyamai berat. Ini kecepatan terminal.'}`; }); r.jalan();
+    } },
+    glbb: { nama: 'Jarak sebagai luas', bg: BG, topik: [['p2', 'glbb']], buat(host) {
+      const r = rakit(host, 'Luas di bawah grafik kecepatan terhadap waktu', `${kotakG(70, 40, 480, 270)}<path data-x="k" fill="${K}"/><path data-x="s" fill="${J}"/>${ln('', N, 7, 'data-x="g"')}${ln('', N, 3, 'data-x="o"')}${teks(70, 28, 'Kecepatan (m/s)', 21, 'start')}${teks(550, 342, '', 21, 'end', 'data-x="t"')}${tt('y0', N, 21, 'end')}${tt('y1', N, 21, 'end')}${teks(310, 0, '', 23, 'middle', 'data-x="lk" style="fill:#0c2f3a"')}${panel(70, 362, 480, 62)}${teks(310, 401, '', 23, 'middle', 'data-x="n"')}`,
+        [{ id: 'u', label: 'Kecepatan awal', min: 0, max: 20, step: 1, val: 8, fmt: x => x + ' m/s' }, { id: 'a', label: 'Percepatan', min: -4, max: 4, step: .5, val: 2, fmt: x => mn(x) + ' m/s²' }, { id: 't', label: 'Waktu', min: 1, max: 10, step: 1, val: 6, fmt: x => x + ' s' }], v => {
+          const { u, a, t } = v, z = u + a * t, lo = Math.min(0, z), hi = Math.max(10, u, z), X = q => 70 + q / 10 * 480, Y = q => 300 - (q - lo) / (hi - lo) * 246, x = u * t + a * t * t / 2; set(host, 'k', { d: `M70 ${f1(Y(0))}V${f1(Y(u))}H${X(t)}V${f1(Y(0))}Z` }); set(host, 's', { d: `M70 ${f1(Y(u))}H${X(t)}V${f1(Y(z))}Z`, opacity: a < 0 ? .75 : 1 }); set(host, 'g', { d: `M70 ${f1(Y(u))}L${X(t)} ${f1(Y(z))}` }); set(host, 'o', { d: `M70 ${f1(Y(0))}H550` }); T(host, 't', 'waktu (s), garis berhenti di ' + t); tp(host, 'y0', 62, Y(u) + 7, u); tp(host, 'y1', 62, Math.abs(Y(z) - Y(u)) < 24 ? -99 : Y(z) + 7, Math.abs(Y(z) - Y(u)) < 24 ? '' : mn(z)); set(host, 'lk', { x: 70 + (X(t) - 70) / 2, y: (Y(0) + Y(u)) / 2 + 8 }); T(host, 'lk', u > 2 && t > 3 && a >= 0 ? 'v₀t = ' + u * t : ''); T(host, 'n', `${u * t} ${a < 0 ? '−' : '+'} ${mn(Math.abs(a * t * t / 2))} = ${mn(x)} m`);
+          return a < 0 ? `Segitiga merah mengurangi luasnya. ${z < 0 ? `Setelah ${nf(-u / a, 2)} detik bendanya berbalik arah, jadi ${mn(x)} m itu pergeseran, bukan jarak tempuh.` : 'Bendanya melambat.'}` : a ? 'Kuning adalah jarak kalau kecepatannya tidak berubah, merah adalah tambahan karena makin cepat.' : 'Tanpa percepatan segitiganya hilang: tinggal kecepatan kali waktu.'; }); r.jalan();
+    } },
+    tangga: { nama: 'Posisi, kecepatan, percepatan', bg: BG, topik: [['p2', 'kalkulus']], buat(host) {
+      const M_ = { l: [t => .8 * t, () => .8, () => 0], p: [t => .1 * t * t, t => .2 * t, () => .2], a: [t => 2 * Math.sin(t), t => 2 * Math.cos(t), t => -2 * Math.sin(t)] }, sk = { l: [5, 1.6, 1], p: [8, 2, .5], a: [2.3, 2.3, 2.3] }, wr = [K, B, J], nm = ['Posisi', 'Kecepatan', 'Percepatan'], X = t => 176 + t / 8 * 380, r = rakit(host, 'Tiga grafik bertumpuk: posisi, kecepatan, percepatan', `${[0, 1, 2].map(i => `${kotakG(176, 24 + i * 134, 380, 112)}${teks(24, 74 + i * 134, nm[i], 22, 'start', `style="fill:${wr[i]}"`)}${teks(24, 106 + i * 134, '', 24, 'start', `data-x="n${i}"`)}${ln('', GR_, 3, `data-x="o${i}"`)}${ln('', wr[i], 6, `data-x="g${i}"`)}${ln('', N, 5, `data-x="s${i}"`)}<circle data-x="p${i}" r="9" fill="${N}"/>`).join('')}`,
+        [{ id: 'm', label: 'Gerak', val: 'a', pilih: [['l', 'Kecepatan tetap'], ['p', 'Percepatan tetap'], ['a', 'Ayunan']] }, { id: 't', label: 'Waktu', min: 0, max: 80, step: 1, val: 24, fmt: t => nf(t / 10) + ' s' }], v => {
+          const f = M_[v.m], t = v.t / 10, bw = v.m === 'a' ? 1 : 0; [0, 1, 2].forEach(i => { const m = sk[v.m][i], Y = q => 24 + i * 134 + (bw ? 56 - q / m * 50 : 104 - q / m * 96); set(host, 'o' + i, { d: `M176 ${Y(0)}H556` }); set(host, 'g' + i, { d: GR(X, Y, 80, s => [s * 8, f[i](s * 8)]) }); set(host, 'p' + i, { cx: X(t), cy: Y(f[i](t)) }); if (i < 2) { const k = f[i + 1](t), d = .75, a = Math.max(0, t - d), b = Math.min(8, t + d); set(host, 's' + i, { d: `M${f1(X(a))} ${f1(Y(f[i](t) + k * (a - t)))}L${f1(X(b))} ${f1(Y(f[i](t) + k * (b - t)))}` }); } T(host, 'n' + i, mn(f[i](t), 2) + [' m', ' m/s', ' m/s²'][i]); });
+          return `Kemiringan garis putih di grafik posisi adalah ${mn(f[1](t), 2)}, persis nilai kecepatannya. Kemiringan di grafik kecepatan adalah ${mn(f[2](t), 2)}, persis percepatannya. ${v.m === 'a' ? 'Di ujung ayunan kecepatannya nol tapi percepatannya paling besar.' : ''}`; }); r.jalan();
+    } },
+    sentrifus: { nama: 'Sentrifus: berapa kali g?', bg: BG, topik: [['p2', 'rotasi']], buat(host) {
+      let sd = 20; const tb = g => `<g transform="rotate(${g}) translate(0 74)"><rect x="-15" y="0" width="30" height="66" rx="13" fill="${N}"/><rect x="-15" y="30" width="30" height="36" rx="13" fill="${J}"/></g>`, r = rakit(host, 'Rotor sentrifus dan tabung darah', `<circle cx="180" cy="220" r="164" fill="${W}" stroke="${GR_}" stroke-width="8"/><g data-x="r"><circle r="54" fill="${GR_}"/>${[0, 90, 180, 270].map(tb).join('')}<circle r="14" fill="${N}"/></g>${ph('v', K)}${ph('c', B)}${tt('lv', K, 23)}${tt('lc', B, 23)}<path d="M420 40V286a38 38 0 0 0 76 0V40Z" fill="${W}"/><path data-x="p" fill="#f5cf63"/><path data-x="s" fill="#d8345f"/>${ln('M420 40V286a38 38 0 0 0 76 0V40', N, 5)}${teks(458, 366, 'Gaya relatif', 21)}${teks(458, 404, '', 28, 'middle', 'data-x="n"')}`,
+        [{ id: 'n', label: 'Putaran', min: 0, max: 6000, step: 100, val: 3000, fmt: x => nf(x) + ' rpm' }, { id: 'r', label: 'Jari-jari', min: 5, max: 20, step: 1, val: 15, fmt: x => x + ' cm' }], v => {
+          const w = v.n * 2 * PI / 60, R = v.r / 100, a = w * w * R, G = a / 9.81, p = kj(0, 1, (G - 50) / 1200), x = 180 + 118, L = kj(0, 104, Math.sqrt(G) * 2.3); set(host, 'c', { d: pn(x, 220, x - L, 220) }); set(host, 'v', { d: pn(x, 220, x, 220 - kj(0, 130, w * R * 1.6)) }); tp(host, 'lv', x + 28, 220 - kj(0, 130, w * R * 1.6) * .6, v.n ? 'v' : ''); tp(host, 'lc', x - L / 2, 206, v.n ? 'a' : ''); const top = 90, b = 180; const y = top + (324 - top) * .55 * p; set(host, 'p', { d: `M422.500 ${top}H493.500V${f1(Math.max(top + 1, y))}H422.500Z` }); set(host, 's', { d: `M422.500 ${f1(y)}H493.500V286a35.500 35.500 0 0 1-71 0Z` }); T(host, 'n', nf(G, 3) + ' × g');
+          return `ω = ${nf(w, 3)} rad/s, v = ωr = ${nf(w * R, 3)} m/s, a = ω²r = ${nf(G, 3)} kali gravitasi. ${G < 50 ? 'Terlalu pelan, darahnya masih tercampur.' : p < .95 ? 'Sel darah mulai turun ke dasar. Kalikan putaran dua kali, gayanya jadi empat kali.' : 'Plasma kuning sudah terpisah dari sel darah.'}`; });
+      r.jalan(); const g = () => Q(host)('r').setAttribute('transform', `translate(180 220) rotate(${f1(sd)})`); g(); gerak(host, dt => { sd = (sd + dt * Math.min(500, r.v.n * .09)) % 360; g(); });
+    } },
+    peluru: { nama: 'Dua gerak jadi satu lengkungan', bg: BG, topik: [['p2', 'peluru']], buat(host) {
+      let t = 0, st = null; const X = x => 46 + x * 12.4, Y = y => 372 - y * 12.4, r = rakit(host, 'Lintasan peluru dengan komponen kecepatannya', `<path data-x="b" fill="${GR_}"/>${ln('', N, 5, 'data-x="l" stroke-dasharray="2 11"')}${ln('', K, 4, 'data-x="h" stroke-dasharray="3 9"')}${ph('x', B)}${ph('y', H)}<circle data-x="p" r="12" fill="${J}"/>${tt('n', K, 22)}${tt('j', N, 22)}`,
+        [{ id: 'v', label: 'Kecepatan awal', min: 6, max: 20, step: 1, val: 18, fmt: x => x + ' m/s' }, { id: 's', label: 'Sudut lempar', min: 5, max: 85, step: 1, val: 50, fmt: x => x + '°' }, { id: 'm', label: 'Kemiringan tanah', min: 0, max: 35, step: 5, val: 0, fmt: x => x + '°' }], v => {
+          const s = rad(v.s), m = rad(v.m), T_ = 2 * v.v * Math.sin(s - m) / (10 * Math.cos(m)), vx = v.v * Math.cos(s), vy = v.v * Math.sin(s); st = v.s > v.m ? { T: T_, vx, vy } : null; set(host, 'b', { d: `M46 378H566V${f1(378 - 520 * Math.tan(m))}Z M0 378H580V440H0Z` }); if (!st) { ['l', 'h', 'x', 'y'].forEach(k => set(host, k, { d: '' })); set(host, 'p', { cx: 46, cy: 372 }); T(host, 'n', ''); T(host, 'j', ''); return 'Arah lemparnya lebih rendah dari kemiringan tanah, bolanya langsung menabrak.'; }
+          const P = q => [vx * q, vy * q - 5 * q * q], R = vx * T_ / Math.cos(m), Hm = vy * vy / 20, ta = vy / 10, pc = ta <= T_; set(host, 'l', { d: GR(X, Y, 60, z => P(z * T_)) }); set(host, 'h', { d: pc ? `M${f1(X(vx * ta))} ${f1(Y(Hm))}V${f1(Y(vx * ta * Math.tan(m)))}` : '' }); tp(host, 'n', X(vx * ta) + 8, Math.max(26, Y(Hm) - 18), pc ? 'H ' + nf(Hm, 3) + ' m' : ''); tp(host, 'j', X(vx * T_ * .5), 416, `Jangkauan ${nf(R, 3)} m`); if (t > T_ || diam.matches) t = diam.matches ? Math.min(T_ * .3, T_) : 0; bola();
+          const o = v.m / 2 + 45; return `Terbang ${nf(T_, 3)} detik. Mendatar tetap ${nf(vx, 3)} m/s, vertikal mulai ${nf(vy, 3)} m/s lalu berkurang 10 tiap detik. ${Math.abs(v.s - o) < 2 ? 'Ini sudut paling jauh untuk tanah semiring ini.' : `Paling jauh kalau sudutnya ${nf(o)}°.`}`; });
+      function bola() { if (!st) return; const x = X(st.vx * t), y = Y(st.vy * t - 5 * t * t), w = st.vy - 10 * t; set(host, 'p', { cx: f1(x), cy: f1(y) }); set(host, 'x', { d: pn(x, y, x + st.vx * 4.2, y) }); set(host, 'y', { d: pn(x, y, x, y - w * 4.2) }); }
+      r.jalan(); gerak(host, dt => { if (!st) return; t += dt * .8; if (t > st.T) t = 0; bola(); });
+    } },
+    torsi: { nama: 'Otot lengan melawan beban', bg: BG, topik: [['p2', 'torsi']], buat(host) {
+      const X = c => 96 + c * 10.4, r = rakit(host, 'Lengan bawah sebagai tuas dengan siku sebagai pivot', `<path d="M70 40h54l-4 190H76Z" fill="${W}" stroke="${GR_}" stroke-width="4"/><path d="M96 206H500q34 2 34 24t-34 24H96a24 24 0 0 1 0-48Z" fill="${W}" stroke="${GR_}" stroke-width="4"/><circle cx="96" cy="230" r="13" fill="${N}"/>${teks(96, 288, 'siku', 21)}${ph('o', J)}${ph('l', H)}<g data-x="b"><circle r="0" data-x="bo" fill="${K}"/></g>${ph('w', K)}${tt('lo', J, 22, 'start')}${tt('lw', K, 22)}${ln('', J, 4, 'data-x="d1"')}${ln('', K, 4, 'data-x="d2"')}${tt('t2', K, 21)}`,
+        [{ id: 'm', label: 'Beban', min: 0, max: 10, step: .5, val: 3, fmt: x => nf(x) + ' kg' }, { id: 'j', label: 'Jarak beban ke siku', min: 12, max: 38, step: 1, val: 34, fmt: x => x + ' cm' }, { id: 'd', label: 'Jarak otot ke siku', min: 3, max: 6, step: .5, val: 4, fmt: x => nf(x) + ' cm' }], v => {
+          const w = v.m * 10, L = 15, t = w * v.j / 100 + L * .15, F = t / (v.d / 100), xo = X(v.d), xb = X(v.j), xl = X(15); set(host, 'o', { d: pn(xo, 220, xo, 220 - kj(16, 186, F * .19), 11) }); set(host, 'l', { d: pn(xl, 244, xl, 280, 6) }); const rb = 12 + v.m * 2.4; set(host, 'bo', { r: v.m ? rb : 0 }); set(host, 'b', { transform: `translate(${xb} ${206 - rb})` }); set(host, 'w', { d: v.m ? pn(xb, 250, xb, 250 + 14 + v.m * 5.4, 9) : '' }); tp(host, 'lo', xo + 20, 60, `otot ${nf(F, 3)} N`); tp(host, 'lw', kj(230, 500, xb), v.m ? 292 + v.m * 5.4 : 292, v.m ? `beban ${nf(w)} N` : ''); set(host, 'd2', { d: `M96 382V394H${xb}V382` }); set(host, 'd1', { d: '' }); tp(host, 't2', (96 + xb) / 2, 422, v.j + ' cm');
+          return `Torsi beban dan lengan: ${nf(w)} × ${nf(v.j / 100)} + ${L} × 0,15 = ${nf(t, 3)} N·m. Otot harus mengimbanginya dari jarak ${nf(v.d)} cm saja, jadi butuh ${nf(F, 3)} N${v.m ? `, sekitar ${nf(F / w, 2)} kali berat bebannya` : ' hanya untuk menahan lengannya sendiri'}.`; }); r.jalan();
+    } },
+    ekg: { nama: 'Vektor jantung dan tiga lead', bg: BG, topik: [['p2', 'medis']], buat(host) {
+      const b = [186, 196, 36], v = { v: [1.75, -2] }, X = x => b[0] + x * 36, Y = y => b[1] - y * 36, LD = [['I', 0], ['II', 60], ['III', 120]], wr = [B, H, J], r = rakit(host, 'Segitiga Einthoven dengan vektor jantung', `<path d="M46 116H326L186 358Z" fill="${W}" stroke="${GR_}" stroke-width="6" stroke-linejoin="round"/>${LD.map((l, i) => { const c = Math.cos(rad(l[1])), s = Math.sin(rad(l[1])); return ln(`M${186 - c * 120} ${196 - s * 120}L${186 + c * 120} ${196 + s * 120}`, GR_, 3, 'stroke-dasharray="3 9"') + ln('', wr[i], 13, `data-x="p${i}" opacity=".9"`); }).join('')}${ph('v', K)}${pegang('v', K, 'Ujung vektor jantung')}${teks(32, 96, 'kanan', 21, 'start')}${teks(340, 96, 'kiri', 21, 'end')}${teks(186, 392, 'kaki', 21)}${LD.map((l, i) => `${teks(368, 66 + i * 134, 'Lead ' + l[0], 22, 'start', `style="fill:${wr[i]}"`)}${ln(`M368 ${120 + i * 134}H560`, GR_, 2)}${ln('', wr[i], 5, `data-x="g${i}"`)}${teks(560, 66 + i * 134, '', 22, 'end', `data-x="n${i}"`)}`).join('')}`, [], () => {
+        const [x, y] = v.v, m = pj(v.v), s = Math.atan2(-y, x) * 180 / PI, pr = LD.map(l => m * Math.cos(rad(s - l[1])) * .4); set(host, 'v', { d: pn(186, 196, X(x), Y(y), 9) }); LD.forEach((l, i) => { const q = pr[i] / .4 * 36; set(host, 'p' + i, { d: `M186 196l${f1(q * Math.cos(rad(l[1])))} ${f1(q * Math.sin(rad(l[1])))}` }); const o = 120 + i * 134, k = pr[i] * 42; set(host, 'g' + i, { d: `M368 ${o}h26q9-${kj(0, 10, Math.abs(k) * .2 + 3)} 18 0h20l6 ${f1(k * .12)} 10 ${f1(-k * 1.12)} 10 ${f1(k * 1.18)} 6 ${f1(-k * .18)}h22q14 ${f1(-k * .32)} 28 0h46` }); T(host, 'n' + i, mn(pr[i], 2) + ' mV'); }); taruh(host, 'v', X(x), Y(y), `sudut ${Math.round(s)} derajat`);
+        const S_ = Math.round(s); return !m ? 'Tanpa vektor, ketiga lead mendatar.' : `Sumbunya ${mn(S_)}°. ${S_ >= -30 && S_ <= 90 ? 'Ini dalam rentang normal (−30° sampai +90°).' : S_ < -30 && S_ >= -90 ? 'Ini deviasi sumbu ke kiri.' : S_ > 90 ? 'Ini deviasi sumbu ke kanan.' : 'Ini deviasi ekstrem.'} Cek hukumnya: I + III = ${mn(pr[0] + pr[2], 2)}, sama dengan lead II.`; });
+      vek(host, b, v, 3, 3, r); r.jalan();
+    } },
+  };
+})();
+
+const fk_n = '#eaf6f4', fk_k = '#ffb638', fk_b = '#62cdf7', fk_j = '#ff7a80', fk_h = '#7fe0b4', fk_g = '#3d7180';
+const fk_s = (d, c = fk_n, w = 5) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const fk_a = (x1, y1, x2, y2, c = fk_k, w = 6) => { const a = Math.atan2(y2 - y1, x2 - x1), q = (r, t) => (x2 - Math.cos(a) * r - Math.sin(a) * t).toFixed(1) + ' ' + (y2 - Math.sin(a) * r + Math.cos(a) * t).toFixed(1); return `<path d="M${x1} ${y1}L${q(13, 0)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${q(18, 11)}L${q(18, -11)}Z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`; };
+const fk_o = (x, y, r, c = fk_n) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+/* satu lembar film kecil per topik */
+const fk_ikon = {
+  skalar: fk_s('M20 28v44M20 28h12M20 42h8M20 57h12M20 72h8', fk_n) + fk_a(48, 72, 86, 30),
+  grafis: fk_a(16, 76, 46, 52, fk_n) + fk_a(28, 90, 88, 42) + fk_a(50, 40, 20, 64, fk_j, 5).replace(/^/, '<g transform="translate(14 -22)">') + '</g>',
+  jumlah: fk_a(14, 80, 62, 72) + fk_a(62, 72, 82, 24, fk_b) + fk_a(14, 80, 78, 28, fk_j),
+  kartesian: fk_s('M42 60V14M42 60l44 0M42 60L14 86', fk_g, 4) + fk_s('M42 60h30v-34', fk_g, 3) + fk_a(42, 60, 76, 22),
+  gaya: fk_a(50, 52, 18, 20) + fk_a(50, 52, 82, 20, fk_b) + fk_a(50, 52, 50, 92, fk_j) + fk_o(50, 52, 7),
+  dot: fk_a(14, 76, 90, 76) + fk_a(14, 76, 58, 24, fk_b) + fk_s('M58 34V76', fk_n, 3) + fk_s('M16 76H56', fk_j, 9),
+  cross: `<path d="M16 78L58 78L84 46L42 46Z" fill="#1c5564"/>` + fk_a(16, 78, 62, 78) + fk_a(16, 78, 44, 44, fk_b) + fk_a(16, 78, 16, 16, fk_j),
+  diferensial: `<circle cx="42" cy="58" r="31" fill="none" stroke="${fk_g}" stroke-width="4"/>` + fk_a(64, 36, 90, 14) + fk_a(64, 36, 46, 54, fk_j) + fk_o(64, 36, 6),
+  gradien: [40, 28, 16].map((r, i) => `<ellipse cx="58" cy="46" rx="${r}" ry="${r * .78}" fill="none" stroke="${fk_g}" stroke-width="4"/>`).join('') + fk_a(18, 86, 48, 54),
+  divcurl: fk_o(50, 50, 6) + [0, 60, 120, 180, 240, 300].map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return fk_a(+(50 + c * 14).toFixed(1), +(50 + s * 14).toFixed(1), +(50 + c * 42).toFixed(1), +(50 + s * 42).toFixed(1), a % 120 ? fk_b : fk_k, 4); }).join(''),
+  integral: fk_s('M12 80C30 20 50 90 62 50S84 30 90 18', fk_n, 5) + fk_a(38, 62, 62, 80, fk_j, 5) + fk_o(38, 62, 6, fk_k),
+  medan: `<circle cx="50" cy="50" r="16" fill="none" stroke="${fk_g}" stroke-width="4"/>` + fk_s('M50 14A36 36 0 0 1 86 50M50 86A36 36 0 0 1 14 50', fk_b, 6) + `<path d="M86 60l-10-14h20ZM14 40l10 14H4Z" fill="${fk_b}"/>`,
+  gerak: `<rect x="12" y="20" width="26" height="20" rx="4" fill="${fk_k}"/>` + fk_a(44, 30, 88, 30, fk_n, 4) + `<circle cx="30" cy="70" r="16" fill="none" stroke="${fk_b}" stroke-width="5"/>` + fk_s('M56 70h6l5-12 8 24 8-24 5 12h4', fk_j, 5),
+  kecepatan: fk_s('M14 14V86H90', fk_g, 4) + fk_s('M14 86C40 84 60 60 86 22', fk_n) + fk_s('M34 82L84 40', fk_k, 5),
+  percepatan: fk_s('M14 14V86H90', fk_g, 4) + fk_s('M14 86C26 40 44 28 88 26', fk_n) + fk_s('M18 60L52 18', fk_k, 5),
+  glbb: `<path d="M16 86V62H86V86Z" fill="${fk_k}"/><path d="M16 60H86V20Z" fill="${fk_j}"/>` + fk_s('M16 60L86 20', fk_n),
+  kalkulus: fk_s('M14 32C30 6 50 6 62 32S80 44 88 30', fk_k) + fk_s('M14 56H88', fk_g, 3) + fk_s('M14 70C24 84 34 90 46 88S70 66 88 74', fk_b),
+  rotasi: `<circle cx="50" cy="52" r="33" fill="none" stroke="${fk_g}" stroke-width="5"/>` + fk_s('M50 52L78 34', fk_n) + fk_o(50, 52, 6) + fk_a(78, 34, 62, 8) + fk_o(78, 34, 7, fk_j),
+  peluru: fk_s('M10 86H92', fk_g, 4) + fk_s('M14 82C32 8 62 8 86 80', fk_n, 4) + fk_a(14, 82, 32, 40) + fk_o(56, 27, 8, fk_j),
+  torsi: fk_s('M16 66H86', fk_n, 9) + fk_o(16, 66, 10, fk_b) + fk_a(82, 60, 82, 16, fk_j) + fk_s('M34 84c18 8 34 2 42-10', fk_k, 4),
+  medis: `<path d="M12 22H88L50 88Z" fill="none" stroke="${fk_g}" stroke-width="4" stroke-linejoin="round"/>` + fk_a(44, 34, 62, 64) + fk_s('M4 50h20l5-18 8 34 6-16h4', fk_j, 4),
+};
+MODUL.tema = {
+  indeks: 1, dasar: '#ffb638', tint: '#e2eff0', tintGelap: '#1c4a57', unit: 'pertemuan', logo: 0, simAwal: 'resultan', sim: SIM_FK, judulDir: 'Pilih filmnya', warna: ['#0c2f3a', '#0c2f3a', '#0c2f3a', '#0c2f3a'], alatUbin: [1, 2, 3, 4],
+  lede: 'Tarik ujung panahnya dan lihat resultannya berubah. Dari dasar vektor sampai EKG dan otot lengan.',
+  simLede: 'Tarik panahnya atau geser nilainya. Di papan ketik, pilih ujung panah lalu pakai tombol panah.',
+  ubin: [fk_ikon.jumlah, fk_ikon.kecepatan, fk_ikon.grafis, fk_ikon.kartesian, fk_ikon.rotasi].map(x => `<path fill="#0c2f3a" d="M0 0h100v100H0z"/>${x}`),
+  kelompok: [['Vektor', ['skalar', 'grafis', 'jumlah', 'kartesian', 'gaya', 'dot', 'cross']], ['Medan dan perubahan', ['diferensial', 'gradien', 'divcurl', 'integral', 'medan']], ['Gerak', ['gerak', 'kecepatan', 'percepatan', 'glbb', 'kalkulus', 'rotasi', 'peluru']], ['Di tubuh', ['torsi', 'medis']]],
+  gambar: t => fk_ikon[t] && `<svg viewBox="0 0 100 100" aria-hidden="true">${fk_ikon[t]}</svg>`,
+  film: t => `<svg viewBox="0 0 100 100" aria-hidden="true">${fk_ikon[t] || fk_ikon.grafis}</svg>`,
+  /* Papan lampu: satu film per topik, menyala setelah topiknya selesai */
+  direktori: () => M.bab.map(b => { const d = dataBab(b), n = majuBab(b), sisa = b.topik.filter(t => !TEMA.kelompok.some(k => k[1].includes(t.id))).map(t => t.id), ada = [...TEMA.kelompok, ['Topik lain', sisa]].map(k => [k[0], b.topik.filter(t => k[1].includes(t.id))]).filter(k => k[1].length); return `<section class="papan"><header><div><h3>${esc(b.label)}: ${esc(b.judul)}</h3><p>${n ? `${n} dari ${b.topik.length} film sudah menyala.` : 'Film menyala setelah topiknya kamu selesaikan.'}</p></div>
+      <div class="row gap"><button class="btn primary" data-bab="${esc(b.id)}" data-ke="materi">Buka materi</button><button class="btn" data-bab="${esc(b.id)}" data-ke="latih">Berlatih</button><button class="btn" data-bab="${esc(b.id)}" data-ke="ujian">Ujian</button></div></header>
+      ${ada.map(k => `<div class="rak-film"><h4>${esc(k[0])}</h4><ul>${k[1].map(t => `<li><button data-bab="${esc(b.id)}" data-tp="${esc(t.id)}" class="${d.dipelajari[t.id] ? 'nyala' : ''}">${TEMA.film(t.id)}<b>${esc(t.short)}</b>${d.dipelajari[t.id] ? '<span class="sr">, sudah dipelajari</span>' : ''}</button></li>`).join('')}</ul></div>`).join('')}</section>`; }).join(''),
+};
+
+MODUL.tema.urai = {"p2/skalar": {"p": ["Coba jawab dua pertanyaan ini. \"Berapa suhu badanmu?\" Cukup dijawab 36,7 °C. \"Bagaimana mendorong ranjang pasien ke ruang rontgen?\" Tidak cukup dijawab \"50 newton\", karena orang akan bertanya: ke arah mana? Pertanyaan pertama menyangkut <b>besaran skalar<\/b>, yaitu besaran yang lengkap dengan angka dan satuan. Pertanyaan kedua menyangkut <b>besaran vektor<\/b>, yang baru lengkap kalau arahnya disebut.", "Bedanya terasa saat menjumlahkan. Dua kilogram ditambah tiga kilogram pasti lima kilogram. Tapi dorongan 2 N ditambah 3 N bisa menghasilkan 5 N kalau searah, 1 N kalau berlawanan, atau angka di antaranya kalau menyudut. Itulah alasan vektor punya aturan hitung sendiri, dan itulah isi hampir seluruh pertemuan ini.", "<b>Besar vektor<\/b> (nilainya saja, tanpa arah) ditulis |F| dan tidak pernah negatif. Jadi kalau kamu melihat v = −10î m/s, tanda minusnya bukan berarti \"kecepatan minus sepuluh\". Artinya benda bergerak 10 m/s ke arah kebalikan sumbu x. Besarnya tetap 10 m/s."], "a": "Skalar itu seperti harga barang: cukup sebut angkanya. Vektor seperti petunjuk jalan: \"jalan 200 meter\" belum berguna sebelum ditambah \"ke arah mana\". Orang yang berjalan 200 m ke utara dan 200 m ke selatan menempuh jarak yang sama tapi tiba di tempat yang berlawanan.", "q": [["Kenapa laju dan kecepatan dibedakan, padahal sehari-hari sama?", "Karena <b>laju<\/b> hanya menjawab \"seberapa cepat\", sedangkan <b>kecepatan<\/b> menjawab \"seberapa cepat dan ke mana\". Mobil yang menikung dengan laju tetap 40 km/jam kecepatannya terus berubah karena arahnya berubah. Perubahan arah itu butuh gaya, jadi pembedaannya punya akibat nyata."], ["Kenapa tekanan termasuk skalar padahal berasal dari gaya?", "Karena di dalam fluida, tekanan di satu titik mendorong ke segala arah sama besar. Tidak ada satu arah khusus yang perlu disebut, jadi angkanya saja sudah lengkap."], ["Kenapa harus konsisten memakai satu cara menulis vektor?", "Karena F dan <b>F<\/b> berarti dua hal berbeda: yang pertama besarnya, yang kedua vektornya. Kalau tercampur, kamu akan menjumlahkan besar gaya seolah-olah arahnya sama."]], "i": "Skalar lengkap dengan angka dan satuan, vektor baru lengkap setelah arahnya disebut."}, "p2/grafis": {"p": ["Vektor paling mudah dipahami lewat gambar. Bentuknya <b>anak panah<\/b>: panjang panah mewakili besarnya, ujung panah menunjukkan arahnya. Bagian belakang panah disebut <b>pangkal vektor<\/b>, bagian depannya <b>ujung vektor<\/b>. Sebelum menggambar, tetapkan dulu skalanya, misalnya 1 cm mewakili 10 N. Tanpa skala, panjang panah tidak berarti apa-apa.", "Yang sering mengejutkan: posisi panah tidak termasuk identitasnya. Selama panjang dan arahnya sama, panah yang digambar di pojok kiri dan di pojok kanan adalah vektor yang sama. Karena itu vektor boleh <b>digeser sejajar<\/b> ke mana saja, dan kebebasan inilah yang nanti membuat aturan segitiga bisa bekerja.", "Vektor yang segaris atau sejajar disebut <b>kolinear<\/b>. Hubungannya sederhana: C = αB, artinya C hanyalah B yang dipanjangkan atau dipendekkan. Angka α disebut <b>faktor skala<\/b>. Kalau α = 2 panjangnya dua kali, kalau α = −1 panjangnya tetap tapi arahnya dibalik (<b>anti-sejajar<\/b>). Vektor yang terletak pada satu bidang datar disebut <b>koplanar<\/b>, seperti semua panah yang kamu gambar di selembar kertas."], "a": "Faktor skala seperti tombol volume pada panah. Diputar ke 2, panahnya memanjang. Diputar ke 0,5, memendek. Diputar melewati nol ke negatif, panahnya berbalik menghadap arah sebaliknya.", "q": [["Kenapa dua vektor sembarang selalu koplanar?", "Karena keduanya boleh digeser sampai pangkalnya bertemu, dan dua garis yang bertemu di satu titik selalu bisa diletakkan pada satu bidang. Baru saat ada vektor ketiga, bidangnya bisa berbeda."], ["Kenapa besar vektor memakai teorema Pythagoras?", "Karena panah miring bisa dianggap sisi miring segitiga siku-siku. Alasnya komponen mendatar, tegaknya komponen vertikal, jadi panjang panahnya √(alas² + tegak²)."]], "i": "Panjang panah adalah besar, ujung panah adalah arah, dan tempatnya bebas digeser."}, "p2/jumlah": {"p": ["Menjumlahkan vektor berarti mencari satu vektor yang akibatnya sama dengan beberapa vektor sekaligus. Vektor pengganti itu disebut <b>resultan<\/b>. Bayangkan kamu berjalan 3 m ke timur lalu 4 m ke utara. Totalnya kamu melangkah 7 m, tapi dari titik awal kamu hanya berpindah 5 m ke arah timur laut. Perpindahan 5 m itulah resultannya.", "Cara menggambarnya persis seperti cerita tadi. Pada <b>aturan segitiga<\/b>, pangkal vektor kedua ditempelkan ke ujung vektor pertama, lalu ditarik garis dari pangkal paling awal ke ujung paling akhir. Pada <b>aturan jajaran genjang<\/b>, kedua vektor dimulai dari titik yang sama dan resultannya adalah diagonalnya. Hasilnya selalu sama karena jajaran genjang hanyalah dua segitiga yang ditempel. Kalau vektornya lebih dari dua, teruskan menyambung ujung ke pangkal: itulah <b>aturan poligon<\/b>.", "Pengurangan tidak butuh aturan baru. a − b sama dengan a + (−b), jadi balikkan dulu arah b, lalu jumlahkan. Secara hitungan, kalau sudut di antara kedua vektor θ, besarnya R = √(A² + B² + 2AB cos θ). Coba masukkan θ = 0°: hasilnya A + B. Masukkan θ = 180°: hasilnya selisihnya. Masukkan 90°: tersisa Pythagoras biasa."], "a": "Dua orang menarik koper besar. Kalau keduanya menarik ke arah yang sama, tenaganya menyatu. Kalau yang satu menarik ke kiri dan yang lain ke kanan, sebagian tenaga saling membatalkan. Kopernya bergerak ke arah \"kesepakatan\" di antara keduanya, dan itulah arah resultan.", "q": [["Kenapa |a + b| tidak sama dengan |a| + |b|?", "Karena bagian yang arahnya berlawanan saling menghapus. Hanya kalau keduanya persis searah tidak ada yang terhapus, dan saat itulah besarnya benar-benar dijumlahkan."], ["Kenapa urutannya boleh dibalik?", "Lihat jajaran genjangnya. Lewat sisi bawah dulu lalu ke atas, atau sisi kiri dulu lalu ke kanan, sudut tujuan yang dicapai tetap sama. Sifat ini disebut <b>komutatif<\/b>."], ["Dua gaya 10 N bisa menghasilkan 0 N?", "Bisa, kalau arahnya tepat berlawanan. Itu sebabnya benda yang ditarik dua arah bisa tetap diam walau gayanya besar."]], "i": "Sambungkan ujung ke pangkal, lalu tarik garis dari titik paling awal ke titik paling akhir."}, "p2/kartesian": {"p": ["Menggambar panah bagus untuk memahami, tapi tidak praktis untuk menghitung lima gaya sekaligus. Solusinya, setiap vektor diurai menjadi bagian yang sejajar sumbu x, y, dan z. Bagian-bagian itu disebut <b>komponen<\/b>. Setelah diurai, menjumlahkan vektor tinggal menjumlahkan angka: x dengan x, y dengan y, z dengan z.", "Supaya arah komponennya tidak hilang, dipakai <b>vektor satuan<\/b> î, ĵ, dan k̂. Panjangnya tepat satu, tugasnya hanya menunjuk arah: î ke sumbu x, ĵ ke sumbu y, k̂ ke sumbu z. Jadi 2î + 4ĵ + 6k̂ dibaca \"2 langkah ke arah x, 4 ke arah y, 6 ke arah z\". Ketiganya <b>ortonormal<\/b>: saling tegak lurus dan panjangnya satu. Untuk membuat vektor satuan dari vektor apa pun, bagi vektornya dengan besarnya sendiri.", "Titik dalam ruang ditunjuk oleh <b>vektor posisi<\/b> r dari titik asal O. Kalau yang dicari adalah vektor dari P ke Q, hitung akhir dikurangi awal: Q − P. Arah vektor bisa ditulis lewat <b>cosinus arah<\/b>, yaitu komponen dibagi besarnya. Angka itu memberi tahu seberapa besar bagian vektor yang mengarah ke tiap sumbu, dan jumlah kuadrat ketiganya selalu 1. Pakai itu untuk memeriksa jawabanmu."], "a": "Komponen seperti alamat di gedung: \"maju 2 lorong, kanan 4 pintu, naik 6 lantai\". Tiga petunjuk sederhana itu menggantikan satu garis miring yang menembus tembok, dan orang lain bisa mengikutinya dengan tepat.", "q": [["Kenapa rumus vektor PQ adalah Q dikurangi P, bukan sebaliknya?", "Karena P + PQ = Q: mulai dari P, tambahkan perjalanannya, sampai di Q. Pindahkan P ke kanan dan jadilah PQ = Q − P. Kalau terbalik, kamu mendapat perjalanan pulangnya."], ["Kenapa vektor nol tidak punya vektor satuan?", "Karena harus dibagi besarnya, yaitu nol, dan pembagian dengan nol tidak terdefinisi. Secara makna pun wajar: sesuatu yang tidak punya panjang tidak menunjuk ke mana-mana."], ["Kenapa memilih sumbu bisa menyederhanakan soal?", "Kalau satu sumbu dibuat sejajar dengan salah satu gaya, gaya itu tidak perlu diurai. Hasil akhirnya tetap sama, tapi hitungannya jauh lebih pendek."]], "i": "Uraikan vektor menjadi komponen, hitung tiap sumbu sendiri-sendiri, lalu gabungkan lagi dengan Pythagoras."}, "p2/gaya": {"p": ["Dari mana kita tahu gaya itu vektor, bukan sekadar angka? Jawabannya harus lewat percobaan. Tiga beban digantung lewat <b>katrol<\/b> sehingga tiga tali menarik satu simpul. Kalau simpulnya diam, berarti ketiga tarikan saling menghapus. Keadaan ini disebut <b>kesetimbangan<\/b>, dan ditulis F<sub>1<\/sub> + F<sub>2<\/sub> + F<sub>3<\/sub> = 0.", "Sekarang gambar ketiga gaya itu sebagai panah, lalu sambung ujung ke pangkal. Panah terakhir ternyata selalu kembali tepat ke titik awal, membentuk <b>segitiga tertutup<\/b>. Itulah buktinya: gaya mematuhi aturan segitiga. Besaran yang punya arah tapi tidak mematuhi aturan ini tidak boleh disebut vektor.", "Percobaan ini juga mengajarkan cara mengerjakan soal mekanika. Gambarlah <b>diagram gaya bebas<\/b>, yaitu satu benda beserta semua gaya yang bekerja padanya dan tidak ada yang lain. Pilih sumbu, uraikan, lalu buat jumlah gaya tiap sumbu sama dengan nol kalau bendanya diam."], "a": "Seperti tarik tambang tiga arah dengan simpul di tengah. Selama simpulnya tidak bergerak, tidak ada tim yang menang, walaupun semua menarik sekuat tenaga. Begitu satu tim menambah orang, simpul bergeser sampai sudut talinya berubah dan seimbang lagi.", "q": [["Kenapa sudut tali berubah sendiri saat beban ditambah?", "Karena simpul bergerak ke arah gaya yang menang. Pergeseran itu mengubah arah dua tali lainnya sampai jumlah ketiganya kembali nol."], ["Kapan sistem ini tidak mungkin seimbang?", "Kalau satu beban lebih besar dari jumlah dua beban lainnya. Tiga sisi seperti itu tidak bisa membentuk segitiga, jadi simpulnya terus tertarik."], ["Di mana ini dipakai di rumah sakit?", "Pada <b>traksi<\/b> tulang patah. Beban, tali, dan katrol diatur supaya resultannya menarik tulang tepat searah yang diinginkan dokter."]], "i": "Tiga gaya yang setimbang membentuk segitiga tertutup, dan itulah bukti bahwa gaya adalah vektor."}, "p2/dot": {"p": ["Sering kali kita tidak butuh seluruh vektor, hanya bagian yang searah dengan sesuatu. Contohnya mendorong ranjang pasien dengan tangan menekan miring ke bawah. Hanya bagian dorongan yang mendatar yang membuat ranjang maju. <b>Perkalian titik<\/b> dibuat untuk menghitung hal semacam ini: seberapa kompak dua vektor.", "Ada dua cara menghitung dan hasilnya pasti sama. Kalau tahu sudutnya, A · B = |A||B| cos θ. Kalau tahu komponennya, kalikan yang sejenis lalu jumlahkan: A<sub>x<\/sub>B<sub>x<\/sub> + A<sub>y<\/sub>B<sub>y<\/sub> + A<sub>z<\/sub>B<sub>z<\/sub>. Hasilnya <b>satu angka<\/b>, bukan panah. Dengan menyamakan kedua cara itu, sudut antara dua vektor bisa dicari tanpa busur derajat.", "Bagian B yang searah A disebut <b>proyeksi<\/b> B pada A, yaitu |B| cos θ. Bayangkan lampu dari atas: bayangan B yang jatuh di garis A itulah proyeksinya. Contoh pentingnya <b>usaha<\/b>, W = F · s: energi yang dipindahkan hanya dari bagian gaya yang searah perpindahan."], "a": "Panel surya menangkap paling banyak cahaya saat menghadap matahari. Dimiringkan, tangkapannya berkurang. Diputar sampai menyamping 90°, hampir tidak dapat apa-apa. Perkalian titik mengukur \"seberapa menghadap\" seperti itu.", "q": [["Kenapa hasilnya nol kalau tegak lurus?", "Karena cos 90° = 0. Tidak ada sedikit pun bagian dari satu vektor yang mengarah ke vektor lainnya. Ini cara tercepat menguji apakah dua vektor tegak lurus."], ["Apa arti hasil negatif?", "Sudutnya lebih dari 90°, jadi keduanya cenderung berlawanan. Pada usaha, artinya gaya itu mengambil energi, contohnya gaya gesek."], ["Membawa tas sambil berjalan mendatar, kenapa usahanya nol?", "Gaya tanganmu ke atas, perpindahanmu ke samping, sudutnya 90°. Badanmu tetap lelah karena ototmu memakai energi untuk bertahan tegang, tapi tas itu sendiri tidak menerima energi."]], "i": "Perkalian titik mengukur seberapa searah dua vektor, dan hasilnya selalu berupa angka."}, "p2/cross": {"p": ["Perkalian titik mencari bagian yang searah. <b>Perkalian silang<\/b> kebalikannya: mencari bagian yang tegak lurus. Besarnya |A||B| sin α, yang ternyata sama dengan <b>luas jajaran genjang<\/b> yang dibentuk kedua vektor. Kalau keduanya sejajar, jajaran genjangnya gepeng dan luasnya nol.", "Hasilnya berupa vektor baru yang berdiri tegak lurus terhadap keduanya. Tapi \"tegak lurus bidang kertas\" punya dua kemungkinan: keluar menuju matamu atau masuk menjauhimu. Untuk memilih, dipakai <b>kaidah tangan kanan<\/b>: arahkan empat jari ke A, lengkungkan menuju B, dan ibu jarimu menunjuk hasilnya.", "Kalau dihitung dari komponen, susun î, ĵ, k̂ di baris pertama, komponen A di baris kedua, dan komponen B di baris ketiga, lalu hitung seperti <b>determinan<\/b>. Periksa hasilnya dengan perkalian titik: hasil silang yang benar harus menghasilkan nol saat dititikkan dengan A maupun B."], "a": "Membuka tutup botol. Kamu memutar tanganmu di bidang mendatar, tapi tutupnya bergerak naik, tegak lurus dari arah putaran. Diputar ke arah sebaliknya, tutupnya turun. Begitu juga A × B dan B × A: besarnya sama, arahnya berlawanan.", "q": [["Kenapa A × B = −(B × A)?", "Karena arah lengkungan jarimu terbalik, sehingga ibu jari ikut terbalik. Jadi pada perkalian silang urutan tidak boleh ditukar sembarangan."], ["Kenapa A × A = 0?", "Dua vektor yang sama tidak membentuk jajaran genjang. Luasnya nol karena sudut di antaranya nol."], ["Kapan memakai titik dan kapan memakai silang?", "Lihat kata kuncinya. Kalau yang ditanya usaha, energi, atau bagian searah, pakai titik. Kalau ada putaran, <b>torsi<\/b>, atau gaya magnet, pakai silang."]], "i": "Perkalian silang menghasilkan vektor tegak lurus, besarnya luas jajaran genjang, arahnya dari tangan kanan."}, "p2/diferensial": {"p": ["<b>Turunan<\/b> menjawab satu pertanyaan: seberapa cepat sesuatu berubah saat ini juga. Untuk vektor, yang berubah bisa besarnya, arahnya, atau keduanya. Caranya ambil vektor sekarang, ambil vektor sesaat kemudian, cari selisihnya, lalu bagi dengan selang waktunya. Makin kecil selang waktunya, makin tepat hasilnya. \"Makin kecil sampai mendekati nol\" itulah arti <b>limit<\/b>.", "Kabar baiknya, kalau sumbunya diam, turunkan saja tiap komponen sendiri-sendiri. Turunan dari x menjadi komponen î, turunan dari y menjadi komponen ĵ. Aturan jumlah dan aturan perkalian yang kamu kenal dari kalkulus biasa tetap berlaku, dengan satu peringatan: pada perkalian silang urutannya tidak boleh ditukar.", "Contoh gerak melingkar menunjukkan hal penting. Bendanya bergerak dengan laju tetap, tapi turunan kecepatannya tidak nol karena arahnya terus berbelok. Hasil turunannya a = −ω²r, dan tanda minusnya berarti menuju ke pusat. Itulah <b>percepatan sentripetal<\/b>. Pada <b>koordinat kutub<\/b>, arah acuannya ikut berputar bersama benda, jadi arah acuan itu pun harus diturunkan. Dari situlah muncul suku-suku tambahan pada rumusnya."], "a": "Memotret pelari dua kali dengan jeda singkat. Dari dua foto kamu bisa memperkirakan ke mana dan secepat apa dia bergerak. Kalau jedanya sepuluh detik, dia mungkin sudah berbelok dan perkiraanmu meleset. Kalau jedanya sepersekian detik, perkiraanmu hampir tepat.", "q": [["Kenapa laju tetap tapi ada percepatan?", "Karena percepatan mengukur perubahan kecepatan, dan kecepatan memuat arah. Berbelok adalah perubahan. Tubuhmu merasakannya saat mobil menikung."], ["Kapan harus memakai koordinat kutub?", "Saat geraknya berputar mengelilingi satu titik. Menyebut \"jarak dari pusat dan sudutnya\" jauh lebih sederhana daripada x dan y yang sama-sama naik turun."], ["Apa arti titik di atas huruf seperti θ̇?", "Itu singkatan untuk \"diturunkan terhadap waktu\". Satu titik berarti sekali turunan, dua titik berarti dua kali."]], "i": "Turunan vektor adalah laju perubahannya, dan perubahan arah saja sudah dihitung sebagai perubahan."}, "p2/gradien": {"p": ["Bayangkan peta suhu ruangan. Setiap titik punya satu angka suhu. Kumpulan angka di seluruh ruang seperti ini disebut <b>medan skalar<\/b>. Kalau di setiap titik ada panah, misalnya arah dan kencangnya angin, namanya <b>medan vektor<\/b>.", "Berdirilah di satu titik pada medan skalar. Kalau melangkah ke kiri, suhunya mungkin naik cepat. Melangkah ke depan, naik pelan. Melangkah ke arah tertentu, tidak berubah sama sekali. Laju perubahan pada arah yang kamu pilih disebut <b>turunan arah<\/b>. Dari semua arah yang mungkin, ada satu yang kenaikannya paling curam, dan <b>gradien<\/b> ∇f adalah panah yang menunjuk ke sana. Panjang panahnya adalah kecuramannya.", "Gradien dihitung dengan <b>turunan parsial<\/b>: turunkan f terhadap x sambil menganggap y dan z angka tetap, lalu ulangi untuk y dan z. Lambang ∇ dibaca <b>nabla<\/b> atau del. Setelah gradiennya ada, turunan arah ke mana pun tinggal dihitung dengan perkalian titik ∇f · û, asalkan û vektor satuan."], "a": "Mendaki bukit dalam kabut. Kamu tidak melihat puncak, tapi kakimu merasakan kemiringan tanah. Arah yang terasa paling menanjak itulah gradien. Berjalan menyamping tegak lurus arah itu, kamu tetap di ketinggian yang sama, seperti mengikuti <b>garis kontur<\/b> di peta.", "q": [["Kenapa gradien selalu tegak lurus garis kontur?", "Sepanjang garis kontur nilainya tidak berubah, jadi turunan arahnya nol. Perkalian titik yang nol berarti tegak lurus."], ["Kenapa û harus vektor satuan?", "Karena yang ditanyakan perubahan per satu satuan jarak. Kalau panjangnya bukan satu, hasilnya ikut membesar atau mengecil dan bukan lagi laju perubahan yang benar."], ["Apa hubungannya dengan tubuh?", "Oksigen berpindah dari kadar tinggi ke kadar rendah, yaitu melawan arah gradien kadarnya. Listrik jantung pun menghasilkan medan listrik E = −∇φ, gradien dari tegangan dengan tanda minus."]], "i": "Gradien menunjuk arah tanjakan paling curam, dan panjangnya menyatakan kecuramannya."}, "p2/divcurl": {"p": ["Kalau medan skalar punya gradien, medan vektor punya dua alat ukur. Bayangkan aliran air dan letakkan kotak kecil di dalamnya. Pertanyaan pertama: apakah air yang keluar lebih banyak daripada yang masuk? Itu diukur oleh <b>divergensi<\/b>. Nilainya positif kalau di situ ada <b>sumber<\/b>, negatif kalau ada <b>lubuk<\/b> tempat air menghilang, dan nol kalau yang masuk sama dengan yang keluar.", "Pertanyaan kedua: kalau diletakkan <b>kincir<\/b> kecil di sana, apakah berputar? Itu diukur oleh <b>curl<\/b>. Hasil divergensi berupa angka karena yang ditanya hanya \"berapa banyak\". Hasil curl berupa vektor karena putaran punya sumbu dan arah, mengikuti kaidah tangan kanan.", "Cara menghitungnya mudah diingat dari bentuknya. Divergensi memakai titik: ∇ · F, turunkan tiap komponen terhadap sumbunya sendiri lalu jumlahkan. Curl memakai silang: ∇ × F, dihitung seperti determinan. <b>Laplacian<\/b> ∇²φ adalah divergensi dari gradien. Maknanya membandingkan nilai di satu titik dengan rata-rata di sekitarnya, sehingga muncul pada persamaan aliran panas."], "a": "Divergensi seperti menghitung orang di pintu ruangan: yang keluar dikurangi yang masuk. Curl seperti melihat pusaran saat bak mandi dikuras: airnya berputar mengelilingi satu titik, tapi tidak bertambah.", "q": [["Kenapa ∇ · F tidak sama dengan F · ∇?", "Karena ∇ adalah perintah \"turunkan yang di sebelah kananku\". Pada ∇ · F, yang diturunkan F dan hasilnya angka. Pada F · ∇, belum ada yang diturunkan, jadi hasilnya masih berupa perintah."], ["Aliran lurus tidak mungkin punya curl?", "Mungkin. Kalau air di tengah sungai lebih cepat daripada di tepi, sisi kincir yang satu terdorong lebih kuat dan kincirnya berputar, walau semua airnya mengalir lurus."], ["Apa contoh di tubuh?", "Darah di <b>aorta<\/b> tidak bertambah dan tidak hilang di tengah pembuluh, jadi divergensinya mendekati nol. Tapi di dekat dinding alirannya lebih lambat daripada di tengah, jadi curl-nya tidak nol."]], "i": "Divergensi bertanya apakah ada yang keluar, curl bertanya apakah ada yang berputar."}, "p2/integral": {"p": ["Rumus usaha W = F · s hanya berlaku kalau gayanya tetap dan jalannya lurus. Di dunia nyata, jalan berbelok dan gayanya berubah-ubah. <b>Integral garis<\/b> menyelesaikannya dengan memotong jalan menjadi langkah-langkah kecil dr. Pada tiap langkah, jalannya hampir lurus dan gayanya hampir tetap, jadi F · dr boleh dihitung. Lalu semuanya dijumlahkan.", "Untuk menghitungnya, jalan ditulis dengan satu variabel t, misalnya x = t dan y = t². Proses ini disebut <b>parameterisasi<\/b>. Setelah x, y, dan dr semuanya ditulis dalam t, soalnya berubah menjadi integral biasa dengan batas dari t awal sampai t akhir. Lambang ∮ berarti jalannya berputar kembali ke titik semula, disebut <b>lintasan tertutup<\/b>.", "Hasilnya biasanya tergantung jalan mana yang dipilih. Tapi ada medan istimewa yang hasilnya hanya ditentukan titik awal dan akhir. Medan itu disebut <b>medan konservatif<\/b>, dan tandanya curl-nya nol. Gravitasi termasuk di dalamnya: naik ke lantai tiga lewat tangga atau lift, energi melawan gravitasinya sama."], "a": "Mendorong brankar menyusuri lorong yang berkelok sementara anginnya berubah arah. Di tiap langkah kamu mencatat berapa dorongan angin yang membantumu maju atau menahanmu. Jumlah semua catatan itulah integral garisnya.", "q": [["Kenapa hanya bagian yang searah jalan yang dihitung?", "Karena bagian yang tegak lurus tidak memindahkan benda sepanjang jalan. Itu sebabnya yang dipakai perkalian titik."], ["Kenapa pada medan konservatif satu putaran penuh hasilnya nol?", "Karena titik awal dan akhirnya sama. Energi yang didapat saat turun persis habis saat naik kembali."], ["Gaya gesek konservatif atau tidak?", "Tidak. Gesekan selalu melawan gerak, jadi jalan yang lebih panjang menghabiskan energi lebih banyak."]], "i": "Potong jalan menjadi langkah kecil, hitung gaya yang searah tiap langkah, lalu jumlahkan semuanya."}, "p2/medan": {"p": ["Topik ini hanya menggabungkan dua pertanyaan dari topik sebelumnya. Apakah medannya berputar (curl)? Apakah ada sumbernya (divergensi)? Dua pertanyaan ya-tidak menghasilkan empat kemungkinan, dan itulah empat tipe pada tabel.", "Medan tanpa putaran disebut <b>lamellar<\/b> atau <b>irotasional<\/b>. Medan seperti ini selalu bisa ditulis sebagai gradien dari suatu medan skalar yang disebut <b>potensial<\/b>. Medan listrik dari muatan diam termasuk jenis ini, dan potensialnya kita kenal sebagai tegangan. Medan tanpa sumber disebut <b>solenoidal<\/b>: apa pun yang masuk pasti keluar lagi. Medan magnet termasuk jenis ini.", "Pada fluida istilahnya <b>kompresibel<\/b> dan <b>inkompresibel<\/b>. Inkompresibel berarti tidak bisa dimampatkan, jadi tidak bisa menumpuk dan divergensinya nol. Air dan darah mendekati sifat ini, sedangkan udara lebih mudah dimampatkan. <b>Teorema Helmholtz<\/b> menutupnya: medan apa pun bisa dipecah menjadi bagian tanpa putaran ditambah bagian tanpa sumber."], "a": "Aliran orang di stasiun. Orang yang berhamburan dari satu pintu adalah aliran bersumber tanpa putaran. Orang yang berkeliling mencari peron adalah putaran tanpa sumber. Keramaian yang sebenarnya selalu campuran keduanya, tapi bisa diuraikan.", "q": [["Kenapa medan tanpa putaran bisa punya potensial?", "Karena usahanya tidak tergantung jalan. Jadi tiap titik bisa diberi satu angka \"ketinggian\", dan usaha antara dua titik tinggal selisih angkanya. Kalau ada putaran, berkeliling satu kali sudah mengubah angkanya."], ["Medan listrik muatan titik punya divergensi nol, lalu dari mana sumbernya?", "Nol hanya berlaku di luar muatannya. Tepat di titik muatan itu ada sumbernya, dan itulah isi <b>hukum Gauss<\/b>."], ["Apa gunanya mengelompokkan medan?", "Supaya tahu alat hitung yang tepat. Kalau curl-nya nol, cukup cari satu fungsi potensial, bukan tiga komponen sekaligus."]], "i": "Dua pertanyaan, berputar atau tidak dan bersumber atau tidak, sudah cukup untuk mengelompokkan semua medan."}, "p2/gerak": {"p": ["Ilmu gerak dibagi dua. <b>Kinematika<\/b> hanya mendeskripsikan: di mana bendanya, secepat apa, berapa lama. <b>Dinamika<\/b> mencari penyebabnya, yaitu gaya. Pertemuan ini baru kinematika, jadi kalau soal menyebut percepatan 2 m/s², terima saja tanpa bertanya siapa yang mendorong.", "Semua gerak, serumit apa pun, tersusun dari tiga jenis. <b>Translasi<\/b>: seluruh bagian benda berpindah bersama tanpa berputar, seperti ranjang didorong lurus. <b>Rotasi<\/b>: bergerak memutari sesuatu, seperti tabung di dalam sentrifus. <b>Vibrasi<\/b>: bolak-balik di sekitar <b>titik setimbang<\/b>, seperti pita suara atau garpu tala.", "Supaya hitungannya sederhana, benda sering dianggap <b>partikel<\/b>, yaitu titik tanpa ukuran. Ini boleh kalau ukurannya jauh lebih kecil daripada jarak geraknya, atau kalau bendanya tidak berputar. Setelah itu tentukan <b>sistem koordinat<\/b> yang paling cocok: kartesian untuk gerak lurus, kutub untuk gerak melingkar."], "a": "Menonton pertandingan bola. Komentator yang berkata \"bola meluncur 80 km/jam ke pojok kiri\" sedang bicara kinematika. Pelatih yang berkata \"karena ditendang dengan punggung kaki\" sedang bicara dinamika.", "q": [["Jalan yang melengkung, apa selalu rotasi?", "Tidak. Kabin bianglala bergerak melingkar tapi lantainya selalu mendatar. Semua garis pada kabinnya tetap sejajar dengan posisi awalnya, jadi itu translasi pada lintasan lingkaran."], ["Kapan benda tidak boleh dianggap titik?", "Saat putarannya sendiri penting. Untuk menghitung jatuhnya pasien di lantai, posisi kepala dan kaki berbeda, jadi tubuh tidak bisa diwakili satu titik."], ["Kenapa kinematika dipelajari dulu?", "Karena sebelum mencari penyebab, kamu perlu bisa menyatakan geraknya dengan tepat. Hukum Newton menghubungkan gaya dengan percepatan, jadi percepatannya harus sudah dipahami."]], "i": "Kinematika menjawab bagaimana, dinamika menjawab kenapa, dan gerak apa pun tersusun dari translasi, rotasi, dan vibrasi."}, "p2/kecepatan": {"p": ["Kamu berjalan dari kamar ke dapur lewat lorong yang berbelok. Panjang lorong yang kamu lalui disebut <b>jarak tempuh<\/b>. Garis lurus dari kamar ke dapur, lengkap dengan arahnya, disebut <b>pergeseran<\/b>. Kalau kamu kembali ke kamar, jarak tempuhmu dua kali panjang lorong, tapi pergeseranmu nol.", "Dari situ muncul dua ukuran. <b>Laju rata-rata<\/b> adalah jarak tempuh dibagi waktu. <b>Kecepatan rata-rata<\/b> adalah pergeseran dibagi waktu, sehingga punya arah dan bisa bernilai nol. Kalau selang waktunya dikecilkan sampai hampir nol, didapat <b>kecepatan sesaat<\/b>, yaitu kecepatan tepat pada detik itu. Spedometer menunjukkan besarnya saja, yaitu laju sesaat.", "Semua ini terlihat di <b>grafik x–t<\/b>. Kemiringan grafik adalah kecepatan: menanjak berarti maju, menurun berarti mundur, mendatar berarti diam. Garis yang menghubungkan dua titik disebut <b>tali busur<\/b> dan kemiringannya adalah kecepatan rata-rata. Garis yang hanya menyentuh satu titik disebut <b>garis singgung<\/b> dan kemiringannya adalah kecepatan sesaat."], "a": "Aplikasi ojek mencatat dua hal. Tarifnya dihitung dari panjang jalan yang dilalui (jarak tempuh). Tapi peta tujuannya hanya peduli titik jemput dan titik antar (pergeseran).", "q": [["Kenapa pembilangnya posisi akhir dikurangi posisi awal?", "Karena perubahan selalu dihitung \"sesudah dikurangi sebelum\". Kalau terbalik, benda yang maju akan tampak mundur."], ["Kapan laju rata-rata sama dengan besar kecepatan rata-rata?", "Hanya kalau geraknya lurus dan tidak pernah berbalik. Begitu berbelok atau kembali, jarak tempuh lebih panjang daripada pergeseran."], ["Grafik x–t melengkung ke atas, artinya jalannya menanjak?", "Bukan. Grafik bukan gambar jalan. Lengkungan ke atas berarti kemiringannya bertambah, jadi bendanya makin cepat."]], "i": "Jarak dan laju tidak mengenal arah, pergeseran dan kecepatan mengenal arah, dan kemiringan grafik x–t adalah kecepatan."}, "p2/percepatan": {"p": ["<b>Percepatan<\/b> menjawab seberapa cepat kecepatanmu berubah. Percepatan 3 m/s² dibaca \"tiap detik, kecepatannya bertambah 3 m/s\". Mulai dari diam, setelah satu detik kecepatannya 3 m/s, setelah dua detik 6 m/s. Itu sebabnya satuannya punya s dua kali: meter per sekon, per sekon.", "Kalau nilainya berlawanan dengan arah gerak, bendanya melambat, dan sehari-hari disebut <b>perlambatan<\/b>. Hati-hati, tanda negatif hanya berarti arah sumbu negatif. Benda yang bergerak ke arah negatif dan percepatannya juga negatif justru makin cepat.", "Di <b>grafik v–t<\/b>, percepatan adalah kemiringannya. Contoh penerjun memperlihatkan percepatan yang tidak tetap. Di awal, ia hampir hanya merasakan gravitasi sehingga percepatannya mendekati g. Makin cepat ia jatuh, makin besar <b>gesekan udara<\/b> yang menahannya, dan percepatannya mengecil. Saat gesekan sama besar dengan beratnya, kecepatannya tidak bertambah lagi. Itu disebut <b>kecepatan terminal<\/b>."], "a": "Kecepatan seperti isi tabungan, percepatan seperti setoran tiap bulan. Tabungan besar dengan setoran nol berarti kecepatan tinggi tapi tetap. Tabungan kosong dengan setoran besar berarti masih pelan, tapi sebentar lagi cepat.", "q": [["Kecepatan nol, apa percepatannya pasti nol?", "Tidak. Bola yang dilempar ke atas berhenti sesaat di puncak, tapi percepatannya tetap g ke bawah. Kalau percepatannya nol, bola akan diam menggantung."], ["Kenapa kecepatan tinggi tidak terasa di pesawat?", "Karena tubuhmu merasakan percepatan, bukan kecepatan. Pesawat melaju 900 km/jam dengan percepatan hampir nol, jadi kamu bisa minum dengan tenang."], ["Bagaimana membaca percepatan sesaat dari grafik melengkung?", "Tarik garis singgung di titik itu, ambil dua titik pada garisnya, lalu bagi selisih kecepatan dengan selisih waktunya."]], "i": "Percepatan adalah laju perubahan kecepatan, dan di grafik v–t ia tampak sebagai kemiringan."}, "p2/glbb": {"p": ["Kalau percepatannya tetap, kecepatan bertambah sama banyak tiap detik, dan grafik v–t menjadi garis lurus. Gerak ini disebut <b>GLBB<\/b>, gerak lurus berubah beraturan. Karena grafiknya sesederhana itu, semua rumusnya bisa diturunkan dari gambarnya. Kamu tidak perlu menghafal tanpa mengerti.", "Jarak yang ditempuh adalah <b>luas di bawah kurva v–t<\/b>. Luas itu terdiri dari persegi panjang v₀t (jarak yang ditempuh seandainya kecepatannya tidak berubah) dan segitiga ½at² (tambahan karena makin cepat). Jumlahkan, jadilah x = v₀t + ½at². Kalau percepatannya nol, segitiganya hilang dan tersisa gerak lurus beraturan atau <b>GLB<\/b>.", "Untuk memilih rumus, lihat besaran apa yang tidak diketahui dan tidak ditanya. Tidak ada jarak: pakai v = v₀ + at. Tidak ada waktu: pakai v² = v₀² + 2ax. Tidak ada kecepatan akhir: pakai x = v₀t + ½at². <b>Jatuh bebas<\/b> adalah GLBB biasa dengan percepatan g, dan <b>kecepatan awal<\/b> nol kalau bendanya dilepas begitu saja."], "a": "Menabung dengan setoran yang naik tetap. Bulan pertama 10 ribu, bulan kedua 20 ribu, bulan ketiga 30 ribu. Totalnya membesar jauh lebih cepat daripada setorannya. Begitu pula jarak: kecepatan naik sebanding t, tapi jaraknya naik sebanding t².", "q": [["Kenapa luas bisa berarti jarak?", "Karena tingginya kecepatan dan lebarnya waktu. Meter per sekon dikali sekon tersisa meter. Satuan yang cocok adalah petunjuk bahwa artinya memang jarak."], ["Kecepatan mobil dua kali lipat, jarak remnya berapa kali?", "Empat kali. Dari v² = v₀² + 2ax dengan v akhir nol, jaraknya sebanding kuadrat kecepatan awal. Ini alasan batas kecepatan di jalan rumah sakit rendah."], ["Kenapa g kadang bernilai plus dan kadang minus?", "Karena kamu yang memilih arah positif. Kalau positif ke atas, g negatif. Kalau positif ke bawah, g positif. Yang penting jangan berganti di tengah soal."]], "i": "Pada percepatan tetap, kecepatan adalah garis lurus dan jarak adalah luas di bawahnya."}, "p2/kalkulus": {"p": ["Rumus GLBB hanya berlaku kalau percepatannya tetap. Kalau berubah-ubah, dipakai alat yang lebih umum: turunan dan integral. Urutannya seperti tangga tiga anak: posisi, kecepatan, percepatan. <b>Turun<\/b> satu anak tangga berarti menurunkan (diferensial). <b>Naik<\/b> satu anak tangga berarti mengintegralkan.", "Turunan membuang informasi. Dua orang yang berjalan dengan kecepatan sama dari titik berbeda punya turunan posisi yang sama persis. Jadi ketika kita berjalan mundur lewat <b>integral<\/b>, titik awalnya harus diberitahukan. Itulah tugas <b>konstanta integral<\/b>, yang dicari dari <b>kondisi awal<\/b>, misalnya posisi pada t = 0.", "Dalam bentuk vektor, kerjakan komponen î, ĵ, dan k̂ sendiri-sendiri, masing-masing dengan konstantanya. Hati-hati dengan sin dan cos: isi di dalamnya selalu dalam <b>radian<\/b>, bukan derajat. sin 60 pada kalkulator mode radian bernilai −0,305, sangat berbeda dengan sin 60° yang bernilai 0,866."], "a": "Turunan seperti membaca meteran air: dari angka totalnya kamu tahu laju pemakaian. Integral seperti menghitung total dari laju pemakaian. Tapi kamu tetap perlu tahu angka meteran saat mulai, dan angka itulah konstanta integralnya.", "q": [["Kenapa isi sin dan cos harus radian?", "Karena rumus turunan sin menjadi cos hanya benar dalam radian. Dalam derajat akan muncul faktor tambahan π/180."], ["Bagaimana mencari konstanta dengan cepat?", "Masukkan t = 0 ke hasil integral, samakan dengan nilai awal yang diketahui, lalu selesaikan. Lakukan untuk tiap komponen."], ["Bagaimana memeriksa jawaban integral?", "Turunkan lagi. Kalau kembali ke soal awal dan nilainya cocok pada t = 0, jawabannya benar."]], "i": "Turunkan untuk mencari laju, integralkan untuk mencari jumlah, dan selalu pakai kondisi awal."}, "p2/rotasi": {"p": ["Pada roda yang berputar, titik di tepi menempuh jarak lebih jauh daripada titik di dekat poros. Jadi \"kecepatan dalam meter per detik\" berbeda di tiap titik. Tapi sudut yang ditempuh semuanya sama. Karena itu untuk putaran dipakai <b>kecepatan sudut<\/b> ω, yaitu sudut yang ditempuh tiap detik.", "Sudutnya diukur dalam <b>radian<\/b>. Satu radian adalah sudut saat panjang busurnya sama dengan jari-jarinya, kira-kira 57,3°. Satu putaran penuh 2π radian. Dengan satuan ini hubungannya sederhana: s = φr dan v = ωr. Waktu untuk satu putaran disebut <b>periode<\/b> T, jadi ω = 2π/T.", "Arah kecepatan sudut sengaja ditaruh di <b>sumbu rotasi<\/b>, karena hanya sumbu itu yang tidak ikut berputar. Lengkungkan jari tangan kanan mengikuti putaran, dan ibu jarimu menunjuk arahnya. Kalau putarannya makin cepat, ada <b>percepatan sudut<\/b> α. Persamaannya kembar dengan GLBB: ganti x dengan φ, v dengan ω, dan a dengan α."], "a": "Barisan anak yang bergandengan tangan sambil berputar. Anak di tengah hampir berjalan di tempat, anak di ujung harus berlari. Kecepatan sudut mereka sama, tapi kecepatan liniernya berbeda jauh.", "q": [["Kenapa radian disebut tidak berdimensi?", "Karena berasal dari panjang busur dibagi jari-jari, meter dibagi meter. Satuannya habis, tersisa angka."], ["Ke mana benda pergi kalau talinya putus?", "Lurus menyinggung lingkaran, bukan keluar menjauhi pusat. Tanpa tarikan ke pusat, tidak ada yang membelokkan arahnya."], ["Bagaimana sentrifus memisahkan darah?", "Percepatan sentripetalnya a = ω²r bisa ribuan kali g. Sel darah yang lebih padat bergerak ke dasar tabung jauh lebih cepat daripada kalau didiamkan. Karena ω dikuadratkan, menaikkan putaran lebih berpengaruh daripada memanjangkan lengannya."]], "i": "Semua titik pada benda berputar punya ω yang sama, tapi v-nya makin besar kalau makin jauh dari poros."}, "p2/peluru": {"p": ["<b>Gerak parabola<\/b> tampak rumit, padahal isinya dua gerak sederhana yang berjalan bersamaan. Mendatar, tidak ada gaya, jadi kecepatannya tetap. Vertikal, ada gravitasi, jadi geraknya sama seperti bola dilempar ke atas. Keduanya tidak saling memengaruhi dan hanya berbagi satu hal: waktu.", "Karena itu langkahnya selalu sama. Uraikan kecepatan awal menjadi v₀ cos θ (mendatar) dan v₀ sin θ (vertikal). Cari waktunya dari gerak vertikal. Lalu pakai waktu itu untuk gerak mendatar. Di <b>titik puncak<\/b>, kecepatan vertikalnya nol, tapi kecepatan mendatarnya tetap ada.", "Jarak mendatar sampai jatuh disebut <b>jangkauan<\/b>, paling jauh pada <b>sudut elevasi<\/b> 45°. Sudut 30° dan 60° memberi jangkauan yang sama, karena sin 60° = sin 120°. Bedanya yang 60° terbang lebih tinggi dan lebih lama. Semua ini dengan anggapan tanpa gesekan udara dan jatuh di ketinggian yang sama."], "a": "Orang di dalam kereta yang melaju tenang melempar bola lurus ke atas. Bagi dia, bolanya hanya naik lalu turun. Bagi orang di peron, bolanya melengkung karena ikut maju bersama kereta. Lengkungan itu hanyalah dua gerak sederhana yang dilihat bersamaan.", "q": [["Peluru ditembakkan mendatar dan peluru dijatuhkan, mana duluan sampai tanah?", "Bersamaan, kalau ketinggiannya sama dan udara diabaikan. Gerak mendatar tidak memengaruhi gerak jatuhnya."], ["Kenapa 45° paling jauh?", "Sudut kecil membuatnya cepat maju tapi cepat jatuh. Sudut besar membuatnya lama di udara tapi maju pelan. 45° adalah titik tengah terbaiknya."], ["Pada <b>bidang miring<\/b>, kenapa sudut terbaiknya bukan 45°?", "Karena tempat jatuhnya lebih tinggi. Pelurunya harus diarahkan tepat di tengah antara kemiringan bidang dan arah tegak lurus ke atas, yaitu θ/2 + 45°."]], "i": "Pisahkan mendatar dan vertikal, cari waktu dari yang vertikal, lalu pakai di yang mendatar."}, "p2/torsi": {"p": ["Gaya membuat benda berpindah, <b>torsi<\/b> membuat benda berputar. Besarnya ditentukan tiga hal: seberapa besar gayanya, seberapa jauh dari poros, dan seberapa tegak lurus arahnya. Titik porosnya disebut <b>pivot<\/b>. Coba dorong pintu di dekat engselnya, lalu di dekat gagangnya. Gayanya sama, akibatnya sangat berbeda.", "Rumusnya τ = r × F, dengan r dari pivot ke tempat gaya bekerja (<b>titik tangkap<\/b>). Besarnya rF sin α. Jarak tegak lurus dari pivot ke garis kerja gaya disebut <b>lengan gaya<\/b>, sehingga torsi = gaya × lengan gaya. Gaya yang mengarah lurus ke pivot tidak menghasilkan torsi sama sekali.", "Karena hasil perkalian silang berupa vektor, torsi punya arah. Untuk soal di bidang kertas, arahnya hanya dua: +k̂ berarti memutar berlawanan arah jarum jam, −k̂ berarti searah jarum jam. Benda baru benar-benar diam kalau jumlah gaya nol <b>dan<\/b> jumlah torsinya juga nol. Satuannya N·m."], "a": "Jungkat-jungkit di taman. Anak kecil bisa menyeimbangkan orang dewasa asal duduk lebih jauh dari poros. Yang harus sama bukan beratnya, tapi berat dikali jaraknya.", "q": [["Kenapa urutannya r × F, bukan F × r?", "Karena perkalian silang tidak boleh ditukar. Kalau dibalik, arah putarannya terbalik walau besarnya sama."], ["Satuannya N·m, sama dengan joule, apa artinya torsi itu energi?", "Bukan. Pada usaha, gaya dan jaraknya searah. Pada torsi, gaya dan jaraknya tegak lurus. Supaya tidak tertukar, torsi tidak pernah ditulis dalam joule."], ["Kenapa kunci pas yang panjang lebih mudah?", "Lengannya lebih panjang, jadi gaya yang sama menghasilkan torsi lebih besar. Karena itu juga mur alat medis dikencangkan dengan <b>kunci momen<\/b> supaya tidak terlalu kencang."]], "i": "Torsi adalah gaya dikali lengan gayanya: makin jauh dari poros dan makin tegak lurus, makin mudah memutar."}, "p2/medis": {"p": ["Setiap detak jantung, gelombang listrik menyebar melewati ototnya. Pada satu saat, seluruh kegiatan itu bisa diringkas menjadi satu panah yang disebut <b>vektor jantung<\/b>. Panah ini punya besar dan arah, dan terus berubah sepanjang detak. Mesin <b>EKG<\/b> tidak melihat panahnya langsung, hanya bayangannya dari beberapa sudut.", "Tiap sudut pandang itu disebut <b>lead<\/b>, dan arah pandangnya disebut <b>sumbu lead<\/b>. Tegangan yang terekam adalah proyeksi vektor jantung pada sumbu itu, persis perkalian titik yang sudah kamu pelajari. Kalau panahnya searah lead, gelombangnya tinggi ke atas. Tegak lurus, hampir datar. Berlawanan, gelombangnya ke bawah. Lead I, II, dan III membentuk <b>segitiga Einthoven<\/b>, dan selalu berlaku II = I + III.", "Pada sendi, yang berperan adalah torsi. Otot <b>biseps<\/b> menempel hanya sekitar 4 cm dari siku, sedangkan beban di telapak tangan berjarak sekitar 35 cm. Supaya torsinya seimbang, otot harus menarik hampir sembilan kali berat bebannya. Itu sebabnya cedera mudah terjadi saat mengangkat dengan lengan lurus."], "a": "Bayangan pensil di dinding. Disinari dari depan, bayangannya panjang. Disinari dari arah pensilnya menunjuk, bayangannya hanya titik. Dari dua bayangan yang arahnya berbeda, kamu bisa menebak posisi pensil yang sebenarnya. Begitulah dokter menentukan <b>sumbu jantung<\/b>.", "q": [["Kenapa butuh banyak lead kalau vektornya satu?", "Karena satu bayangan tidak cukup untuk menentukan arah. Lead tambahan juga melihat bagian dinding jantung yang berbeda, sehingga letak gangguannya bisa dikenali."], ["Kenapa kabel EKG yang tertukar mengacaukan hasil?", "Sumbunya jadi terbalik. Kabel lengan kanan dan kiri yang tertukar membuat lead I terbalik ke bawah, seolah-olah letak jantungnya bermasalah."], ["Kenapa tubuh memilih tuas yang boros tenaga?", "Sebagai gantinya, tangan bergerak jauh dan cepat walau ototnya memendek sedikit saja. Tubuh mengutamakan kecepatan dan jangkauan."]], "i": "Lead EKG adalah proyeksi vektor jantung, dan beban pada sendi adalah soal torsi."}};
+MODUL.tema.kamus = [[["besaran skalar", "skalar"], "Besaran yang sudah lengkap dengan angka dan satuan, tanpa arah. Contoh: massa dan suhu."], [["besaran vektor", "vektor"], "Besaran yang baru lengkap kalau nilai dan arahnya disebut. Contoh: gaya."], [["besar vektor", "magnitude"], "Panjang vektor, selalu nol atau positif. Ditulis |F|."], [["laju"], "Seberapa cepat benda bergerak, tanpa arah."], [["kecepatan"], "Seberapa cepat dan ke arah mana benda bergerak."], [["anak panah"], "Gambar vektor: panjangnya menyatakan besar, ujungnya menunjukkan arah."], [["pangkal vektor", "pangkal"], "Titik awal anak panah vektor."], [["ujung vektor"], "Titik akhir anak panah, tempat kepala panahnya."], [["kolinear"], "Segaris atau sejajar, boleh searah atau berlawanan."], [["anti-sejajar"], "Sejajar tetapi arahnya berlawanan."], [["koplanar"], "Terletak pada satu bidang datar yang sama."], [["faktor skala", "scaling"], "Angka pengali yang memanjangkan, memendekkan, atau membalik vektor."], [["resultan"], "Satu vektor pengganti yang akibatnya sama dengan beberapa vektor sekaligus."], [["aturan segitiga"], "Menjumlahkan vektor dengan menyambung ujung yang pertama ke pangkal yang kedua."], [["aturan jajaran genjang", "jajaran genjang"], "Menjumlahkan dua vektor yang berpangkal sama; resultannya diagonal."], [["aturan poligon"], "Aturan segitiga yang diulang untuk lebih dari dua vektor."], [["komutatif"], "Hasilnya sama walau urutannya ditukar."], [["anti-komutatif"], "Kalau urutannya ditukar, hasilnya berbalik tanda."], [["distributif"], "Pengali di luar kurung boleh dibagikan ke tiap suku di dalamnya."], [["Pythagoras"], "Pada segitiga siku-siku, kuadrat sisi miring sama dengan jumlah kuadrat dua sisi lainnya."], [["komponen"], "Bagian vektor yang sejajar dengan satu sumbu."], [["vektor satuan"], "Vektor yang panjangnya tepat satu, dipakai untuk menunjuk arah."], [["ortonormal"], "Saling tegak lurus dan masing-masing panjangnya satu."], [["vektor posisi"], "Vektor dari titik asal ke tempat benda berada."], [["cosinus arah"], "Komponen dibagi besar vektor, menyatakan arah terhadap tiap sumbu."], [["kartesian"], "Sistem koordinat dengan sumbu x, y, z yang saling tegak lurus."], [["katrol"], "Roda beralur untuk membelokkan arah tarikan tali."], [["kesetimbangan", "setimbang"], "Keadaan saat semua gaya saling menghapus sehingga benda tidak dipercepat."], [["segitiga tertutup"], "Tiga vektor yang disambung dan kembali ke titik awal, tanda jumlahnya nol."], [["diagram gaya bebas"], "Gambar satu benda beserta semua gaya yang bekerja padanya."], [["traksi"], "Menarik tulang dengan beban dan katrol supaya posisinya lurus saat sembuh."], [["perkalian titik", "perkalian skalar", "dot product"], "Perkalian dua vektor yang hasilnya angka, mengukur seberapa searah keduanya."], [["proyeksi"], "Bayangan satu vektor pada arah vektor lain."], [["usaha"], "Energi yang dipindahkan gaya saat benda berpindah. Satuannya joule."], [["perkalian silang", "cross product"], "Perkalian dua vektor yang hasilnya vektor tegak lurus keduanya."], [["kaidah tangan kanan", "aturan tangan kanan"], "Jari melengkung mengikuti putaran, ibu jari menunjuk arah hasilnya."], [["determinan"], "Satu angka yang dihitung dari susunan bilangan persegi dengan aturan tertentu."], [["turunan", "diferensial"], "Laju perubahan suatu besaran pada saat itu juga."], [["limit"], "Nilai yang didekati saat sesuatu dibuat makin kecil atau makin besar."], [["percepatan sentripetal", "sentripetal"], "Percepatan menuju pusat lingkaran yang membelokkan arah gerak."], [["koordinat kutub"], "Menyatakan letak dengan jarak dari pusat dan sudutnya."], [["medan skalar"], "Setiap titik di ruang punya satu angka, misalnya suhu."], [["medan vektor"], "Setiap titik di ruang punya satu panah, misalnya angin."], [["turunan arah"], "Laju perubahan nilai medan ke arah tertentu yang kita pilih."], [["gradien"], "Panah ke arah kenaikan paling curam, panjangnya menyatakan kecuramannya."], [["turunan parsial"], "Menurunkan terhadap satu variabel sambil menganggap variabel lain tetap."], [["nabla", "operator del"], "Lambang ∇, perintah untuk menurunkan terhadap x, y, dan z."], [["garis kontur"], "Garis yang menghubungkan titik-titik bernilai sama."], [["divergensi"], "Ukuran apakah medan memancar keluar atau menghilang di satu titik."], [["sumber"], "Titik tempat aliran muncul, divergensinya positif."], [["lubuk"], "Titik tempat aliran menghilang, divergensinya negatif."], [["curl"], "Ukuran seberapa kuat medan memutar sesuatu di satu titik."], [["Laplacian"], "Divergensi dari gradien, membandingkan nilai satu titik dengan sekitarnya."], [["aorta"], "Pembuluh darah terbesar, keluar langsung dari jantung."], [["integral garis"], "Menjumlahkan bagian medan yang searah jalan, sepanjang jalan itu."], [["parameterisasi", "parameterkan"], "Menulis jalan dengan satu variabel, biasanya t."], [["lintasan tertutup"], "Jalan yang kembali ke titik awalnya."], [["lintasan"], "Jalan yang dilalui benda."], [["medan konservatif", "bebas lintasan"], "Medan yang usahanya hanya bergantung titik awal dan akhir."], [["lamellar", "irotasional"], "Medan tanpa putaran, curl-nya nol."], [["solenoidal"], "Medan tanpa sumber, divergensinya nol."], [["potensial"], "Fungsi skalar yang gradiennya menghasilkan medan."], [["kompresibel"], "Bisa dimampatkan sehingga kerapatannya berubah."], [["inkompresibel"], "Tidak bisa dimampatkan, mendekati sifat air dan darah."], [["teorema Helmholtz"], "Medan apa pun bisa dipecah menjadi bagian tanpa curl dan bagian tanpa divergensi."], [["hukum Gauss"], "Jumlah medan listrik yang menembus permukaan tertutup sebanding dengan muatan di dalamnya."], [["kinematika"], "Ilmu yang mendeskripsikan gerak tanpa membahas penyebabnya."], [["dinamika"], "Ilmu yang mempelajari penyebab gerak, yaitu gaya."], [["translasi"], "Gerak pindah dengan seluruh bagian benda tetap sejajar arah semula."], [["rotasi"], "Gerak berputar mengelilingi suatu sumbu atau titik."], [["vibrasi"], "Gerak bolak-balik di sekitar titik setimbang."], [["titik setimbang"], "Posisi diam benda bila tidak diganggu."], [["partikel", "benda titik"], "Benda yang ukurannya diabaikan dan dianggap satu titik."], [["sistem koordinat"], "Cara menyatakan letak titik dengan angka."], [["jarak tempuh"], "Panjang seluruh jalan yang dilalui, tanpa arah."], [["pergeseran", "perpindahan"], "Perubahan posisi, garis lurus dari awal ke akhir beserta arahnya."], [["laju rata-rata"], "Jarak tempuh dibagi waktu."], [["kecepatan rata-rata"], "Pergeseran dibagi waktu."], [["kecepatan sesaat"], "Kecepatan tepat pada satu saat."], [["grafik x–t", "grafik x-t"], "Grafik posisi terhadap waktu; kemiringannya adalah kecepatan."], [["grafik v–t", "grafik v-t"], "Grafik kecepatan terhadap waktu; kemiringannya percepatan, luasnya jarak."], [["tali busur"], "Garis yang menghubungkan dua titik pada kurva."], [["garis singgung"], "Garis yang hanya menyentuh kurva di satu titik."], [["percepatan"], "Laju perubahan kecepatan. Satuannya m/s²."], [["perlambatan"], "Percepatan yang berlawanan dengan arah gerak sehingga benda melambat."], [["gesekan udara"], "Hambatan dari udara, makin besar kalau makin cepat."], [["kecepatan terminal"], "Kecepatan tetap saat gesekan udara sama besar dengan berat benda."], [["GLBB"], "Gerak lurus berubah beraturan, percepatannya tetap."], [["GLB", "gerak lurus beraturan"], "Gerak lurus dengan kecepatan tetap."], [["luas di bawah kurva"], "Luas antara grafik dan sumbu mendatar; pada grafik v–t artinya jarak."], [["jatuh bebas"], "Gerak jatuh yang hanya dipengaruhi gravitasi."], [["kecepatan awal"], "Kecepatan pada saat hitungan waktu dimulai."], [["integral"], "Menjumlahkan bagian-bagian kecil, kebalikan dari turunan."], [["konstanta integral"], "Angka tetap yang muncul saat mengintegralkan, dicari dari kondisi awal."], [["kondisi awal"], "Posisi atau kecepatan yang diketahui pada t = 0."], [["kecepatan sudut", "laju sudut"], "Sudut yang ditempuh tiap detik, dalam rad/s."], [["radian"], "Satuan sudut; satu radian sekitar 57,3°."], [["periode"], "Waktu untuk satu putaran penuh."], [["sumbu rotasi"], "Garis yang menjadi pusat putaran dan tidak ikut berputar."], [["percepatan sudut"], "Laju perubahan kecepatan sudut, dalam rad/s²."], [["sentrifus"], "Alat pemutar cepat untuk memisahkan bagian yang berbeda kerapatannya."], [["gerak parabola", "gerak peluru"], "Gabungan gerak mendatar berkecepatan tetap dan gerak vertikal karena gravitasi."], [["titik puncak"], "Titik tertinggi lintasan, kecepatan vertikalnya nol."], [["jangkauan"], "Jarak mendatar dari tempat dilempar sampai jatuh."], [["sudut elevasi"], "Sudut lemparan terhadap garis mendatar."], [["bidang miring"], "Permukaan datar yang membentuk sudut dengan garis mendatar."], [["torsi", "momen gaya"], "Kemampuan gaya untuk memutar benda. Satuannya N·m."], [["pivot"], "Titik poros tempat benda berputar."], [["titik tangkap"], "Tempat gaya bekerja pada benda."], [["lengan gaya"], "Jarak tegak lurus dari poros ke garis kerja gaya."], [["kunci momen"], "Kunci pas yang bisa diatur batas torsinya."], [["vektor jantung", "dipol jantung"], "Panah yang meringkas seluruh kegiatan listrik jantung pada satu saat."], [["EKG"], "Elektrokardiografi, rekaman listrik jantung dari permukaan kulit."], [["lead"], "Pasangan elektroda EKG yang merekam dari satu arah pandang."], [["sumbu lead"], "Arah pandang sebuah lead terhadap jantung."], [["segitiga Einthoven", "hukum Einthoven"], "Hubungan tiga lead ekstremitas: II = I + III."], [["sumbu jantung"], "Arah rata-rata vektor jantung."], [["biseps"], "Otot depan lengan atas yang menekuk siku."]];
 </script>
 <script id="engine-app">
 'use strict';
 /* =========================================================================
-   ENGINE:APP v1.1 — mesin modul belajar. JANGAN diubah per mata kuliah.
+   ENGINE:APP v2.0 — mesin modul belajar. JANGAN diubah per mata kuliah.
    Semua isi mata kuliah ada di objek MODUL (script sebelumnya).
    ========================================================================= */
 const M = MODUL;
 const LABEL = Object.assign({
-  materi: 'Materi', kalkulator: 'Kalkulator', contoh: 'Contoh soal', kasus: 'Studi kasus', pilah: 'Pilah',
+  materi: 'Materi', simulasi: 'Simulasi', kalkulator: 'Kalkulator', contoh: 'Contoh soal', kasus: 'Studi kasus', pilah: 'Pilah',
   debat: 'Arena debat', lisan: 'Simulasi lisan', tanya: 'Tanya jawab', kartu: 'Kartu hafalan', latihan: 'Latihan', ujian: 'Ujian',
 }, M.label || {});
-const TAB_ORDER = ['materi', 'kalkulator', 'contoh', 'kasus', 'pilah', 'debat', 'lisan', 'tanya', 'kartu', 'latihan', 'ujian'];
+const TAB_ORDER = ['beranda', 'materi', 'simulasi', 'latih', 'kalkulator', 'contoh', 'kasus', 'pilah', 'debat', 'lisan', 'tanya', 'kartu', 'latihan', 'ujian'];
 const CALCS = M.kalkulator?.calcs || {};
 
 /* ---------- Normalisasi data ---------- */
@@ -1867,7 +2415,7 @@ M.bab.forEach((b, bi) => {
 
 function tabsFor(b) {
   return TAB_ORDER.filter(t => ({
-    materi: true, kalkulator: Object.keys(CALCS).length > 0, contoh: b.contoh.length > 0,
+    beranda: true, materi: true, latih: true, simulasi: !!M.tema?.sim, kalkulator: Object.keys(CALCS).length > 0, contoh: b.contoh.length > 0,
     kasus: !!b.kasus?.list?.length, pilah: !!b.pilah?.items?.length, debat: b.debat.length > 0,
     lisan: b.lisan.length > 0, tanya: b.tanya.length > 0, kartu: b.kartu.length > 0, latihan: true, ujian: true,
   })[t]);
@@ -1876,9 +2424,9 @@ function tabsFor(b) {
 /* ---------- State tampilan ---------- */
 const UI_KEY = `modul-${M.id}-ui`;
 const ui0 = readJSON(UI_KEY) || {};
-const app = { bab: M.bab.find(b => b.id === ui0.bab) || M.bab[0], tab: 'materi', topic: null, calc: null };
+const app = { bab: M.bab.find(b => b.id === ui0.bab) || M.bab[0], tab: 'beranda', topic: null, calc: null };
 app.topic = app.bab.topik.some(t => t.id === ui0.topic) ? ui0.topic : app.bab.topik[0]?.id;
-app.tab = tabsFor(app.bab).includes(ui0.tab) ? ui0.tab : 'materi';
+app.tab = tabsFor(app.bab).includes(ui0.tab) ? ui0.tab : 'beranda';
 app.calc = CALCS[ui0.calc] ? ui0.calc : Object.keys(CALCS)[0];
 function saveUI() { try { localStorage.setItem(UI_KEY, JSON.stringify({ bab: app.bab.id, tab: app.tab, topic: app.topic, calc: app.calc })); } catch {} }
 const topicById = id => app.bab.topik.find(t => t.id === String(id));
@@ -2044,25 +2592,207 @@ ${babContext(ids, 9000)}`;
 /* ---------- Header, tab, navigasi ---------- */
 function renderHeader() {
   const b = app.bab;
-  $('#course').textContent = [M.matkul, M.prodi].filter(Boolean).join(', ');
-  $('#ch-title').textContent = b.judul;
-  $('#ch-lede').textContent = b.lede || '';
+  $('#course').textContent = TEMA.judul || M.matkul;
   const sel = $('#bab');
   sel.hidden = M.bab.length < 2 && !M.babBerikut;
   sel.innerHTML = M.bab.map(x => `<option value="${esc(x.id)}" ${x === b ? 'selected' : ''}>${esc(x.label)}</option>`).join('') + (M.babBerikut ? `<option disabled>${esc(M.babBerikut)}</option>` : '');
   document.title = M.judulHalaman || `${M.matkul}: Modul Belajar`;
   const tabs = tabsFor(b);
-  $('#tabs').innerHTML = tabs.map(t => `<button role="tab" data-tab="${t}" aria-selected="${t === app.tab}">${esc(LABEL[t])}</button>`).join('');
+  $('#tabs').innerHTML = UTAMA.filter(t => tabs.includes(t)).map(t => `<button role="tab" data-tab="${t}">${esc(t === 'latih' ? 'Berlatih' : LABEL[t])}</button>`).join('');
   $('#views').innerHTML = tabs.map(t => `<section id="view-${t}" class="view" ${t === app.tab ? '' : 'hidden'}></section>`).join('');
 }
 const RENDER = {};
+/* judul boleh memuat <sub>/<sup> */
+const jdl = h => esc(h).replace(/&lt;(\/?su[bp])&gt;/g, '<$1>');
+/* ---------- v2: beranda, kepala halaman, dan menu berlatih ---------- */
+const TEMA = Object.assign({ dasar: '#f4d63e', tint: '#fdf6cf' }, M.tema || {});
+document.documentElement.style.setProperty('--dasar', TEMA.dasar);
+{ const s = document.createElement('style'); s.textContent = `:root:not([data-theme="dark"]){--tint:${TEMA.tint}}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:${TEMA.tintGelap || '#2f2f45'}}}:root[data-theme="dark"]{--tint:${TEMA.tintGelap || '#2f2f45'}}`; [...document.querySelectorAll('style')].pop().after(s); }
+const CWR = { n: '#22234a', b: '#98c4c5', m: '#f3cfd2', j: '#ff7a1a', k: '#f4d63e', p: '#fbfaf5' };
+/* Ubin geometris 100x100, satu per pertemuan */
+const UBIN = [
+  `<path fill="${CWR.b}" d="M0 0h100v100H0z"/><path fill="${CWR.n}" d="M0 50A50 50 0 0 1 50 0v50z"/><path fill="${CWR.j}" d="M100 50a50 50 0 0 1-50 50V50z"/><path fill="${CWR.p}" d="M50 50A50 50 0 0 1 100 0v50z"/><path fill="${CWR.k}" d="M0 50h50v50A50 50 0 0 1 0 50z"/>`,
+  `<path fill="${CWR.m}" d="M0 0h100v100H0z"/><path fill="none" stroke="${CWR.n}" stroke-width="13" stroke-linejoin="miter" d="M-6 50h16l12-26 18 52 18-52 18 52 12-26h20"/>`,
+  `<path fill="${CWR.j}" d="M0 0h100v100H0z"/><path fill="${CWR.n}" d="M20 20l46 30-46 30zM68 20h13v60H68z"/><path fill="${CWR.n}" d="M0 46h22v8H0zM80 46h20v8H80z"/>`,
+  `<path fill="${CWR.k}" d="M0 0h100v100H0z"/><path fill="${CWR.n}" d="M0 18h100v14H0zM0 43h100v14H0zM0 68h100v14H0z"/><circle cx="70" cy="50" r="24" fill="${CWR.j}"/>`,
+  `<path fill="${CWR.n}" d="M0 0h100v100H0z"/><path fill="${CWR.k}" d="M0 54a25 25 0 0 1 50 0zM50 54a25 25 0 0 1 50 0z"/><path fill="${CWR.b}" d="M0 62h50a25 25 0 0 1-50 0zM50 62h50a25 25 0 0 1-50 0z"/>`,
+  `<path fill="${CWR.b}" d="M0 0h100v100H0z"/><circle cx="54" cy="50" r="35" fill="${CWR.p}"/><path fill="none" stroke="${CWR.n}" stroke-width="9" d="M0 50h40M40 28v44M41 42l30-24V0M41 58l30 24v18"/>`,
+  `<path fill="${CWR.m}" d="M0 0h100v100H0z"/><circle cx="38" cy="50" r="29" fill="${CWR.j}"/><circle cx="62" cy="50" r="29" fill="${CWR.n}"/><path fill="${CWR.k}" d="M50 23.6a29 29 0 0 1 0 52.8 29 29 0 0 1 0-52.8z"/>`,
+  `<path fill="${CWR.p}" d="M0 0h100v100H0z"/><g fill="${CWR.n}">${[20, 50, 80].map(y => [20, 50, 80].map(x => `<circle cx="${x}" cy="${y}" r="9"/>`).join('')).join('')}</g><circle cx="50" cy="50" r="17" fill="${CWR.j}"/>`,
+];
+if (TEMA.ubin) UBIN.splice(0, UBIN.length, ...TEMA.ubin);
+const ubin = (i, cls = 'ubin') => `<svg class="${cls}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${UBIN[((i % UBIN.length) + UBIN.length) % UBIN.length]}</svg>`;
+const ubinBab = b => b.ubin ?? M.bab.indexOf(b);
+const dataBab = b => store.all[b.id] || blank();
+const majuBab = b => { const d = dataBab(b); return b.topik.filter(t => d.dipelajari[t.id]).length; };
+const UTAMA = ['materi', 'simulasi', 'latih', 'kalkulator', 'ujian'];
+const SIMS = TEMA.sim || {}, SIMK = Object.keys(SIMS);
+let simKini = SIMK.includes(TEMA.simAwal) ? TEMA.simAwal : SIMK[0];
+const simTopik = (bab, t) => SIMK.find(k => SIMS[k].topik.some(x => x[0] === bab && x[1] === t));
+function pasangSim(host, k) { try { SIMS[k].buat(host); } catch (e) { console.warn(e); host.textContent = 'Simulasi ini tidak bisa dimuat.'; } }
+const AKT = {
+  latihan: ['Soal latihan', b => `${b.kuis.length} soal pilihan ganda, soal acak, dan soal baru dari AI.`],
+  kartu: ['Kartu hafalan', b => `${b.kartu.length} kartu istilah dan rumus.`],
+  contoh: ['Contoh soal', b => `${b.contoh.length} soal dengan langkah penyelesaian.`],
+  pilah: [LABEL.pilah, () => 'Kelompokkan istilah secepat mungkin.'],
+  kasus: [LABEL.kasus, b => `${b.kasus.list.length} kasus untuk dipecahkan bertahap.`],
+  tanya: [LABEL.tanya, b => `${b.tanya.length} pertanyaan untuk penanya dan penyaji.`],
+  lisan: [LABEL.lisan, b => `${b.lisan.length} pertanyaan seperti ujian lisan.`],
+  debat: [LABEL.debat, b => `${b.debat.length} mosi, bisa sparring dengan AI.`],
+};
+const aktDari = b => Object.keys(AKT).filter(k => tabsFor(b).includes(k));
+const WARNA = TEMA.warna || [CWR.b, CWR.k, CWR.m, CWR.j], SEBUT = TEMA.unit || 'pertemuan';
+function setBab(b) {
+  if (!b || b === app.bab) return;
+  app.bab = b; app.topic = b.topik[0]?.id; kasusSt = pilahSt = debatSt = lisanSt = tanyaSt = null; tj.topik = tj.from = null;
+  renderHeader();
+}
+function lanjutKe() { // topik pertama yang belum dipelajari, mulai dari pertemuan terakhir dibuka
+  const urut = [app.bab, ...M.bab.filter(b => b !== app.bab)];
+  for (const b of urut) { const d = dataBab(b), t = b.topik.find(x => !x.extra && !d.dipelajari[x.id]); if (t) return { b, t }; }
+  return { b: app.bab, t: app.bab.topik[0] };
+}
+RENDER.beranda = function renderBeranda() {
+  const v = $('#view-beranda'), nT = M.bab.reduce((a, b) => a + b.topik.length, 0), sel = M.bab.reduce((a, b) => a + majuBab(b), 0), nx = lanjutKe();
+  const jum = k => M.bab.reduce((a, b) => a + b[k].length, 0);
+  const alat = [
+    ['latihan', 'Soal latihan', `${nf(jum('kuis'))} soal dari semua ${SEBUT}, dengan pembahasan.`],
+    ['kartu', 'Kartu hafalan', `${jum('kartu')} kartu istilah dan rumus.`],
+    ...(Object.keys(CALCS).length ? [['kalkulator', 'Kalkulator', `${Object.keys(CALCS).length} rumus dengan langkah hitungnya.`]] : []),
+    ['ujian', 'Ujian campuran', 'Soal acak dari semua topik, langsung dinilai.'],
+  ];
+  v.innerHTML = `<section class="hero"><div class="in"><div>
+      ${M.prodi ? `<p class="prodi">${esc(M.prodi)}</p>` : ''}<h1>${esc(TEMA.judul || M.matkul)}</h1><p class="p">${esc(TEMA.lede || `${M.bab.length} pertemuan dan ${nT} topik, lengkap dengan latihan.`)}</p>
+      <div class="go"><button class="b1" id="mulai">${sel ? 'Lanjutkan' : 'Mulai'}: ${esc(nx.t?.short || nx.b.judul)}</button><button class="b2" id="lihat">${M.bab.length > 1 ? `Lihat ${M.bab.length} ${SEBUT}` : 'Lihat daftar topik'}</button></div></div>
+      <div class="art" id="art"></div></div></section>
+    <section class="dir in" id="direktori"><div class="dir-h"><h2>${TEMA.judulDir || 'Pertemuan'}</h2><div class="tot">${sel} dari ${nT} topik sudah dipelajari<div class="bar" style="margin-top:8px"><i style="width:${100 * sel / nT}%"></i></div></div></div>
+      ${TEMA.direktori ? TEMA.direktori() : M.bab.map(b => { const d = dataBab(b), n = majuBab(b); return `<details class="ptm" name="ptm" ${b === app.bab ? 'open' : ''}><summary>${TEMA.ikonBab ? TEMA.ikonBab(b) : ubin(ubinBab(b))}<span><span class="no">${esc(b.label)}</span><span class="jd">${esc(b.judul)}</span></span><span class="rk">${n ? `${n} dari ${b.topik.length} topik` : `${b.topik.length} topik`}${n ? `<div class="bar"><i style="width:${100 * n / b.topik.length}%"></i></div>` : ''}</span><i class="pn"></i></summary>
+        <div class="isi"><ul class="tps">${b.topik.map(t => `<li><button data-bab="${esc(b.id)}" data-tp="${esc(t.id)}"><i class="dot ${d.dipelajari[t.id] ? 'ok' : ''}">✓</i><span>${esc(t.short)}</span></button></li>`).join('')}</ul>
+        <div class="row gap"><button class="btn primary" data-bab="${esc(b.id)}" data-ke="materi">Buka materi</button><button class="btn" data-bab="${esc(b.id)}" data-ke="latih">Berlatih</button><button class="btn" data-bab="${esc(b.id)}" data-ke="ujian">Ujian</button></div></div></details>`; }).join('')}
+      ${M.babBerikut ? `<div class="segera">${esc(M.babBerikut)}</div>` : ''}</section>
+    <section class="alat"><div class="in"><h2>Siap menguji diri?</h2><div class="ub3">${alat.map((a, i) => `<button class="kt" style="--w:${WARNA[i % 4]}" data-ke="${a[0]}">${ubin((TEMA.alatUbin || [6, 4, 1, 3])[i])}<b>${esc(a[1])}</b><span>${esc(a[2])}</span></button>`).join('')}</div></div></section>`;
+  TEMA.pasangDirektori?.(v);
+  const art = $('#art'), hero = v.querySelector('.hero');
+  if (SIMK.length) {
+    art.innerHTML = '<div class="ganti"><button type="button" aria-label="Simulasi sebelumnya"><i></i></button><b aria-live="polite"></b><button type="button" aria-label="Simulasi berikutnya"><i></i></button></div><div class="stage"></div>';
+    const [kiri, kanan] = art.querySelectorAll('.ganti button'), buka = d => { simKini = SIMK[(SIMK.indexOf(simKini) + d + SIMK.length) % SIMK.length]; art.querySelector('.ganti b').textContent = SIMS[simKini].nama; hero.style.backgroundColor = SIMS[simKini].bg; pasangSim(art.querySelector('.stage'), simKini); };
+    kiri.onclick = () => buka(-1); kanan.onclick = () => buka(1); buka(0);
+  } else art.innerHTML = `<svg viewBox="0 0 306 204" aria-hidden="true">${[0, 5, 2, 4, 6, 3].map((u, i) => `<svg x="${i % 3 * 102}" y="${(i / 3 | 0) * 102}" width="100" height="100" viewBox="0 0 100 100">${UBIN[u]}</svg>`).join('')}</svg>`;
+  $('#mulai').onclick = () => { setBab(nx.b); gotoTopic(nx.t.id); };
+  $('#lihat').onclick = () => $('#direktori').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  v.querySelectorAll('[data-tp]').forEach(x => x.onclick = () => { setBab(M.bab.find(b => b.id === x.dataset.bab)); gotoTopic(x.dataset.tp); });
+  v.querySelectorAll('[data-ke]').forEach(x => x.onclick = () => { if (x.dataset.bab) setBab(M.bab.find(b => b.id === x.dataset.bab)); setTab(x.dataset.ke); });
+};
+RENDER.simulasi = function renderSimulasi() {
+  const tp_ = app.bab.id + '/' + app.topic; if (RENDER.simulasi.tp !== tp_) { RENDER.simulasi.tp = tp_; simKini = simTopik(app.bab.id, app.topic) || app.bab.topik.map(t => simTopik(app.bab.id, t.id)).find(Boolean) || simKini; }
+  const v = $('#view-simulasi'), k = simKini, s = SIMS[k];
+  v.innerHTML = `<div class="simv"><nav class="calc-list" aria-label="Daftar simulasi">${SIMK.map(x => `<button data-sim="${x}" aria-current="${x === k}">${esc(SIMS[x].nama)}</button>`).join('')}</nav>
+    <div><h2>${esc(s.nama)}</h2><div class="pentas" style="background:${s.bg}"><div class="stage"></div></div><div class="ke">${s.topik.map(([b, t]) => { const B = M.bab.find(x => x.id === b), T = B?.topik.find(x => x.id === t); return T ? `<button class="btn" data-bab="${esc(b)}" data-tp="${esc(t)}">Materi: ${esc(T.short)}</button>` : ''; }).join('')}</div></div></div>`;
+  pasangSim(v.querySelector('.stage'), k);
+  v.querySelectorAll('[data-sim]').forEach(x => x.onclick = () => { const l = v.querySelector('.calc-list').scrollLeft; simKini = x.dataset.sim; RENDER.simulasi(); $('#view-simulasi .calc-list').scrollLeft = l; $(`#view-simulasi [data-sim="${simKini}"]`).focus({ preventScroll: true }); });
+  v.querySelectorAll('[data-tp]').forEach(x => x.onclick = () => { setBab(M.bab.find(b => b.id === x.dataset.bab)); gotoTopic(x.dataset.tp); });
+};
+RENDER.latih = function renderLatih() {
+  const v = $('#view-latih'), b = app.bab;
+  v.innerHTML = `<div class="hub"><div class="ub3">${aktDari(b).map((k, i) => `<button class="kt" style="--w:${WARNA[i % 4]}" data-ke="${k}">${ubin([6, 4, 0, 2, 5, 7, 1, 3][i])}<b>${esc(AKT[k][0])}</b><span>${esc(AKT[k][1](b))}</span></button>`).join('')}</div></div>`;
+  v.querySelectorAll('[data-ke]').forEach(x => x.onclick = () => setTab(x.dataset.ke));
+};
+/* Kepala halaman: di materi berisi judul topik, di tempat lain nama kegiatan */
+function renderPita() {
+  const el = $('#pita'), b = app.bab, tab = app.tab;
+  if (tab === 'beranda') { el.innerHTML = ''; return; }
+  const t = topicById(app.topic), sub = AKT[tab];
+  const jd = tab === 'materi' ? t?.judul || b.judul : tab === 'latih' ? 'Berlatih' : sub ? sub[0] : LABEL[tab];
+  const p = tab === 'materi' ? t?.lede : tab === 'latih' ? `Pilih cara berlatih untuk ${b.judul}.` : tab === 'ujian' ? `Campuran semua topik di ${b.label}.` : tab === 'simulasi' ? TEMA.simLede || 'Ubah nilainya dan lihat apa yang terjadi di rangkaian.' : '';
+  el.innerHTML = `<div class="pita"><div class="in"><div class="tx"><div class="cr"><button data-rumah>${esc(b.label)}</button><span>${esc(b.judul)}</span>${sub ? '<button data-hub>Semua latihan</button>' : ''}</div><h1>${esc(jd)}</h1>${p ? `<p>${esc(p).replace(/([A-Z])_([A-Z][A-Z0-9]?)/g, '$1<sub>$2</sub>')}</p>` : ''}</div><div class="gb">${(tab === 'materi' && t && TEMA.gambar?.(t.id)) || ubin(ubinBab(b), '')}</div></div></div>`;
+  el.querySelector('[data-rumah]').onclick = () => setTab('beranda');
+  const h = el.querySelector('[data-hub]'); if (h) h.onclick = () => setTab('latih');
+}
+new ResizeObserver(() => { const b = $('#bilah'), t = $('#tabs'); b.style.setProperty('--naik', (t.hidden ? 0 : Math.max(0, b.offsetHeight - t.offsetHeight - 1)) + 'px'); }).observe($('#bilah'));
+$('#logo').innerHTML = ubin(M.tema?.logo ?? 0, '');
+$('#ke-rumah').onclick = () => setTab('beranda');
+let bagianObs = null;
+function pantauBagian() {
+  bagianObs?.disconnect(); const btn = $$('.rel [data-sec]'); if (!btn.length) return;
+  bagianObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) btn.forEach(x => x.setAttribute('aria-current', String(x.dataset.sec === e.target.id))); }), { rootMargin: '-15% 0px -70% 0px' });
+  btn.forEach(x => { const s = document.getElementById(x.dataset.sec); if (s) bagianObs.observe(s); });
+}
+addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; $('#baca').style.transform = `scaleX(${app.tab === 'materi' && m > 200 ? Math.min(1, scrollY / m) : 0})`; }, { passive: true });
+
+
+/* indeks bawah yang ditulis "v_y" pada materi, soal, dan kartu */
+if (TEMA.indeks) { const re = /([A-Za-z])_([xyz])/g, ubah = akar => { const w = document.createTreeWalker(akar, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) if (/[A-Za-z]_[xyz]/.test(w.currentNode.nodeValue) && !w.currentNode.parentElement.closest('option,textarea,script,style,svg')) ns.push(w.currentNode); ns.forEach(n => { const s = document.createElement('span'); s.innerHTML = esc(n.nodeValue).replace(re, '$1<sub>$2</sub>'); n.replaceWith(...s.childNodes); }); };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected && /_[xyz]/.test(n.textContent)) ubah(n); }))).observe(document.body, { childList: true, subtree: true }); }
+
+/* O2, CO2, VO2 pada materi lama ditulis dengan indeks bawah */
+if (TEMA.o2) { const ganti = akar => { const w = document.createTreeWalker(akar, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (/O2(?!\d)/.test(n.nodeValue) && !n.parentElement.closest('textarea,script,style')) n.nodeValue = n.nodeValue.replace(/O2(?!\d)/g, 'O₂'); } }; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.isConnected && /O2/.test(n.textContent)) ganti(n); }))).observe(document.body, { childList: true, subtree: true }); }
+/* satu topik boleh punya beberapa simulasi */
+function pasangSimTopik(st, bid, tid) {
+  const ks = SIMK.filter(k => SIMS[k].topik.some(x => x[0] === bid && x[1] === tid)); pasangSim(st, ks[0]); if (ks.length < 2) return;
+  const p = document.createElement('div'); p.className = 'sim-lain'; p.setAttribute('role', 'group'); p.setAttribute('aria-label', 'Simulasi untuk topik ini'); p.innerHTML = ks.map((k, i) => `<button type="button" aria-pressed="${!i}">${esc(SIMS[k].nama)}</button>`).join(''); st.closest('.pentas').before(p);
+  const h = st.closest('.sec').querySelector('h3'); [...p.children].forEach((b, i) => { b.onclick = () => { [...p.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); st.closest('.pentas').style.background = SIMS[ks[i]].bg; h.textContent = 'Coba sendiri: ' + SIMS[ks[i]].nama; pasangSim(st, ks[i]); }; });
+}
+/* ---------- Penjelasan panjang dan istilah ---------- */
+const URAI = M.tema?.urai || {}, KAMUS = M.tema?.kamus || [];
+const urai = (b, t) => URAI[b.id + '/' + t.id];
+const polosSlide = h => h.replace(/\s*\((?:gambar |angka )?slide(?:\s*\d+)?(?:\s*(?:[–,-]|dan)\s*\d+)*\)/gi, '').replace(/Bagian ini disusun dari literatur kimia klinik umum sebelum slide kelompok tersedia\. Angka rujukan di sini contoh; bila berbeda, ikuti slide kelompok dan materi dosen\./g, 'Dari literatur umum. Kalau angkanya berbeda dari materi dosen, ikuti dosen.');
+const uraiHTML = (b, t) => { const u = urai(b, t); return !u ? '' : `<section class="sec urai" id="sec-${esc(t.id)}-urai"><h3>Penjelasan</h3>${u.p.map(x => `<p>${x}</p>`).join('')}
+  <aside class="ana"><h4>Analogi</h4><p>${u.a}</p></aside>
+  <h4 class="knp">Kenapa begitu?</h4><dl class="tj">${u.q.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>
+  <p class="inti"><b>Intinya:</b> ${u.i}</p></section>`; };
+const uraiTeks = (b, t) => { const u = urai(b, t); return u ? strip([...u.p, u.a, ...u.q.flat(), u.i].join(' ')) : ''; };
+const ISTILAH = new Map(); KAMUS.forEach((k, i) => k[0].forEach(n => ISTILAH.set(n.toLowerCase(), i)));
+const reIst = KAMUS.length ? new RegExp('(?<![\\p{L}\\d])(' + [...ISTILAH.keys()].sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\d])', 'giu') : null;
+const singkatan = n => /^[A-Z]{2,}$/.test(n);
+function tandaiIstilah(art, t) {
+  if (!reIst) return;
+  const kena = new Set(), lewati = 'h3,h4,.formula,svg,button,a,sub,sup,th,.pentas,.cek,.lanjut,.badge,.stat,dt,code';
+  art.querySelectorAll('.sec').forEach(sec => {
+    const w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) ns.push(w.currentNode);
+    for (const n of ns) {
+      if (n.parentElement.closest(lewati)) continue;
+      const s = n.nodeValue; let akhir = 0, f = null;
+      for (const m of s.matchAll(reIst)) {
+        const i = ISTILAH.get(m[0].toLowerCase()), nama = KAMUS[i][0].find(x => x.toLowerCase() === m[0].toLowerCase());
+        if (kena.has(i) || (singkatan(nama) && m[0] !== nama) || ((TEMA.bukanIstilah || []).includes(t.id + '/' + nama))) continue;
+        kena.add(i); f ??= document.createDocumentFragment(); f.append(s.slice(akhir, m.index));
+        const e = document.createElement('span'); e.className = 'ist'; e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-expanded', 'false'); e.dataset.ist = i; e.textContent = m[0]; f.append(e); akhir = m.index + m[0].length;
+      }
+      if (f) { f.append(s.slice(akhir)); n.replaceWith(f); }
+    }
+  });
+  const host = art.querySelector('.istilah');
+  if (host) { const xs = [...kena].map(i => KAMUS[i]).sort((a, b) => a[0][0].localeCompare(b[0][0], 'id'));
+    if (!xs.length) host.remove(); else host.querySelector('dl').innerHTML = xs.map(k => `<div><dt>${esc(k[0][0][0].toUpperCase() + k[0][0].slice(1))}${k[0].length > 1 ? `<small>${esc(k[0].slice(1).join(', '))}</small>` : ''}</dt><dd>${esc(k[1])}</dd></div>`).join(''); }
+}
+let istBuka = null;
+function tutupIst() { if (!istBuka) return; istBuka.setAttribute('aria-expanded', 'false'); document.getElementById('ist-pop')?.remove(); istBuka = null; }
+function bukaIst(e) {
+  const sama = istBuka === e; tutupIst(); if (sama) return;
+  const k = KAMUS[+e.dataset.ist], p = document.createElement('div'); p.id = 'ist-pop'; p.setAttribute('role', 'status'); p.innerHTML = `<b>${esc(k[0][0])}</b>${esc(k[1])}`; document.body.append(p);
+  const r = e.getClientRects()[0], W = document.documentElement.clientWidth, x = Math.max(12, Math.min(r.left, W - p.offsetWidth - 12)), bawah = r.bottom + p.offsetHeight + 20 < innerHeight;
+  p.style.left = x + scrollX + 'px'; p.style.top = (bawah ? r.bottom + 8 : r.top - p.offsetHeight - 8) + scrollY + 'px';
+  e.setAttribute('aria-expanded', 'true'); istBuka = e;
+}
+document.addEventListener('click', ev => { const e = ev.target.closest?.('.ist'); if (e) bukaIst(e); else if (!ev.target.closest?.('#ist-pop')) tutupIst(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') tutupIst(); else if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList?.contains('ist')) { ev.preventDefault(); bukaIst(ev.target); } });
+function keIstilah(k) {
+  const re = new RegExp('(?<![\\p{L}\\d])(' + k[0].join('|') + ')(?![\\p{L}\\d])', 'iu');
+  const isi = (b, t) => uraiTeks(b, t) + ' ' + t.sections.map(s => strip(s.html)).join(' ');
+  for (const b of [app.bab, ...M.bab.filter(x => x !== app.bab)]) for (const t of b.topik) if (re.test(isi(b, t))) {
+    setBab(b); gotoTopic(t.id); const e = $('#view-materi').querySelector(`.ist[data-ist="${KAMUS.indexOf(k)}"]`);
+    if (e) setTimeout(() => { e.scrollIntoView({ block: 'center', behavior: 'instant' }); if (istBuka !== e) bukaIst(e); }, 60); else focusEl(`sec-${t.id}-ist`); return; }
+}
 function setTab(tab, opts = {}) {
   if (!tabsFor(app.bab).includes(tab)) tab = 'materi';
   app.tab = tab; saveUI();
-  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  const rumah = tab === 'beranda', aktif = AKT[tab] ? 'latih' : tab;
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === aktif)));
+  $('#tabs').hidden = rumah; $('#bab').hidden = rumah || (M.bab.length < 2 && !M.babBerikut); $('#bilah').classList.toggle('di-rumah', rumah); $('#views').classList.toggle('penuh', rumah);
+  renderPita();
   $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + tab; if (v.hidden) v.innerHTML = ''; });
   RENDER[tab]();
-  if (opts.top !== false) window.scrollTo({ top: 0 });
+  if (opts.top !== false) window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function softRefresh() { if (RENDER[app.tab]) RENDER[app.tab](); }
 function gotoTopic(id, tab = 'materi') { app.topic = String(id); saveUI(); setTab(tab); }
@@ -2095,24 +2825,23 @@ RENDER.materi = function renderMateri() {
   if (!t) { v.innerHTML = '<div class="card muted">Belum ada materi.</div>'; return; }
   app.topic = t.id;
   const idx = b.topik.indexOf(t), prev = b.topik[idx - 1], next = b.topik[idx + 1];
-  const done = b.topik.filter(x => d.dipelajari[x.id]).length;
+  
   const nk = b.kuis.filter(q => q.t === t.id).length + d.ai.filter(q => q.t === t.id).length;
   const nc = b.kartu.filter(c => c.t === t.id).length;
   const nl = b.lisan.filter(x => x.t === t.id).length, nt = b.tanya.filter(x => x.t === t.id).length, nd = b.debat.filter(x => x.t === t.id).length, ncs = b.contoh.filter(x => x.t === t.id).length;
-  let firstExtra = true;
   v.innerHTML = `<div class="materi">
-    <nav class="toc" aria-label="Daftar topik">${b.topik.map(x => {
-      const sep = x.extra && firstExtra && b.topik.some(y => !y.extra) ? (firstExtra = false, '<div class="sep"></div>') : '';
-      return `${sep}<button data-topic="${esc(x.id)}" aria-current="${x.id === t.id}">${esc(x.short)}${d.dipelajari[x.id] ? '<span class="ck" aria-label="sudah dipelajari">✓</span>' : ''}${x.badge ? `<span class="sl">${esc(x.badge)}</span>` : ''}</button>`;
-    }).join('')}</nav>
-    <article class="card">
-      <div class="topic-meta"><span>Topik ${idx + 1} dari ${b.topik.length}</span>${t.badge ? `<span class="badge ${t.extra ? 'b-add' : 'b-pdf'}">${esc(t.badge)}</span>` : ''}<span class="spacer"></span><span>${done}/${b.topik.length} dipelajari</span></div>
-      <div class="topic-head"><h2>${esc(t.judul)}</h2>${t.lede ? `<p class="topic-lede">${esc(t.lede)}</p>` : ''}</div>
+    <nav class="rel" aria-label="Daftar topik"><ol>${b.topik.map(x => `<li class="${x.id === t.id ? 'kini' : ''}"><i class="dot ${d.dipelajari[x.id] ? 'ok' : ''}">✓</i><button data-topic="${esc(x.id)}" ${x.id === t.id ? 'aria-current="true"' : ''}>${esc(x.short)}</button>${x.id === t.id ? `<ol>${urai(b, t) ? `<li><button data-sec="sec-${esc(t.id)}-urai">Penjelasan</button></li>` : ''}${t.sections.map((s, i) => s.h ? `<li><button data-sec="sec-${esc(t.id)}-${i}">${jdl(polosSlide(s.h))}</button></li>` : '').join('')}${simTopik(b.id, t.id) ? `<li><button data-sec="sec-${esc(t.id)}-sim">Coba sendiri</button></li>` : ''}${KAMUS.length ? `<li><button data-sec="sec-${esc(t.id)}-ist">Istilah</button></li>` : ''}</ol>` : ''}</li>`).join('')}</ol></nav>
+    <article>
+      <select class="select pilih-hp" id="pilih-topik" aria-label="Pilih topik">${b.topik.map((x, i) => `<option value="${esc(x.id)}" ${x.id === t.id ? 'selected' : ''}>${i + 1}. ${esc(x.short)}${d.dipelajari[x.id] ? ' ✓' : ''}</option>`).join('')}</select>
+      <div class="topic-meta" style="margin:4px 0 36px;font-size:15px"><span>Topik ${idx + 1} dari ${b.topik.length}</span>${t.badge ? `<span class="badge ${t.extra ? 'b-add' : 'b-pdf'}">${esc(t.badge)}</span>` : ''}</div>
       ${t.stats?.length ? `<section class="sec"><h3>Angka penting</h3><div class="stats">${t.stats.map(s => `<div class="stat"><div class="big">${esc(s.big)}</div><div class="lbl">${esc(s.lbl)}</div>${s.src ? `<div class="src">${esc(s.src)}</div>` : ''}</div>`).join('')}</div></section>` : ''}
-      ${t.sections.map((s, i) => `<section class="sec" id="sec-${esc(t.id)}-${i}">${s.h ? `<h3>${esc(s.h)}</h3>` : ''}${s.html}</section>`).join('')}
+      ${uraiHTML(b, t)}
+      ${t.sections.map((s, i) => `<section class="sec" id="sec-${esc(t.id)}-${i}">${s.h ? `<h3>${jdl(polosSlide(s.h))}</h3>` : ''}${polosSlide(s.html)}</section>`).join('')}
+      ${simTopik(b.id, t.id) ? `<section class="sec" id="sec-${esc(t.id)}-sim"><h3>Coba sendiri: ${esc(SIMS[simTopik(b.id, t.id)].nama)}</h3><div class="pentas" style="background:${SIMS[simTopik(b.id, t.id)].bg}"><div class="stage"></div></div></section>` : ''}
       ${t.mis?.length ? `<section class="sec"><h3>Miskonsepsi yang sering muncul</h3><div class="mis">${t.mis.map(m => `<div class="m"><div><span class="x">Keliru</span>${esc(m[0])}</div><div><span class="v">Benar</span>${esc(m[1])}</div></div>`).join('')}</div></section>` : ''}
       ${t.diskusi?.length ? `<section class="sec"><h3>Pertanyaan diskusi</h3><ol class="disc">${t.diskusi.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>` : ''}
-      <section class="sec"><h3>Cek pemahaman</h3><div class="row">
+      ${KAMUS.length ? `<section class="sec istilah" id="sec-${esc(t.id)}-ist"><h3>Istilah di topik ini</h3><dl></dl></section>` : ''}
+      <section class="cek"><h3>Sudah paham topik ini?</h3><div class="row gap">
         <button class="btn ${d.dipelajari[t.id] ? '' : 'primary'}" id="mark-done">${d.dipelajari[t.id] ? 'Sudah dipelajari ✓' : 'Tandai sudah dipelajari'}</button>
         ${nk || AI.on() || M.generator ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="latihan">Latihan topik ini${nk ? ` (${nk})` : ''}</button>` : ''}
         ${nc ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="kartu">Kartu hafalan (${nc})</button>` : ''}
@@ -2122,11 +2851,16 @@ RENDER.materi = function renderMateri() {
         ${nd ? `<button class="btn" data-goto="${esc(t.id)}" data-gotab="debat">${esc(LABEL.debat)} (${nd})</button>` : ''}
       </div>
       ${t.rel?.length ? `<div class="related">Terkait: ${t.rel.map(r => topicById(r) ? `<button data-topic="${esc(String(r))}">${esc(topicName(r))}</button>` : '').join('')}</div>` : ''}</section>
-      <div class="pager">${prev ? `<button class="btn" data-topic="${esc(prev.id)}">← ${esc(prev.short)}</button>` : '<span></span>'}${next ? `<button class="btn" data-topic="${esc(next.id)}">${esc(next.short)} →</button>` : ''}</div>
+      <div class="lanjut">${prev ? `<button data-topic="${esc(prev.id)}">Sebelumnya<b>${esc(prev.short)}</b></button>` : '<span></span>'}${next ? `<button class="nx" data-topic="${esc(next.id)}">Berikutnya<b>${esc(next.short)}</b></button>` : `<button class="nx" data-tuntas>Topik habis<b>Berlatih ${esc(b.label)}</b></button>`}</div>
     </article></div>`;
-  const cur = v.querySelector('.toc [aria-current="true"]');
-  if (cur && cur.parentElement.scrollWidth > cur.parentElement.clientWidth) cur.parentElement.scrollLeft = cur.offsetLeft - 12;
-  v.querySelectorAll('[data-topic]').forEach(btn => btn.onclick = () => { app.topic = btn.dataset.topic; saveUI(); RENDER.materi(); v.scrollIntoView({ block: 'start' }); });
+  renderPita();
+  const buka = id => { app.topic = id; saveUI(); RENDER.materi(); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  v.querySelectorAll('[data-topic]').forEach(btn => btn.onclick = () => buka(btn.dataset.topic));
+  v.querySelectorAll('[data-sec]').forEach(btn => btn.onclick = () => focusEl(btn.dataset.sec));
+  $('#pilih-topik').onchange = e => buka(e.target.value);
+  const tn = v.querySelector('[data-tuntas]'); if (tn) tn.onclick = () => setTab('latih');
+  { const st = v.querySelector('.stage'); if (st) pasangSimTopik(st, b.id, t.id); }
+  tutupIst(); tandaiIstilah(v.querySelector('article'), t); pantauBagian();
   if (M.setelahMateri) { try { M.setelahMateri(v.querySelector('article'), t); } catch (e) { console.warn(e); } }
   $('#mark-done').onclick = () => { d.dipelajari[t.id] = d.dipelajari[t.id] ? 0 : 1; if (!d.dipelajari[t.id]) delete d.dipelajari[t.id]; store.save(); RENDER.materi(); };
 };
@@ -2717,7 +3451,7 @@ RENDER.kartu = function renderKartu() {
           <div class="face front">${c.t ? `<span class="tp badge b-pdf">${esc(topicName(c.t))}</span>` : ''}<div class="t">${esc(c.f)}</div><div class="h">Ketuk untuk membalik</div></div>
           <div class="face back"><div class="t">${esc(c.b)}</div><div class="h">Ketuk untuk kembali</div></div>
         </div></div>
-      <div class="card-actions"><button class="btn" id="kprev">← Sebelumnya</button><button class="btn" id="kbelum">Belum hafal</button><button class="btn primary" id="khafal">Sudah hafal</button></div>
+      <div class="card-actions"><button class="btn" id="kprev">Sebelumnya</button><button class="btn" id="kbelum">Belum hafal</button><button class="btn primary" id="khafal">Sudah hafal</button></div>
       <p class="small muted" style="text-align:center">Kartu ${(kartu.i % ids.length) + 1} dari ${ids.length}${d.kartu[c.id] === 'hafal' ? ' · ditandai hafal' : ''}</p>`
       : `<p class="muted" style="text-align:center;margin:30px 0">Semua kartu di pilihan ini sudah kamu tandai hafal. Matikan "Hanya yang belum hafal" untuk mengulang.</p>`}
   </div>`;
@@ -2978,20 +3712,25 @@ ${E.text.slice(0, 6000)}`;
 /* ---------- Pencarian ---------- */
 let INDEX = [], HITS = [];
 function buildIndex() {
-  const b = app.bab, idx = [];
-  const add = (kind, title, sub, text, go) => idx.push({ kind, title, sub, n: norm(title + ' ' + sub + ' ' + text), nt: norm(title), go });
+  const asal = app.bab, idx = [];
+  for (const b of M.bab) { app.bab = b;
+  const add = (kind, title, sub, text, go) => idx.push({ kind, title, sub: kind === 'Kalkulator' ? sub : b.label + (sub ? ' · ' + sub : ''), n: norm(title + ' ' + sub + ' ' + text), nt: norm(title), go: () => { if (kind !== 'Kalkulator') setBab(b); go(); } });
   b.topik.forEach(t => {
     add('Topik', t.judul, t.lede || '', t.short, () => gotoTopic(t.id));
     t.sections.forEach((s, i) => add('Materi', s.h || t.judul, t.short, strip(s.html), () => { gotoTopic(t.id); focusEl(`sec-${t.id}-${i}`); }));
+    if (urai(b, t)) add('Materi', 'Penjelasan ' + t.short, '', uraiTeks(b, t), () => { gotoTopic(t.id); focusEl(`sec-${t.id}-urai`); });
     (t.mis || []).forEach(m => add('Miskonsepsi', m[0], t.short, m[1], () => gotoTopic(t.id)));
   });
-  for (const [id, c] of Object.entries(CALCS)) add('Kalkulator', c.nama, c.rumus || '', Object.values(c.vars || {}).map(v => v.n + ' ' + v.s).join(' ') + ' ' + (c.cari || ''), () => openCalc(id));
+  if (b === asal) for (const [id, c] of Object.entries(CALCS)) add('Kalkulator', c.nama, c.rumus || '', Object.values(c.vars || {}).map(v => v.n + ' ' + v.s).join(' ') + ' ' + (c.cari || ''), () => openCalc(id));
   b.contoh.forEach((c, i) => add('Contoh soal', c.q, topicName(c.t), c.a + ' ' + (c.steps || []).join(' '), () => { csState.topik = 'semua'; csState.from = app.topic; setTab('contoh'); focusEl('cs-' + i); }));
   b.kartu.forEach(c => add('Kartu', c.f, c.b, '', () => { kartu.topik = 'semua'; kartu.from = app.topic; kartu.onlyNew = false; kartu.order = null; setTab('kartu'); kartu.i = Math.max(0, kartu.order.ids.indexOf(c.id)); RENDER.kartu(); }));
   b.lisan.forEach(x => add(LABEL.lisan, x.q, topicName(x.t), x.a, () => { lisanScope = 'semua'; lisanSt = freshChat(x.key); setTab('lisan'); }));
   b.tanya.forEach(x => add(LABEL.tanya, x.q, topicName(x.t), x.a, () => { tj.peran = 'penyaji'; tj.topik = x.t; tj.from = app.topic; tanyaSt = freshChat(x.key); setTab('tanya'); }));
   b.debat.forEach(x => add(LABEL.debat, x.m, topicName(x.t), [...x.pro, ...x.con].join(' '), () => { debatScope = 'semua'; debatSt = freshChat(x.key); setTab('debat'); }));
   (b.kasus?.list || []).forEach((x, i) => add(LABEL.kasus, x.short, x.verdict || '', x.intro, () => { startKasus(i); setTab('kasus'); }));
+  }
+  app.bab = asal;
+  KAMUS.forEach(k => idx.unshift({ kind: 'Istilah', title: k[0][0], sub: k[1], n: norm(k[0].join(' ') + ' ' + k[1]), nt: norm(k[0].join(' ')), go: () => keIstilah(k) }));
   return idx;
 }
 const qIn = $('#q'), res = $('#results');
@@ -3009,8 +3748,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) res.
 
 $('#bab').onchange = e => {
   const nb = M.bab.find(x => x.id === e.target.value); if (!nb) return;
-  app.bab = nb; app.topic = nb.topik[0]?.id; kasusSt = pilahSt = debatSt = lisanSt = tanyaSt = null; tj.topik = tj.from = null;
-  INDEX = buildIndex(); renderHeader(); setTab('materi');
+  setBab(nb); setTab(UTAMA.includes(app.tab) || AKT[app.tab] ? app.tab : 'materi');
 };
 
 /* ---------- Mulai ---------- */

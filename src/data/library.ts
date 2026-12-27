@@ -17,7 +17,7 @@ export const study: Module[] = [
       en: 'Clinical chemistry: enzymes and metabolism, glucose, lipids, protein, liver, kidney and thyroid tests.',
       id: 'Enzim dan metabolisme, pemeriksaan glukosa, lipid, protein, hati, ginjal, dan tiroid.',
     },
-    source: { artifact: '04a7e0f0-c16d-4585-9160-31e46c0d08a2', version: '1794951602-bc1f' },
+    source: { artifact: '04a7e0f0-c16d-4585-9160-31e46c0d08a2', version: '1798380416-d58e' },
   },
   {
     slug: 'elektronika-diskrit',
@@ -26,7 +26,7 @@ export const study: Module[] = [
       en: 'Discrete electronics: resistors, capacitors, diodes and transistors, with circuit calculators and generated practice problems.',
       id: 'Resistor, kapasitor, dioda, dan transistor, lengkap dengan kalkulator rangkaian dan soal hitungan acak.',
     },
-    source: { artifact: '7ddf862b-336e-42d5-b86f-3b687350ffbd', version: '1794463717-6a60' },
+    source: { artifact: '7ddf862b-336e-42d5-b86f-3b687350ffbd', version: '1798380407-85cc' },
   },
   {
     slug: 'instalasi-listrik',
@@ -35,7 +35,7 @@ export const study: Module[] = [
       en: 'Electrical installation: materials, cable joints, distribution boards, metering, control panels, motors and AC units.',
       id: 'Bahan, sambungan kabel, PHB, APP, panel kontrol, motor listrik, dan instalasi AC.',
     },
-    source: { artifact: '70101f1b-6c33-4027-8aae-7b2e430b71d1', version: '1797946668-932d' },
+    source: { artifact: '70101f1b-6c33-4027-8aae-7b2e430b71d1', version: '1798380414-e7a5' },
   },
   {
     slug: 'rangkaian-alkes',
@@ -44,7 +44,7 @@ export const study: Module[] = [
       en: 'Technical drawing: 34 simple circuits found in medical devices, with schematics, symbols, calculators and quizzes.',
       id: '34 rangkaian sederhana di alat kesehatan, lengkap dengan skema, simbol, kalkulator, dan kuis.',
     },
-    source: { artifact: 'd81c1956-4994-4586-a959-a5f25664d75d', version: '1798277067-67df' },
+    source: { artifact: 'd81c1956-4994-4586-a959-a5f25664d75d', version: '1798380417-1521' },
   },
   {
     slug: 'fisika-kedokteran',
@@ -53,7 +53,7 @@ export const study: Module[] = [
       en: 'Medical physics: vectors, dot and cross products, vector fields, and motion.',
       id: 'Vektor, perkalian titik dan silang, medan vektor, dan gerak.',
     },
-    source: { artifact: '63483869-ca84-438c-bfa4-18e33e0604da', version: '1792585133-a61c' },
+    source: { artifact: '63483869-ca84-438c-bfa4-18e33e0604da', version: '1798380409-6296' },
   },
   {
     slug: 'matematika-teknik',
@@ -62,7 +62,7 @@ export const study: Module[] = [
       en: 'Engineering maths: matrix operations, determinants, inverses, and solving linear equations.',
       id: 'Operasi matriks, determinan, invers, dan sistem persamaan linear.',
     },
-    source: { artifact: 'c77e4dad-7f2c-4f12-92a2-9640ae81b889', version: '1792584636-1057' },
+    source: { artifact: 'c77e4dad-7f2c-4f12-92a2-9640ae81b889', version: '1798380410-467d' },
   },
   {
     slug: 'pendidikan-agama',
@@ -71,7 +71,7 @@ export const study: Module[] = [
       en: 'Religious studies across faiths: ethics, integrity, human rights, tolerance and social responsibility.',
       id: 'Lintas agama: etika, integritas, hak asasi manusia, toleransi, dan tanggung jawab sosial.',
     },
-    source: { artifact: 'babf706d-3afd-4e85-b1a2-140d1efd8f11', version: '1793861176-8377' },
+    source: { artifact: 'babf706d-3afd-4e85-b1a2-140d1efd8f11', version: '1798380413-4430' },
   },
   {
     slug: 'pendidikan-pancasila',
@@ -80,7 +80,7 @@ export const study: Module[] = [
       en: 'Pancasila, Indonesia’s state philosophy: its history, role, values and ethics.',
       id: 'Sejarah, kedudukan, fungsi, nilai, dan etika Pancasila.',
     },
-    source: { artifact: '63082566-92d5-47e1-b638-5b6cc962345f', version: '1792548632-c0a0' },
+    source: { artifact: '63082566-92d5-47e1-b638-5b6cc962345f', version: '1798380406-1d2b' },
   },
   {
     slug: 'k3',
@@ -98,7 +98,7 @@ export const study: Module[] = [
       en: 'Cardiopulmonary exercise testing: how the system works, its parameters, operation, calibration and troubleshooting.',
       id: 'Cardiopulmonary Exercise Test: cara kerja alat, parameter, pengoperasian, kalibrasi, dan troubleshooting.',
     },
-    source: { artifact: 'b09646fc-e3d3-4273-a9a7-4ee42385b6a9', version: '1791081731-f64c' },
+    source: { artifact: 'b09646fc-e3d3-4273-a9a7-4ee42385b6a9', version: '1798380411-2dc5' },
   },
 ];
 
